@@ -30,7 +30,7 @@
 +EMGRLOG
 logs/usb_phy_full_path_test_speed2_fault1_reset0_seed1.log
 -XLSTIME
-1795783686
+1795785184
 -XLKEEP
 -XLMODE
 ./xcelium.d/run.lnx8664.20.09.d

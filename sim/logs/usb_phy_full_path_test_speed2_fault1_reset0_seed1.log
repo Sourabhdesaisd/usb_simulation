@@ -1,5 +1,5 @@
 xrun(64): 20.09-s009: (c) Copyright 1995-2021 Cadence Design Systems, Inc.
-TOOL:	xrun(64)	20.09-s009: Started on Nov 27, 2026 at 18:18:06 IST
+TOOL:	xrun(64)	20.09-s009: Started on Nov 27, 2026 at 18:43:04 IST
 xrun
 	-64bit
 	-uvm
@@ -58,14 +58,100 @@ xrun
 	+RESET_CASE=0
 	+UVM_VERBOSITY=UVM_MEDIUM
 
-Recompiling... reason: file '../env/top_tb.sv' is newer than expected.
-	expected: Fri Nov 27 18:15:21 2026
-	actual:   Fri Nov 27 18:18:03 2026
 Compiling UVM packages (uvm_pkg.sv cdns_uvm_pkg.sv) using uvmhome location /tools/cadence_march2021/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d
+file: ../rtl/pkg.sv
+	package worklib.usb_phy_pkg:sv
+		errors: 0, warnings: 0
+file: ../rtl/bit_enable.sv
+	module worklib.usb_speed_tick:sv
+		errors: 0, warnings: 0
+file: ../rtl/tx_holding_reg.sv
+	module worklib.usb2_tx_fifo:sv
+		errors: 0, warnings: 0
+file: ../rtl/piso.sv
+	module worklib.usb_piso:sv
+		errors: 0, warnings: 0
+file: ../rtl/bit_stuffer.sv
+	module worklib.usb2_bit_stuffer:sv
+		errors: 0, warnings: 0
+file: ../rtl/nrzi_encoder.sv
+	module worklib.usb_nrzi_encoder:sv
+		errors: 0, warnings: 0
+file: ../rtl/tx_data_line_state_converter.sv
+	module worklib.tx_line_state_converter:sv
+		errors: 0, warnings: 0
+file: ../rtl/eop.sv
+	module worklib.usb_eop_gen:sv
+		errors: 0, warnings: 0
+file: ../rtl/tx_phy_mux.sv
+	module worklib.usb_tx_line_mux:sv
+		errors: 0, warnings: 0
+file: ../rtl/phy_tx_top.sv
+	module worklib.phy_tx_top:sv
+		errors: 0, warnings: 0
+file: ../rtl/line_state_detector.sv
+	module worklib.usb2_rx_line_state_detector:sv
+		errors: 0, warnings: 0
+file: ../rtl/bus_reset.sv
+	module worklib.usb2_rx_reset_detect:sv
+		errors: 0, warnings: 0
+file: ../rtl/rx_ctrl.sv
+	module worklib.usb2_rx_ctrl:sv
+		errors: 0, warnings: 0
+file: ../rtl/sync_eop_detector.sv
+	module worklib.usb2_rx_sync_eop_detector:sv
+		errors: 0, warnings: 0
+file: ../rtl/nrzi_decoder.sv
+	module worklib.usb2_nrzi_decoder:sv
+		errors: 0, warnings: 0
+file: ../rtl/bit_unstuffer.sv
+	module worklib.usb2_bit_unstuffer:sv
+		errors: 0, warnings: 0
+file: ../rtl/sipo.sv
+	module worklib.usb_sipo:sv
+		errors: 0, warnings: 0
+file: ../rtl/phy_rx_top.sv
+	module worklib.phy_rx_top:sv
+		errors: 0, warnings: 0
+file: ../rtl/edge_err_detection.sv
+	module worklib.usb2_cdr_error_detection:sv
+		errors: 0, warnings: 0
+file: ../rtl/FSM.sv
+	module worklib.usb2_cdr_lock_fsm:sv
+		errors: 0, warnings: 0
+file: ../rtl/loop_filter.sv
+	module worklib.usb2_cdr_loop_filter:sv
+		errors: 0, warnings: 0
+file: ../rtl/oversampler.sv
+	module worklib.usb2_cdr_oversampler:sv
+		errors: 0, warnings: 0
+file: ../rtl/phase_acc.sv
+	module worklib.usb2_cdr_phase_acc:sv
+		errors: 0, warnings: 0
+file: ../rtl/sampler.sv
+	module worklib.usb2_cdr_sampler:sv
+		errors: 0, warnings: 0
+file: ../rtl/sync_deglitch.sv
+	module worklib.usb2_cdr_sync_deglitch:sv
+		errors: 0, warnings: 0
+file: ../rtl/top.sv
+	module worklib.usb2_cdr_top:sv
+		errors: 0, warnings: 0
+file: ../rtl/phy_top.sv
+	module worklib.phy_top:sv
+		errors: 0, warnings: 0
+file: ../rtl/usb_phy_if.sv
+	interface worklib.usb_phy_if:sv
+		errors: 0, warnings: 0
+file: ../rtl/usb_bus_if.sv
+	interface worklib.usb_bus_if:sv
+		errors: 0, warnings: 0
 file: ../test_pkg/usb_phy_tb_pkg.sv
         period = clocks_per_bit((vif.cb_mon.usb_speed == speed_t'(2'b11)) ?
                                                                           |
 xmvlog: *W,ENUMERR (../serial_agent/usb_slave_model.sv,270|74): This assignment is a violation of SystemVerilog strong typing rules for enumeration datatypes.
+	package worklib.usb_phy_tb_pkg:sv
+		errors: 0, warnings: 1
 file: ../env/top_tb.sv
 	module worklib.top_tb:sv
 		errors: 0, warnings: 0
@@ -91,6 +177,120 @@ xmvlog: *W,SPDUSD: Include directory ../test_pkg given but not used.
 xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
 	Building instance overlay tables: .................... Done
 	Generating native compiled code:
+		worklib.usb2_cdr_lock_fsm:sv <0x3667b9ac>
+			streams:  17, words:  7516
+		worklib.usb2_cdr_sampler:sv <0x6568b1d9>
+			streams:  11, words:  3523
+		worklib.usb2_cdr_phase_acc:sv <0x4a7bda4f>
+			streams:  11, words:  3324
+		worklib.usb2_cdr_loop_filter:sv <0x5a1ce2fc>
+			streams:  18, words:  6585
+		worklib.usb2_cdr_error_detection:sv <0x5c8e6b13>
+			streams:  10, words:  2658
+		worklib.usb2_cdr_oversampler:sv <0x47432a8c>
+			streams:   3, words:  2172
+		worklib.usb2_cdr_sync_deglitch:sv <0x40e8723b>
+			streams:  10, words:  2560
+		worklib.usb2_cdr_top:sv <0x103c852f>
+			streams:  11, words:  3014
+		worklib.usb_sipo:sv <0x4f1e2bf1>
+			streams:   8, words:  2755
+		worklib.usb2_bit_unstuffer:sv <0x5ea45e88>
+			streams:   7, words:  2820
+		worklib.usb2_nrzi_decoder:sv <0x331e9489>
+			streams:   6, words:  1930
+		worklib.usb2_rx_ctrl:sv <0x62d652ee>
+			streams:  45, words: 20741
+		worklib.usb2_rx_sync_eop_detector:sv <0x6a48be57>
+			streams:  17, words: 11373
+		worklib.usb2_rx_reset_detect:sv <0x3dda5b54>
+			streams:   4, words:  1227
+		worklib.usb2_rx_line_state_detector:sv <0x34307514>
+			streams:   1, words:  1673
+		worklib.phy_rx_top:sv <0x3ee1da5b>
+			streams:  61, words: 15923
+		worklib.usb_tx_line_mux:sv <0x71a53dcf>
+			streams:   1, words:   985
+		worklib.usb_eop_gen:sv <0x7c28490e>
+			streams:   9, words:  5337
+		worklib.tx_line_state_converter:sv <0x0dd6cf9d>
+			streams:   3, words:   790
+		worklib.usb_nrzi_encoder:sv <0x11a28fc7>
+			streams:   6, words:  2073
+		worklib.usb2_bit_stuffer:sv <0x3c0b7b4d>
+			streams:  11, words:  3506
+		worklib.usb_piso:sv <0x6dcef772>
+			streams:  17, words:  9970
+		worklib.usb2_tx_fifo:sv <0x5769f2d5>
+			streams:  12, words:  4726
+		worklib.usb_speed_tick:sv <0x1d4fb67b>
+			streams:   5, words:  1486
+		worklib.phy_top:sv <0x33af9964>
+			streams:  24, words:  8571
+		worklib.uvm_pkg:sv <0x55178fd9>
+			streams:   6, words:  3460
+		worklib.uvm_pkg:sv <0x244e2248>
+			streams:   6, words:  3120
+		worklib.uvm_pkg:sv <0x48703406>
+			streams:   5, words:  2530
+		worklib.uvm_pkg:sv <0x2f2375fc>
+			streams:   7, words:  1927
+		worklib.uvm_pkg:sv <0x37a0ec42>
+			streams:   8, words:  2774
+		worklib.uvm_pkg:sv <0x76e1d5c4>
+			streams:  21, words: 50384
+		worklib.uvm_pkg:sv <0x3fbebfa2>
+			streams:   7, words:  1927
+		worklib.uvm_pkg:sv <0x241e8b43>
+			streams:  24, words: 20005
+		worklib.uvm_pkg:sv <0x56313504>
+			streams:  24, words: 19057
+		worklib.uvm_pkg:sv <0x34463a7b>
+			streams:  20, words: 18548
+		worklib.uvm_pkg:sv <0x2d242178>
+			streams:  11, words:  4487
+		worklib.uvm_pkg:sv <0x4e61f609>
+			streams:  23, words: 28699
+		worklib.uvm_pkg:sv <0x297b4b0b>
+			streams:   7, words:  2431
+		worklib.uvm_pkg:sv <0x6443e669>
+			streams:  12, words: 16092
+		worklib.uvm_pkg:sv <0x3c6d230f>
+			streams:  23, words: 24178
+		worklib.uvm_pkg:sv <0x3ee19756>
+			streams:  22, words: 51194
+		worklib.uvm_pkg:sv <0x0c937ddd>
+			streams:  25, words: 32248
+		worklib.uvm_pkg:sv <0x4730344d>
+			streams:  24, words: 46655
+		worklib.uvm_pkg:sv <0x6d015772>
+			streams:  25, words: 35031
+		worklib.uvm_pkg:sv <0x195324af>
+			streams:  23, words: 52165
+		worklib.uvm_pkg:sv <0x3b4ba73e>
+			streams:  25, words: 37109
+		worklib.uvm_pkg:sv <0x78ad259c>
+			streams:  23, words: 57796
+		worklib.uvm_pkg:sv <0x1dd2832a>
+			streams:  25, words: 41735
+		worklib.uvm_pkg:sv <0x67001baa>
+			streams:  23, words: 50753
+		worklib.uvm_pkg:sv <0x4c2dcef1>
+			streams:  23, words: 53731
+		worklib.uvm_pkg:sv <0x6b47b0e6>
+			streams:  25, words: 34315
+		worklib.uvm_pkg:sv <0x4938ad04>
+			streams:  23, words: 50381
+		worklib.uvm_pkg:sv <0x1727c20a>
+			streams:  25, words: 77049
+		worklib.uvm_pkg:sv <0x370ea5d9>
+			streams:  53, words: 73144
+		worklib.cdns_uvm_pkg:sv <0x09e93786>
+			streams:  26, words: 34197
+		worklib.cdns_uvm_pkg:sv <0x52989eb9>
+			streams:   8, words:  4031
+		worklib.cdns_uvm_pkg:sv <0x7fc087f2>
+			streams:  10, words:  8705
 		worklib.uvm_pkg:sv <0x5530f1e6>
 			streams:  21, words: 31684
 		worklib.uvm_pkg:sv <0x20ca8d66>
@@ -101,6 +301,8 @@ xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-
 			streams:  22, words: 51001
 		worklib.uvm_pkg:sv <0x3632377b>
 			streams:  22, words: 52051
+		worklib.uvm_pkg:sv <0x2c8fa590>
+			streams:  23, words: 26370
 		worklib.uvm_pkg:sv <0x382186b7>
 			streams:  20, words: 50666
 		worklib.uvm_pkg:sv <0x4ac6a551>
@@ -111,16 +313,86 @@ xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-
 			streams:  20, words: 36681
 		worklib.uvm_pkg:sv <0x3adc007e>
 			streams:  20, words: 23796
+		worklib.uvm_pkg:sv <0x377f5348>
+			streams:  23, words: 25306
+		worklib.uvm_pkg:sv <0x197fd08b>
+			streams:  23, words: 27304
+		worklib.uvm_pkg:sv <0x2d249bb3>
+			streams:  30, words: 41842
 		worklib.uvm_pkg:sv <0x19df72d9>
 			streams:  20, words: 28983
 		worklib.uvm_pkg:sv <0x24bf1345>
 			streams:  20, words: 28323
 		worklib.usb_phy_tb_pkg:sv <0x0651cfee>
 			streams:  24, words: 35014
+		worklib.uvm_pkg:sv <0x532f3f96>
+			streams:   7, words:  3099
 		worklib.uvm_pkg:sv <0x75aa613b>
 			streams:  24, words: 38812
+		worklib.uvm_pkg:sv <0x389a8d81>
+			streams:  24, words: 35600
+		worklib.uvm_pkg:sv <0x6a099c4a>
+			streams:  29, words: 70056
+		worklib.uvm_pkg:sv <0x3cd25a52>
+			streams: 102, words: 156792
+		worklib.uvm_pkg:sv <0x5a93132d>
+			streams:  42, words: 273539
+		worklib.uvm_pkg:sv <0x65af86a4>
+			streams:   7, words:  3099
+		worklib.uvm_pkg:sv <0x55516ddb>
+			streams:  59, words: 71750
+		worklib.usb_phy_tb_pkg:sv <0x032c39ac>
+			streams:  23, words: 31286
+		worklib.uvm_pkg:sv <0x581bc4a3>
+			streams:   8, words:  4212
+		worklib.uvm_pkg:sv <0x29a0a059>
+			streams:  24, words: 46888
+		worklib.uvm_pkg:sv <0x345a40e0>
+			streams:   7, words:  3099
+		worklib.uvm_pkg:sv <0x2e0e57ea>
+			streams: 104, words: 167327
+		worklib.uvm_pkg:sv <0x590d11ca>
+			streams:  23, words: 36954
+		worklib.uvm_pkg:sv <0x25d27f52>
+			streams:  29, words: 27429
+		worklib.uvm_pkg:sv <0x4e25d4e0>
+			streams: 137, words: 231124
+		worklib.uvm_pkg:sv <0x74d86bd8>
+			streams: 259, words: 313323
+		worklib.uvm_pkg:sv <0x445ebd12>
+			streams:  23, words: 82537
+		worklib.uvm_pkg:sv <0x26339936>
+			streams:  22, words: 20734
+		worklib.uvm_pkg:sv <0x19fc99c8>
+			streams:  33, words: 48649
+		worklib.uvm_pkg:sv <0x095c001c>
+			streams: 258, words: 311484
+		worklib.uvm_pkg:sv <0x417a5b9e>
+			streams:  23, words: 116205
 		worklib.top_tb:sv <0x228a9e43>
 			streams:  97, words: 111138
+		worklib.uvm_pkg:sv <0x3b4289bb>
+			streams:  25, words: 41855
+		worklib.uvm_pkg:sv <0x15ec4de0>
+			streams:  24, words: 27681
+		worklib.uvm_pkg:sv <0x26b81979>
+			streams:  24, words: 67422
+		worklib.usb_phy_tb_pkg:sv <0x1d3b5afe>
+			streams:   0, words:     0
+		worklib.cdns_uvm_pkg:sv <0x18b9b108>
+			streams: 128, words: 240666
+		worklib.cdns_uvmapi:svp <0x7cefb11b>
+			streams:  27, words: 31790
+		worklib.cdns_assert2uvm_pkg:sv <0x323fe75a>
+			streams:   3, words:  2239
+		worklib.uvm_pkg:sv <0x6451fbea>
+			streams: 3939, words: 6487026
+		worklib.usb_phy_if:sv <0x33e406de>
+			streams:  66, words: 35593
+		worklib.usb_bus_if:sv <0x4ef01904>
+			streams:  33, words: 16941
+		worklib.phy_tx_top:sv <0x600d8350>
+			streams:  56, words: 15678
 	Building instance specific data structures.
 	Loading native compiled code:     .................... Done
 	Design hierarchy summary:
@@ -712,4 +984,4 @@ UVM_FATAL :    0
 Simulation complete via $finish(1) at time 943 NS + 46
 /tools/cadence_march2021/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_root.svh:457     $finish;
 xcelium> exit
-TOOL:	xrun(64)	20.09-s009: Exiting on Nov 27, 2026 at 18:18:10 IST  (total: 00:00:04)
+TOOL:	xrun(64)	20.09-s009: Exiting on Nov 27, 2026 at 18:43:12 IST  (total: 00:00:08)
