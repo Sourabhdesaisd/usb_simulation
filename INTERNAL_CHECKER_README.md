@@ -107,3 +107,21 @@ LS divider and aligns the first reference count accordingly. This prevents a
 one-system-clock phase error in the independent `ce` model. The checker report
 also prints per-block mismatch totals so the next simulation distinguishes a
 CDR-only problem from TX/RX checker issues.
+
+## Checker diagnostic corrections (30 Nov 2026)
+
+- The SIPO reference model now forms the expected completed byte from the
+  pre-shift reference register, matching the RTL's nonblocking assignment
+  semantics. Previously the reference shifted first and then used the shifted
+  value to construct the output byte, duplicating the incoming bit.
+- The CDR phase-index range check now runs only when a recovered-bit strobe and
+  clock enable cause the sampler to consume a tap. Intermediate NCO phase
+  values 40..63 are not, by themselves, invalid samples; the sampler input is
+  only functionally consumed on the bit strobe.
+- The checker reports the first mismatch for each unique check ID and retains
+  full cumulative mismatch totals. This prevents repeated errors from one
+  checker from hiding first-failure diagnostics from other blocks.
+
+These are checker corrections, not DUT RTL changes. They still require a new
+Xcelium compile/run. Any remaining `CDR_*`, `RX_SIPO`, or `RX_RESET` failures
+must be treated as unresolved until their first-failure messages are reviewed.

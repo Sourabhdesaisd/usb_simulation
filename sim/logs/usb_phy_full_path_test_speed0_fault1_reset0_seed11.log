@@ -1,5 +1,5 @@
 xrun(64): 20.09-s009: (c) Copyright 1995-2021 Cadence Design Systems, Inc.
-TOOL:	xrun(64)	20.09-s009: Started on Nov 30, 2026 at 14:35:26 IST
+TOOL:	xrun(64)	20.09-s009: Started on Nov 30, 2026 at 16:45:13 IST
 xrun
 	-64bit
 	-uvm
@@ -320,43 +320,43 @@ xmelab: *W,COVDCL: By default expression coverage is scored only for Verilog log
 			streams:   8, words:  4031
 		worklib.cdns_uvm_pkg:sv <0x01eed89e>
 			streams:  10, words:  8705
-		worklib.uvm_pkg:sv <0x39752f92>
+		worklib.uvm_pkg:sv <0x73570ae8>
 			streams:  24, words: 37967
-		worklib.uvm_pkg:sv <0x4ac5117f>
+		worklib.uvm_pkg:sv <0x73b07132>
 			streams:  23, words: 38718
-		worklib.uvm_pkg:sv <0x0e1ea976>
+		worklib.uvm_pkg:sv <0x429ec985>
 			streams:  25, words: 40060
-		worklib.uvm_pkg:sv <0x2dc47f29>
+		worklib.uvm_pkg:sv <0x3da80ddc>
 			streams:  25, words: 64166
-		worklib.uvm_pkg:sv <0x602926c1>
+		worklib.uvm_pkg:sv <0x47b4e0f0>
 			streams:  25, words: 68101
 		worklib.uvm_pkg:sv <0x6665cc72>
 			streams:  25, words: 26153
-		worklib.uvm_pkg:sv <0x509d9e35>
+		worklib.uvm_pkg:sv <0x7fc64a6f>
 			streams:  23, words: 57752
-		worklib.uvm_pkg:sv <0x31a7ec93>
+		worklib.uvm_pkg:sv <0x36426929>
 			streams:  24, words: 46347
-		worklib.uvm_pkg:sv <0x194770c0>
+		worklib.uvm_pkg:sv <0x07b55914>
 			streams:  29, words: 73687
-		worklib.uvm_pkg:sv <0x2cf5596e>
+		worklib.uvm_pkg:sv <0x42aa73d4>
 			streams:  23, words: 43423
-		worklib.uvm_pkg:sv <0x60b5a5ec>
+		worklib.uvm_pkg:sv <0x1705f23a>
 			streams:  23, words: 30079
-		worklib.uvm_pkg:sv <0x55d02560>
+		worklib.uvm_pkg:sv <0x6f5d7667>
 			streams:  25, words: 26272
-		worklib.uvm_pkg:sv <0x1c6567d3>
+		worklib.uvm_pkg:sv <0x5344d0ce>
 			streams:  25, words: 28270
 		worklib.uvm_pkg:sv <0x004f014c>
 			streams:  33, words: 44128
-		worklib.uvm_pkg:sv <0x5939173c>
+		worklib.uvm_pkg:sv <0x1a334ae8>
 			streams:  23, words: 34827
-		worklib.uvm_pkg:sv <0x1bc90dbd>
+		worklib.uvm_pkg:sv <0x5cb7720a>
 			streams:  23, words: 33668
-		worklib.usb_phy_tb_pkg:sv <0x55b26050>
+		worklib.usb_phy_tb_pkg:sv <0x52a4d785>
 			streams:  27, words: 41297
 		worklib.uvm_pkg:sv <0x6e61c5e8>
 			streams:   7, words:  3099
-		worklib.uvm_pkg:sv <0x3f59587c>
+		worklib.uvm_pkg:sv <0x3c627ce9>
 			streams:  26, words: 40310
 		worklib.uvm_pkg:sv <0x71294fba>
 			streams:  26, words: 36566
@@ -364,7 +364,7 @@ xmelab: *W,COVDCL: By default expression coverage is scored only for Verilog log
 			streams:  31, words: 71022
 		worklib.uvm_pkg:sv <0x2f0b20cb>
 			streams: 116, words: 174206
-		worklib.uvm_pkg:sv <0x5963810c>
+		worklib.uvm_pkg:sv <0x21674d92>
 			streams:  45, words: 307475
 		worklib.uvm_pkg:sv <0x1d46756c>
 			streams:   7, words:  3099
@@ -392,17 +392,17 @@ xmelab: *W,COVDCL: By default expression coverage is scored only for Verilog log
 			streams:  25, words: 83503
 		worklib.uvm_pkg:sv <0x0e3be4b3>
 			streams:  24, words: 21700
-		worklib.uvm_pkg:sv <0x0e954a5b>
-			streams:  37, words: 254685
+		worklib.uvm_pkg:sv <0x7a154c74>
+			streams:  37, words: 259979
 		worklib.uvm_pkg:sv <0x4fff4a51>
 			streams:  36, words: 51371
 		worklib.uvm_pkg:sv <0x2b04817d>
 			streams: 298, words: 341927
 		worklib.uvm_pkg:sv <0x655142fd>
 			streams:  25, words: 117171
-		worklib.top_tb:sv <0x594a7d34>
+		worklib.top_tb:sv <0x13cf350c>
 			streams: 314, words: 297608
-		worklib.uvm_pkg:sv <0x14733a7f>
+		worklib.uvm_pkg:sv <0x5defc206>
 			streams:  27, words: 42821
 		worklib.uvm_pkg:sv <0x2dccf106>
 			streams:  26, words: 28647
@@ -452,7 +452,7 @@ xmelab: *N,COVCGN: Coverage configuration file command "set_covergroup -new_inst
 		Modules:                      27      27
 		Interfaces:                    3       3
 		Verilog packages:              6       6
-		Registers:                 17458   11764
+		Registers:                 17459   11768
 		Scalar wires:                472       -
 		Vectored wires:              105       -
 		Named events:                  4      12
@@ -539,16 +539,16 @@ UVM_INFO ../apb_agent/phy_agent.sv(213) @ 0: uvm_test_top.env.phy_ag [PHY_AGENT]
 Name                         Type                    Size  Value
 ----------------------------------------------------------------
 phy_ag                       phy_agent               -     @3006
-  driver                     phy_driver              -     @4126
-    rsp_port                 uvm_analysis_port       -     @4225
-    seq_item_port            uvm_seq_item_pull_port  -     @4176
-  monitor                    phy_monitor             -     @3306
-    analysis_port            uvm_analysis_port       -     @3355
-    rx_analysis_port         uvm_analysis_port       -     @3404
-    rx_status_analysis_port  uvm_analysis_port       -     @3453
-  sequencer                  phy_sequencer           -     @3489
-    rsp_export               uvm_analysis_export     -     @3547
-    seq_item_export          uvm_seq_item_pull_imp   -     @4095
+  driver                     phy_driver              -     @4129
+    rsp_port                 uvm_analysis_port       -     @4228
+    seq_item_port            uvm_seq_item_pull_port  -     @4179
+  monitor                    phy_monitor             -     @3309
+    analysis_port            uvm_analysis_port       -     @3358
+    rx_analysis_port         uvm_analysis_port       -     @3407
+    rx_status_analysis_port  uvm_analysis_port       -     @3456
+  sequencer                  phy_sequencer           -     @3492
+    rsp_export               uvm_analysis_export     -     @3550
+    seq_item_export          uvm_seq_item_pull_imp   -     @4098
     arbitration_queue        array                   0     -    
     lock_queue               array                   0     -    
     num_last_reqs            integral                32    'd1  
@@ -559,34 +559,34 @@ UVM_INFO ../serial_agent/usb_bfm_agent.sv(224) @ 0: uvm_test_top.env.usb_ag [USB
 Name                   Type                        Size  Value
 --------------------------------------------------------------
 usb_ag                 usb_slave_model             -     @3046
-  decoded_txd_fifo     uvm_tlm_analysis_fifo #(T)  -     @7149
-    analysis_export    uvm_analysis_imp            -     @7389
-    get_ap             uvm_analysis_port           -     @7340
-    get_peek_export    uvm_get_peek_imp            -     @7244
-    put_ap             uvm_analysis_port           -     @7292
-    put_export         uvm_put_imp                 -     @7196
-  driven_rxd_fifo      uvm_tlm_analysis_fifo #(T)  -     @7419
-    analysis_export    uvm_analysis_imp            -     @7660
-    get_ap             uvm_analysis_port           -     @7611
-    get_peek_export    uvm_get_peek_imp            -     @7515
-    put_ap             uvm_analysis_port           -     @7563
-    put_export         uvm_put_imp                 -     @7467
-  driver               usb_bfm_driver              -     @6967
-    expected_rx_port   uvm_analysis_port           -     @7115
-    rsp_port           uvm_analysis_port           -     @7066
-    seq_item_port      uvm_seq_item_pull_port      -     @7017
-  monitor              usb_bfm_monitor             -     @6250
-    analysis_port      uvm_analysis_port           -     @6299
+  decoded_txd_fifo     uvm_tlm_analysis_fifo #(T)  -     @7152
+    analysis_export    uvm_analysis_imp            -     @7392
+    get_ap             uvm_analysis_port           -     @7343
+    get_peek_export    uvm_get_peek_imp            -     @7247
+    put_ap             uvm_analysis_port           -     @7295
+    put_export         uvm_put_imp                 -     @7199
+  driven_rxd_fifo      uvm_tlm_analysis_fifo #(T)  -     @7422
+    analysis_export    uvm_analysis_imp            -     @7663
+    get_ap             uvm_analysis_port           -     @7614
+    get_peek_export    uvm_get_peek_imp            -     @7518
+    put_ap             uvm_analysis_port           -     @7566
+    put_export         uvm_put_imp                 -     @7470
+  driver               usb_bfm_driver              -     @6970
+    expected_rx_port   uvm_analysis_port           -     @7118
+    rsp_port           uvm_analysis_port           -     @7069
+    seq_item_port      uvm_seq_item_pull_port      -     @7020
+  monitor              usb_bfm_monitor             -     @6253
+    analysis_port      uvm_analysis_port           -     @6302
   rxd_sent_ap          uvm_analysis_port           -     @3146
-  sequencer            usb_bfm_sequencer           -     @6335
-    rsp_export         uvm_analysis_export         -     @6392
-    seq_item_export    uvm_seq_item_pull_imp       -     @6936
+  sequencer            usb_bfm_sequencer           -     @6338
+    rsp_export         uvm_analysis_export         -     @6395
+    seq_item_export    uvm_seq_item_pull_imp       -     @6939
     arbitration_queue  array                       0     -    
     lock_queue         array                       0     -    
     num_last_reqs      integral                    32    'd1  
     num_last_rsps      integral                    32    'd1  
-  tx_wire_checker      usb_tx_wire_checker         -     @7711
-    txd_rcvd_ap        uvm_analysis_port           -     @7762
+  tx_wire_checker      usb_tx_wire_checker         -     @7714
+    txd_rcvd_ap        uvm_analysis_port           -     @7765
   txd_rcvd_ap          uvm_analysis_port           -     @3095
 --------------------------------------------------------------
 UVM_INFO ../env/usb_phy_env.sv(278) @ 0: uvm_test_top.env [USB_PHY_ENV] USB PHY UVM environment hierarchy
@@ -599,92 +599,92 @@ uvm_test_top                     usb_phy_full_path_test      -     @2869
     coverage                     usb_phy_coverage            -     @3225
     internal_checker             usb_phy_internal_checker    -     @3258
     phy_ag                       phy_agent                   -     @3006
-      driver                     phy_driver                  -     @4126
-        rsp_port                 uvm_analysis_port           -     @4225
-        seq_item_port            uvm_seq_item_pull_port      -     @4176
-      monitor                    phy_monitor                 -     @3306
-        analysis_port            uvm_analysis_port           -     @3355
-        rx_analysis_port         uvm_analysis_port           -     @3404
-        rx_status_analysis_port  uvm_analysis_port           -     @3453
-      sequencer                  phy_sequencer               -     @3489
-        rsp_export               uvm_analysis_export         -     @3547
-        seq_item_export          uvm_seq_item_pull_imp       -     @4095
+      driver                     phy_driver                  -     @4129
+        rsp_port                 uvm_analysis_port           -     @4228
+        seq_item_port            uvm_seq_item_pull_port      -     @4179
+      monitor                    phy_monitor                 -     @3309
+        analysis_port            uvm_analysis_port           -     @3358
+        rx_analysis_port         uvm_analysis_port           -     @3407
+        rx_status_analysis_port  uvm_analysis_port           -     @3456
+      sequencer                  phy_sequencer               -     @3492
+        rsp_export               uvm_analysis_export         -     @3550
+        seq_item_export          uvm_seq_item_pull_imp       -     @4098
         arbitration_queue        array                       0     -    
         lock_queue               array                       0     -    
         num_last_reqs            integral                    32    'd1  
         num_last_rsps            integral                    32    'd1  
     scoreboard                   usb_phy_scb                 -     @3186
-      bus_fifo                   uvm_tlm_analysis_fifo #(T)  -     @5648
-        analysis_export          uvm_analysis_imp            -     @5896
-        get_ap                   uvm_analysis_port           -     @5846
-        get_peek_export          uvm_get_peek_imp            -     @5748
-        put_ap                   uvm_analysis_port           -     @5797
-        put_export               uvm_put_imp                 -     @5697
-      expected_rx_fifo           uvm_tlm_analysis_fifo #(T)  -     @5926
-        analysis_export          uvm_analysis_imp            -     @6167
-        get_ap                   uvm_analysis_port           -     @6118
-        get_peek_export          uvm_get_peek_imp            -     @6022
-        put_ap                   uvm_analysis_port           -     @6070
-        put_export               uvm_put_imp                 -     @5974
-      phy_fifo                   uvm_tlm_analysis_fifo #(T)  -     @4292
-        analysis_export          uvm_analysis_imp            -     @4534
-        get_ap                   uvm_analysis_port           -     @4484
-        get_peek_export          uvm_get_peek_imp            -     @4388
-        put_ap                   uvm_analysis_port           -     @4436
-        put_export               uvm_put_imp                 -     @4340
-      rx_fifo                    uvm_tlm_analysis_fifo #(T)  -     @5106
-        analysis_export          uvm_analysis_imp            -     @5347
-        get_ap                   uvm_analysis_port           -     @5298
-        get_peek_export          uvm_get_peek_imp            -     @5202
-        put_ap                   uvm_analysis_port           -     @5250
-        put_export               uvm_put_imp                 -     @5154
-      rx_status_fifo             uvm_tlm_analysis_fifo #(T)  -     @5377
-        analysis_export          uvm_analysis_imp            -     @5618
-        get_ap                   uvm_analysis_port           -     @5569
-        get_peek_export          uvm_get_peek_imp            -     @5473
-        put_ap                   uvm_analysis_port           -     @5521
-        put_export               uvm_put_imp                 -     @5425
-      rxd_fifo                   uvm_tlm_analysis_fifo #(T)  -     @4835
-        analysis_export          uvm_analysis_imp            -     @5076
-        get_ap                   uvm_analysis_port           -     @5027
-        get_peek_export          uvm_get_peek_imp            -     @4931
-        put_ap                   uvm_analysis_port           -     @4979
-        put_export               uvm_put_imp                 -     @4883
-      txd_fifo                   uvm_tlm_analysis_fifo #(T)  -     @4564
-        analysis_export          uvm_analysis_imp            -     @4805
-        get_ap                   uvm_analysis_port           -     @4756
-        get_peek_export          uvm_get_peek_imp            -     @4660
-        put_ap                   uvm_analysis_port           -     @4708
-        put_export               uvm_put_imp                 -     @4612
+      bus_fifo                   uvm_tlm_analysis_fifo #(T)  -     @5651
+        analysis_export          uvm_analysis_imp            -     @5899
+        get_ap                   uvm_analysis_port           -     @5849
+        get_peek_export          uvm_get_peek_imp            -     @5751
+        put_ap                   uvm_analysis_port           -     @5800
+        put_export               uvm_put_imp                 -     @5700
+      expected_rx_fifo           uvm_tlm_analysis_fifo #(T)  -     @5929
+        analysis_export          uvm_analysis_imp            -     @6170
+        get_ap                   uvm_analysis_port           -     @6121
+        get_peek_export          uvm_get_peek_imp            -     @6025
+        put_ap                   uvm_analysis_port           -     @6073
+        put_export               uvm_put_imp                 -     @5977
+      phy_fifo                   uvm_tlm_analysis_fifo #(T)  -     @4295
+        analysis_export          uvm_analysis_imp            -     @4537
+        get_ap                   uvm_analysis_port           -     @4487
+        get_peek_export          uvm_get_peek_imp            -     @4391
+        put_ap                   uvm_analysis_port           -     @4439
+        put_export               uvm_put_imp                 -     @4343
+      rx_fifo                    uvm_tlm_analysis_fifo #(T)  -     @5109
+        analysis_export          uvm_analysis_imp            -     @5350
+        get_ap                   uvm_analysis_port           -     @5301
+        get_peek_export          uvm_get_peek_imp            -     @5205
+        put_ap                   uvm_analysis_port           -     @5253
+        put_export               uvm_put_imp                 -     @5157
+      rx_status_fifo             uvm_tlm_analysis_fifo #(T)  -     @5380
+        analysis_export          uvm_analysis_imp            -     @5621
+        get_ap                   uvm_analysis_port           -     @5572
+        get_peek_export          uvm_get_peek_imp            -     @5476
+        put_ap                   uvm_analysis_port           -     @5524
+        put_export               uvm_put_imp                 -     @5428
+      rxd_fifo                   uvm_tlm_analysis_fifo #(T)  -     @4838
+        analysis_export          uvm_analysis_imp            -     @5079
+        get_ap                   uvm_analysis_port           -     @5030
+        get_peek_export          uvm_get_peek_imp            -     @4934
+        put_ap                   uvm_analysis_port           -     @4982
+        put_export               uvm_put_imp                 -     @4886
+      txd_fifo                   uvm_tlm_analysis_fifo #(T)  -     @4567
+        analysis_export          uvm_analysis_imp            -     @4808
+        get_ap                   uvm_analysis_port           -     @4759
+        get_peek_export          uvm_get_peek_imp            -     @4663
+        put_ap                   uvm_analysis_port           -     @4711
+        put_export               uvm_put_imp                 -     @4615
     usb_ag                       usb_slave_model             -     @3046
-      decoded_txd_fifo           uvm_tlm_analysis_fifo #(T)  -     @7149
-        analysis_export          uvm_analysis_imp            -     @7389
-        get_ap                   uvm_analysis_port           -     @7340
-        get_peek_export          uvm_get_peek_imp            -     @7244
-        put_ap                   uvm_analysis_port           -     @7292
-        put_export               uvm_put_imp                 -     @7196
-      driven_rxd_fifo            uvm_tlm_analysis_fifo #(T)  -     @7419
-        analysis_export          uvm_analysis_imp            -     @7660
-        get_ap                   uvm_analysis_port           -     @7611
-        get_peek_export          uvm_get_peek_imp            -     @7515
-        put_ap                   uvm_analysis_port           -     @7563
-        put_export               uvm_put_imp                 -     @7467
-      driver                     usb_bfm_driver              -     @6967
-        expected_rx_port         uvm_analysis_port           -     @7115
-        rsp_port                 uvm_analysis_port           -     @7066
-        seq_item_port            uvm_seq_item_pull_port      -     @7017
-      monitor                    usb_bfm_monitor             -     @6250
-        analysis_port            uvm_analysis_port           -     @6299
+      decoded_txd_fifo           uvm_tlm_analysis_fifo #(T)  -     @7152
+        analysis_export          uvm_analysis_imp            -     @7392
+        get_ap                   uvm_analysis_port           -     @7343
+        get_peek_export          uvm_get_peek_imp            -     @7247
+        put_ap                   uvm_analysis_port           -     @7295
+        put_export               uvm_put_imp                 -     @7199
+      driven_rxd_fifo            uvm_tlm_analysis_fifo #(T)  -     @7422
+        analysis_export          uvm_analysis_imp            -     @7663
+        get_ap                   uvm_analysis_port           -     @7614
+        get_peek_export          uvm_get_peek_imp            -     @7518
+        put_ap                   uvm_analysis_port           -     @7566
+        put_export               uvm_put_imp                 -     @7470
+      driver                     usb_bfm_driver              -     @6970
+        expected_rx_port         uvm_analysis_port           -     @7118
+        rsp_port                 uvm_analysis_port           -     @7069
+        seq_item_port            uvm_seq_item_pull_port      -     @7020
+      monitor                    usb_bfm_monitor             -     @6253
+        analysis_port            uvm_analysis_port           -     @6302
       rxd_sent_ap                uvm_analysis_port           -     @3146
-      sequencer                  usb_bfm_sequencer           -     @6335
-        rsp_export               uvm_analysis_export         -     @6392
-        seq_item_export          uvm_seq_item_pull_imp       -     @6936
+      sequencer                  usb_bfm_sequencer           -     @6338
+        rsp_export               uvm_analysis_export         -     @6395
+        seq_item_export          uvm_seq_item_pull_imp       -     @6939
         arbitration_queue        array                       0     -    
         lock_queue               array                       0     -    
         num_last_reqs            integral                    32    'd1  
         num_last_rsps            integral                    32    'd1  
-      tx_wire_checker            usb_tx_wire_checker         -     @7711
-        txd_rcvd_ap              uvm_analysis_port           -     @7762
+      tx_wire_checker            usb_tx_wire_checker         -     @7714
+        txd_rcvd_ap              uvm_analysis_port           -     @7765
       txd_rcvd_ap                uvm_analysis_port           -     @3095
 ------------------------------------------------------------------------
 
@@ -698,92 +698,92 @@ uvm_test_top                     usb_phy_full_path_test      -     @2869
     coverage                     usb_phy_coverage            -     @3225
     internal_checker             usb_phy_internal_checker    -     @3258
     phy_ag                       phy_agent                   -     @3006
-      driver                     phy_driver                  -     @4126
-        rsp_port                 uvm_analysis_port           -     @4225
-        seq_item_port            uvm_seq_item_pull_port      -     @4176
-      monitor                    phy_monitor                 -     @3306
-        analysis_port            uvm_analysis_port           -     @3355
-        rx_analysis_port         uvm_analysis_port           -     @3404
-        rx_status_analysis_port  uvm_analysis_port           -     @3453
-      sequencer                  phy_sequencer               -     @3489
-        rsp_export               uvm_analysis_export         -     @3547
-        seq_item_export          uvm_seq_item_pull_imp       -     @4095
+      driver                     phy_driver                  -     @4129
+        rsp_port                 uvm_analysis_port           -     @4228
+        seq_item_port            uvm_seq_item_pull_port      -     @4179
+      monitor                    phy_monitor                 -     @3309
+        analysis_port            uvm_analysis_port           -     @3358
+        rx_analysis_port         uvm_analysis_port           -     @3407
+        rx_status_analysis_port  uvm_analysis_port           -     @3456
+      sequencer                  phy_sequencer               -     @3492
+        rsp_export               uvm_analysis_export         -     @3550
+        seq_item_export          uvm_seq_item_pull_imp       -     @4098
         arbitration_queue        array                       0     -    
         lock_queue               array                       0     -    
         num_last_reqs            integral                    32    'd1  
         num_last_rsps            integral                    32    'd1  
     scoreboard                   usb_phy_scb                 -     @3186
-      bus_fifo                   uvm_tlm_analysis_fifo #(T)  -     @5648
-        analysis_export          uvm_analysis_imp            -     @5896
-        get_ap                   uvm_analysis_port           -     @5846
-        get_peek_export          uvm_get_peek_imp            -     @5748
-        put_ap                   uvm_analysis_port           -     @5797
-        put_export               uvm_put_imp                 -     @5697
-      expected_rx_fifo           uvm_tlm_analysis_fifo #(T)  -     @5926
-        analysis_export          uvm_analysis_imp            -     @6167
-        get_ap                   uvm_analysis_port           -     @6118
-        get_peek_export          uvm_get_peek_imp            -     @6022
-        put_ap                   uvm_analysis_port           -     @6070
-        put_export               uvm_put_imp                 -     @5974
-      phy_fifo                   uvm_tlm_analysis_fifo #(T)  -     @4292
-        analysis_export          uvm_analysis_imp            -     @4534
-        get_ap                   uvm_analysis_port           -     @4484
-        get_peek_export          uvm_get_peek_imp            -     @4388
-        put_ap                   uvm_analysis_port           -     @4436
-        put_export               uvm_put_imp                 -     @4340
-      rx_fifo                    uvm_tlm_analysis_fifo #(T)  -     @5106
-        analysis_export          uvm_analysis_imp            -     @5347
-        get_ap                   uvm_analysis_port           -     @5298
-        get_peek_export          uvm_get_peek_imp            -     @5202
-        put_ap                   uvm_analysis_port           -     @5250
-        put_export               uvm_put_imp                 -     @5154
-      rx_status_fifo             uvm_tlm_analysis_fifo #(T)  -     @5377
-        analysis_export          uvm_analysis_imp            -     @5618
-        get_ap                   uvm_analysis_port           -     @5569
-        get_peek_export          uvm_get_peek_imp            -     @5473
-        put_ap                   uvm_analysis_port           -     @5521
-        put_export               uvm_put_imp                 -     @5425
-      rxd_fifo                   uvm_tlm_analysis_fifo #(T)  -     @4835
-        analysis_export          uvm_analysis_imp            -     @5076
-        get_ap                   uvm_analysis_port           -     @5027
-        get_peek_export          uvm_get_peek_imp            -     @4931
-        put_ap                   uvm_analysis_port           -     @4979
-        put_export               uvm_put_imp                 -     @4883
-      txd_fifo                   uvm_tlm_analysis_fifo #(T)  -     @4564
-        analysis_export          uvm_analysis_imp            -     @4805
-        get_ap                   uvm_analysis_port           -     @4756
-        get_peek_export          uvm_get_peek_imp            -     @4660
-        put_ap                   uvm_analysis_port           -     @4708
-        put_export               uvm_put_imp                 -     @4612
+      bus_fifo                   uvm_tlm_analysis_fifo #(T)  -     @5651
+        analysis_export          uvm_analysis_imp            -     @5899
+        get_ap                   uvm_analysis_port           -     @5849
+        get_peek_export          uvm_get_peek_imp            -     @5751
+        put_ap                   uvm_analysis_port           -     @5800
+        put_export               uvm_put_imp                 -     @5700
+      expected_rx_fifo           uvm_tlm_analysis_fifo #(T)  -     @5929
+        analysis_export          uvm_analysis_imp            -     @6170
+        get_ap                   uvm_analysis_port           -     @6121
+        get_peek_export          uvm_get_peek_imp            -     @6025
+        put_ap                   uvm_analysis_port           -     @6073
+        put_export               uvm_put_imp                 -     @5977
+      phy_fifo                   uvm_tlm_analysis_fifo #(T)  -     @4295
+        analysis_export          uvm_analysis_imp            -     @4537
+        get_ap                   uvm_analysis_port           -     @4487
+        get_peek_export          uvm_get_peek_imp            -     @4391
+        put_ap                   uvm_analysis_port           -     @4439
+        put_export               uvm_put_imp                 -     @4343
+      rx_fifo                    uvm_tlm_analysis_fifo #(T)  -     @5109
+        analysis_export          uvm_analysis_imp            -     @5350
+        get_ap                   uvm_analysis_port           -     @5301
+        get_peek_export          uvm_get_peek_imp            -     @5205
+        put_ap                   uvm_analysis_port           -     @5253
+        put_export               uvm_put_imp                 -     @5157
+      rx_status_fifo             uvm_tlm_analysis_fifo #(T)  -     @5380
+        analysis_export          uvm_analysis_imp            -     @5621
+        get_ap                   uvm_analysis_port           -     @5572
+        get_peek_export          uvm_get_peek_imp            -     @5476
+        put_ap                   uvm_analysis_port           -     @5524
+        put_export               uvm_put_imp                 -     @5428
+      rxd_fifo                   uvm_tlm_analysis_fifo #(T)  -     @4838
+        analysis_export          uvm_analysis_imp            -     @5079
+        get_ap                   uvm_analysis_port           -     @5030
+        get_peek_export          uvm_get_peek_imp            -     @4934
+        put_ap                   uvm_analysis_port           -     @4982
+        put_export               uvm_put_imp                 -     @4886
+      txd_fifo                   uvm_tlm_analysis_fifo #(T)  -     @4567
+        analysis_export          uvm_analysis_imp            -     @4808
+        get_ap                   uvm_analysis_port           -     @4759
+        get_peek_export          uvm_get_peek_imp            -     @4663
+        put_ap                   uvm_analysis_port           -     @4711
+        put_export               uvm_put_imp                 -     @4615
     usb_ag                       usb_slave_model             -     @3046
-      decoded_txd_fifo           uvm_tlm_analysis_fifo #(T)  -     @7149
-        analysis_export          uvm_analysis_imp            -     @7389
-        get_ap                   uvm_analysis_port           -     @7340
-        get_peek_export          uvm_get_peek_imp            -     @7244
-        put_ap                   uvm_analysis_port           -     @7292
-        put_export               uvm_put_imp                 -     @7196
-      driven_rxd_fifo            uvm_tlm_analysis_fifo #(T)  -     @7419
-        analysis_export          uvm_analysis_imp            -     @7660
-        get_ap                   uvm_analysis_port           -     @7611
-        get_peek_export          uvm_get_peek_imp            -     @7515
-        put_ap                   uvm_analysis_port           -     @7563
-        put_export               uvm_put_imp                 -     @7467
-      driver                     usb_bfm_driver              -     @6967
-        expected_rx_port         uvm_analysis_port           -     @7115
-        rsp_port                 uvm_analysis_port           -     @7066
-        seq_item_port            uvm_seq_item_pull_port      -     @7017
-      monitor                    usb_bfm_monitor             -     @6250
-        analysis_port            uvm_analysis_port           -     @6299
+      decoded_txd_fifo           uvm_tlm_analysis_fifo #(T)  -     @7152
+        analysis_export          uvm_analysis_imp            -     @7392
+        get_ap                   uvm_analysis_port           -     @7343
+        get_peek_export          uvm_get_peek_imp            -     @7247
+        put_ap                   uvm_analysis_port           -     @7295
+        put_export               uvm_put_imp                 -     @7199
+      driven_rxd_fifo            uvm_tlm_analysis_fifo #(T)  -     @7422
+        analysis_export          uvm_analysis_imp            -     @7663
+        get_ap                   uvm_analysis_port           -     @7614
+        get_peek_export          uvm_get_peek_imp            -     @7518
+        put_ap                   uvm_analysis_port           -     @7566
+        put_export               uvm_put_imp                 -     @7470
+      driver                     usb_bfm_driver              -     @6970
+        expected_rx_port         uvm_analysis_port           -     @7118
+        rsp_port                 uvm_analysis_port           -     @7069
+        seq_item_port            uvm_seq_item_pull_port      -     @7020
+      monitor                    usb_bfm_monitor             -     @6253
+        analysis_port            uvm_analysis_port           -     @6302
       rxd_sent_ap                uvm_analysis_port           -     @3146
-      sequencer                  usb_bfm_sequencer           -     @6335
-        rsp_export               uvm_analysis_export         -     @6392
-        seq_item_export          uvm_seq_item_pull_imp       -     @6936
+      sequencer                  usb_bfm_sequencer           -     @6338
+        rsp_export               uvm_analysis_export         -     @6395
+        seq_item_export          uvm_seq_item_pull_imp       -     @6939
         arbitration_queue        array                       0     -    
         lock_queue               array                       0     -    
         num_last_reqs            integral                    32    'd1  
         num_last_rsps            integral                    32    'd1  
-      tx_wire_checker            usb_tx_wire_checker         -     @7711
-        txd_rcvd_ap              uvm_analysis_port           -     @7762
+      tx_wire_checker            usb_tx_wire_checker         -     @7714
+        txd_rcvd_ap              uvm_analysis_port           -     @7765
       txd_rcvd_ap                uvm_analysis_port           -     @3095
 ------------------------------------------------------------------------
 
@@ -795,47 +795,11 @@ UVM_INFO ../apb_agent/phy_driver.sv(79) @ 21: uvm_test_top.env.phy_ag.driver [PH
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(92) @ 23: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] USB BFM driver started
 UVM_INFO ../env/usb_phy_scb.sv(344) @ 25: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=0 speed=LS data=0x00 SOP=1 EOP=1 SOF=0
 UVM_INFO ../env/usb_phy_scb.sv(433) @ 25: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=0 SPEED=0 DATA=0x00 VALID=1 READY=1 SOP=1 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 164: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 40
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 166: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 40
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 168: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 40
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 170: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 40
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 172: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 40
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 174: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 40
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 176: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 40
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 178: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 40
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 180: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 42
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 182: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 42
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 184: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 42
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 186: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 42
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 188: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 42
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 190: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 42
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 192: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 42
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 194: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 42
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 196: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 44
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 198: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 44
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 200: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 44
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 202: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 44
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 204: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 44
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 206: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 44
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 208: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 44
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 210: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 44
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 212: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 45
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 214: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 45
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 216: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 45
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 218: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 45
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 220: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 45
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 222: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 45
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 224: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 45
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 226: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 45
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 228: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 47
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 230: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 47
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 232: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 47
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 234: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 47
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 236: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 47
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 238: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 47
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 240: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 47
-UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 242: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 47
-UVM_ERROR ../env/usb_phy_internal_checker.sv(187) @ 244: uvm_test_top.env.internal_checker [USB_INT_CHK] Further internal checker errors are suppressed; counters continue accumulating
+UVM_ERROR ../env/usb_phy_internal_checker.sv(203) @ 1306: uvm_test_top.env.internal_checker [CDR_SYNC] rx_serial two-flop synchronizer output mismatch
+UVM_ERROR ../env/usb_phy_internal_checker.sv(203) @ 1310: uvm_test_top.env.internal_checker [CDR_DEGLITCH] deglitch mismatch: expected=1 observed=0
+UVM_ERROR ../env/usb_phy_internal_checker.sv(203) @ 1310: uvm_test_top.env.internal_checker [CDR_TED] TED edge detect is not the independent rx_s XOR rx_s_d result
+UVM_ERROR ../env/usb_phy_internal_checker.sv(203) @ 9652: uvm_test_top.env.internal_checker [CDR_NCO] step mismatch: expected=427819 observed=419174 allowed=[411041,427819]
+UVM_ERROR ../env/usb_phy_internal_checker.sv(203) @ 11204: uvm_test_top.env.internal_checker [CDR_SAMPLER] sample tap mismatch: model index=0 frac=1 expected=0 observed=1
 UVM_INFO ../apb_agent/phy_driver.sv(266) @ 13461: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 1: PHY_TXN ID=0 SPEED=0 DATA=0x00 VALID=1 READY=0 SOP=1 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../serial_agent/usb_slave_model.sv(143) @ 13463: uvm_test_top.env.usb_ag.tx_wire_checker [USB_TX_WIRE] packet 1    MATCH speed=LS bytes=1 symbols_expected=19 symbols_actual=19 cycles_expected=6080 cycles_actual=6080
 UVM_INFO ../env/usb_phy_scb.sv(464) @ 13463: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[0]    MATCH expected=0x00 actual_wire=0x00 speed_exp=LS speed_actual=LS SOP_exp/actual=1/1 EOP_exp/actual=1/1
@@ -852,6 +816,7 @@ UVM_INFO ../env/usb_phy_scb.sv(344) @ 13477: uvm_test_top.env.scoreboard [USB_TX
 UVM_INFO ../env/usb_phy_scb.sv(433) @ 13477: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=4 SPEED=0 DATA=0x80 VALID=1 READY=1 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../env/usb_phy_scb.sv(586) @ 14267: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=0 actual=0x00 SOP=1 EOP=1; no expected byte (fault or unexpected output)
 UVM_INFO ../env/usb_phy_scb.sv(671) @ 14267: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=0 SPEED=0 DATA=0x00 VALID=1 READY=0 SOP=1 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
+UVM_ERROR ../env/usb_phy_internal_checker.sv(203) @ 15396: uvm_test_top.env.internal_checker [CDR_LOOP] I delta mismatch: expected=-5632 observed=-4864
 UVM_INFO ../env/usb_phy_scb.sv(586) @ 31869: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=1 actual=0xff SOP=1 EOP=0; no expected byte (fault or unexpected output)
 UVM_INFO ../env/usb_phy_scb.sv(671) @ 31869: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=1 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../env/usb_phy_scb.sv(586) @ 37645: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=2 actual=0xff SOP=0 EOP=0; no expected byte (fault or unexpected output)
@@ -1159,6 +1124,7 @@ UVM_INFO ../env/usb_phy_scb.sv(582) @ 230173: uvm_test_top.env.scoreboard [USB_R
 UVM_INFO ../env/usb_phy_scb.sv(671) @ 230173: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=29 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 230508: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=2 duration=320
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 230508: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=2 SPEED=0 DP=0 DM=0 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=0 ANALOG_EN=0 DURATION=320 IDLE=0
+UVM_ERROR ../env/usb_phy_internal_checker.sv(203) @ 230516: uvm_test_top.env.internal_checker [CDR_FSM] state mismatch: expected=2 observed=3
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 231148: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=2 duration=320
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 231148: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=2 SPEED=0 DP=0 DM=1 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=1 ANALOG_EN=0 DURATION=320 IDLE=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(326) @ 231788: uvm_test_top.env.usb_ag.driver [USB_PEER_WIRE] packet id=2 speed=LS complete; checked_symbols/clocks=22720 line_errors=0
@@ -1258,6 +1224,7 @@ UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 263629: uvm_test_top.env.usb_a
 UVM_INFO ../env/usb_phy_scb.sv(582) @ 264267: uvm_test_top.env.scoreboard [USB_RX_COMPARE] byte id=33    MATCH speed=LS expected=0xa5 actual=0xa5 SOP_exp/actual=0/0 EOP_exp/actual=1/1 RxError=0
 UVM_INFO ../env/usb_phy_scb.sv(671) @ 264267: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=33 SPEED=0 DATA=0xa5 VALID=1 READY=0 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 271949: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=0 SPEED=0 DP=0 DM=0 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=0 ANALOG_EN=0 DURATION=1240 IDLE=640
+UVM_ERROR ../env/usb_phy_internal_checker.sv(203) @ 274962: uvm_test_top.env.internal_checker [RX_RESET] LS/FS bus reset detector mismatch: expected=1 observed=0
 UVM_INFO ../apb_agent/phy_monitor.sv(373) @ 274965: uvm_test_top.env.phy_ag.monitor [PHY_MON_STATUS] PHY_TXN ID=0 SPEED=0 DATA=0x00 VALID=0 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=1
 UVM_INFO ../env/usb_phy_scb.sv(721) @ 274965: uvm_test_top.env.scoreboard [USB_RX_STATUS] status id=0 actual RxError/stuff/align/line/sync/bus_reset=0/0/0/0/0/1 configured_expected RxError/stuff/line/sync=0/0/0/0
 UVM_INFO ../env/usb_phy_scb.sv(792) @ 274965: uvm_test_top.env.scoreboard [USB_SCB_RX_STATUS] USB bus reset detected
@@ -1266,9 +1233,17 @@ UVM_INFO ../env/usb_phy_scb.sv(721) @ 275223: uvm_test_top.env.scoreboard [USB_R
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 275709: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=0 duration=1240
 UVM_INFO /tools/cadence_march2021/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_objection.svh(1268) @ 275719: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
 UVM_INFO ../env/usb_phy_coverage.sv(112) @ 275719: uvm_test_top.env.coverage [USB_COV] TX=63.3% RX=45.8% STATUS=26.7% | sample_events TX=3 RX=6 STATUS=1
-UVM_INFO ../env/usb_phy_internal_checker.sv(1575) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] Internal checker summary: errors=731983 TX_FIFO=71357 TX_PISO=224 TX_STUFF=80960 TX_NRZI=81920 TX_LINE/MUX=164800 TX_EOP=3840 RX_ANALOG=137850 RX_LINE=419 RX_SYNC_EOP=16551 RX_NRZI=716 RX_UNSTUFF=576 RX_SIPO=544 RX_CTRL=103866 RX_RESET=6071 CDR_OS=137850 CDR_FULL=137850
-UVM_INFO ../env/usb_phy_internal_checker.sv(1579) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] Mismatch counts by block: TX_FIFO=0 TX_PISO=0 TX_STUFF=0 TX_NRZI=0 TX_LINE/MUX=0 TX_EOP=0 RX_ANALOG=0 RX_LINE=0 RX_SYNC_EOP=0 RX_NRZI=0 RX_UNSTUFF=0 RX_SIPO=45415 RX_CTRL=0 RX_RESET=1 CDR=686567
-UVM_ERROR ../env/usb_phy_internal_checker.sv(1581) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] Internal reference checking detected 731983 DUT mismatches
+UVM_INFO ../env/usb_phy_internal_checker.sv(1602) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] Internal checker summary: errors=636420 TX_FIFO=71357 TX_PISO=224 TX_STUFF=80960 TX_NRZI=81920 TX_LINE/MUX=164800 TX_EOP=3840 RX_ANALOG=137850 RX_LINE=419 RX_SYNC_EOP=16551 RX_NRZI=716 RX_UNSTUFF=576 RX_SIPO=544 RX_CTRL=103866 RX_RESET=6071 CDR_OS=137850 CDR_FULL=137850
+UVM_INFO ../env/usb_phy_internal_checker.sv(1606) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] Mismatch counts by block: TX_FIFO=0 TX_PISO=0 TX_STUFF=0 TX_NRZI=0 TX_LINE/MUX=0 TX_EOP=0 RX_ANALOG=0 RX_LINE=0 RX_SYNC_EOP=0 RX_NRZI=0 RX_UNSTUFF=0 RX_SIPO=0 RX_CTRL=0 RX_RESET=1 CDR=636419
+UVM_INFO ../env/usb_phy_internal_checker.sv(1608) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] CHECK_ID=CDR_DEGLITCH mismatches=126 first_failure=deglitch mismatch: expected=1 observed=0
+UVM_INFO ../env/usb_phy_internal_checker.sv(1608) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] CHECK_ID=CDR_FSM mismatches=168 first_failure=state mismatch: expected=2 observed=3
+UVM_INFO ../env/usb_phy_internal_checker.sv(1608) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] CHECK_ID=CDR_LOOP mismatches=153427 first_failure=I delta mismatch: expected=-5632 observed=-4864
+UVM_INFO ../env/usb_phy_internal_checker.sv(1608) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] CHECK_ID=CDR_NCO mismatches=299563 first_failure=step mismatch: expected=427819 observed=419174 allowed=[411041,427819]
+UVM_INFO ../env/usb_phy_internal_checker.sv(1608) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] CHECK_ID=CDR_SAMPLER mismatches=13198 first_failure=sample tap mismatch: model index=0 frac=1 expected=0 observed=1
+UVM_INFO ../env/usb_phy_internal_checker.sv(1608) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] CHECK_ID=CDR_SYNC mismatches=499 first_failure=rx_serial two-flop synchronizer output mismatch
+UVM_INFO ../env/usb_phy_internal_checker.sv(1608) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] CHECK_ID=CDR_TED mismatches=169438 first_failure=TED edge detect is not the independent rx_s XOR rx_s_d result
+UVM_INFO ../env/usb_phy_internal_checker.sv(1608) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] CHECK_ID=RX_RESET mismatches=1 first_failure=LS/FS bus reset detector mismatch: expected=1 observed=0
+UVM_ERROR ../env/usb_phy_internal_checker.sv(1611) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] Internal reference checking detected 636420 DUT mismatches
 UVM_INFO ../apb_agent/phy_driver.sv(288) @ 275719: uvm_test_top.env.phy_ag.driver [PHY_DRV_REPORT] Total accepted SIE transactions = 25
 UVM_INFO ../apb_agent/phy_monitor.sv(407) @ 275719: uvm_test_top.env.phy_ag.monitor [PHY_MON_REPORT] ==========================================
 UVM_INFO ../apb_agent/phy_monitor.sv(416) @ 275719: uvm_test_top.env.phy_ag.monitor [PHY_MON_REPORT] TX accepted bytes       = 25
@@ -1292,7 +1267,7 @@ UVM_INFO ../env/usb_phy_scb.sv(1056) @ 275719: uvm_test_top.env.scoreboard [USB_
 UVM_INFO ../env/usb_phy_scb.sv(1057) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] RX SYNC/EOP detector: PASS (independent symbol/packet-boundary checks=16551)
 UVM_INFO ../env/usb_phy_scb.sv(1058) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] RX NRZI decoder: PASS (active checks=716)
 UVM_INFO ../env/usb_phy_scb.sv(1059) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] RX bit unstuffer: PASS (active checks=576)
-UVM_INFO ../env/usb_phy_scb.sv(1060) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] RX SIPO: FAIL (active checks=544)
+UVM_INFO ../env/usb_phy_scb.sv(1060) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] RX SIPO: PASS (active checks=544)
 UVM_INFO ../env/usb_phy_scb.sv(1061) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] RX controller marker alignment: PASS (active checks=103866)
 UVM_INFO ../env/usb_phy_scb.sv(1062) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] LS/FS RX reset detector: FAIL (system-clock checks=6071; HS reset/chirp is separate and required)
 UVM_INFO ../env/usb_phy_scb.sv(1063) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] CDR sync/deglitch, oversampler, TED, loop filter, NCO, sampler and lock FSM: FAIL (cycle-reference checks=137850)
@@ -1302,13 +1277,13 @@ UVM_INFO ../env/usb_phy_scb.sv(1066) @ 275719: uvm_test_top.env.scoreboard [USB_
 UVM_INFO ../env/usb_phy_scb.sv(1068) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] TX packet:       PASS
 UVM_INFO ../env/usb_phy_scb.sv(1070) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] RX packet:       PASS
 UVM_INFO ../env/usb_phy_scb.sv(1075) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] Scoreboard byte check events: 34 total, 34 passed, 0 failed (includes missing/unexpected events)
-UVM_INFO ../env/usb_phy_scb.sv(1076) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] Independent internal checker errors: 731983
-UVM_INFO ../env/usb_phy_scb.sv(1079) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] UVM errors / fatals so far: 42 / 0 (report-phase snapshot)
+UVM_INFO ../env/usb_phy_scb.sv(1076) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] Independent internal checker errors: 636420
+UVM_INFO ../env/usb_phy_scb.sv(1079) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] UVM errors / fatals so far: 9 / 0 (report-phase snapshot)
 UVM_INFO ../env/usb_phy_scb.sv(1080) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] Regression test totals / failed tests: NOT AVAILABLE in this run
 UVM_INFO ../env/usb_phy_scb.sv(1081) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] Assertion failure total: NOT AVAILABLE
 UVM_INFO ../env/usb_phy_scb.sv(1082) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] Seed: see simulator invocation and log
 UVM_INFO ../env/usb_phy_scb.sv(1083) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] Functional coverage: see USB coverage component report
-UVM_ERROR ../env/usb_phy_scb.sv(1085) @ 275719: uvm_test_top.env.scoreboard [USB_SIGNOFF] Independent internal reference checker reported 731983 mismatches
+UVM_ERROR ../env/usb_phy_scb.sv(1085) @ 275719: uvm_test_top.env.scoreboard [USB_SIGNOFF] Independent internal reference checker reported 636420 mismatches
 UVM_INFO ../env/usb_phy_scb.sv(1108) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] OVERALL RESULT: FAIL (one or more required internal blocks are NOT TESTED or FAIL)
 UVM_ERROR ../env/usb_phy_scb.sv(1109) @ 275719: uvm_test_top.env.scoreboard [USB_SIGNOFF] Full-path sign-off has a NOT TESTED or FAIL internal block; this speed run is not sign-off
 UVM_INFO ../env/usb_phy_scb.sv(1123) @ 275719: uvm_test_top.env.scoreboard [USB_SCB] ==============================================
@@ -1369,13 +1344,19 @@ Number of caught UVM_WARNING reports :    0
 --- UVM Report Summary ---
 
 ** Report counts by severity
-UVM_INFO :  555
+UVM_INFO :  563
 UVM_WARNING :    0
-UVM_ERROR :   44
+UVM_ERROR :   11
 UVM_FATAL :    0
 ** Report counts by id
 [BASE_TEST]     4
-[CDR_NCO]    40
+[CDR_DEGLITCH]     1
+[CDR_FSM]     1
+[CDR_LOOP]     1
+[CDR_NCO]     1
+[CDR_SAMPLER]     1
+[CDR_SYNC]     1
+[CDR_TED]     1
 [PHY_AGENT]     5
 [PHY_DRV]    26
 [PHY_DRV_REPORT]     1
@@ -1384,6 +1365,7 @@ UVM_FATAL :    0
 [PHY_MON_STATUS]     2
 [PHY_SEQUENCER]     1
 [RNTST]     1
+[RX_RESET]     1
 [TEST_DONE]     1
 [TX_WIRE]     1
 [USB_BFM_AGENT]     5
@@ -1392,7 +1374,7 @@ UVM_FATAL :    0
 [USB_BFM_MON]     2
 [USB_BFM_MON_REPORT]     4
 [USB_COV]     1
-[USB_INT_CHK]     4
+[USB_INT_CHK]    11
 [USB_PEER_DATA]     9
 [USB_PEER_PACKET]     3
 [USB_PEER_WIRE]     4
@@ -1430,4 +1412,4 @@ coverage setup:
 coverage files:
   model(design data) :  ./cov_work/scope/icc_1045d081_4a736ff4.ucm
   data               :  ./cov_work/scope/test_sv11/icc_1045d081_4a736ff4.ucd
-TOOL:	xrun(64)	20.09-s009: Exiting on Nov 30, 2026 at 14:35:38 IST  (total: 00:00:12)
+TOOL:	xrun(64)	20.09-s009: Exiting on Nov 30, 2026 at 16:45:25 IST  (total: 00:00:12)

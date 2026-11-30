@@ -28,6 +28,13 @@ class usb_phy_internal_checker extends uvm_component;
   int unsigned tx_fifo_checks, tx_fifo_errors;
   int unsigned rx_analog_checks, rx_analog_errors;
 
+  // Keep per-check-ID diagnostics. The first message for each ID is reported
+  // once, while every mismatch is still counted. This prevents one repetitive
+  // CDR assertion from hiding the first failure in RX/TX or another CDR block.
+  int unsigned error_count_by_id[string];
+  string first_error_by_id[string];
+  bit error_reported_by_id[string];
+
   // Independent PISO model built from SIE handshakes.
   typedef struct packed {
     bit [7:0] data;
@@ -181,10 +188,20 @@ class usb_phy_internal_checker extends uvm_component;
       "RX_RESET": rx_reset_errors++;
       default: cdr_errors++;
     endcase
-    if (error_count <= 40)
+    if (error_count_by_id.exists(id))
+      error_count_by_id[id]++;
+    else
+      error_count_by_id[id] = 1;
+
+    if (!first_error_by_id.exists(id))
+      first_error_by_id[id] = message;
+
+    // Report the first mismatch from every unique checker ID. Repeated errors
+    // remain in the counters but do not flood the log or hide other block IDs.
+    if (!error_reported_by_id.exists(id)) begin
+      error_reported_by_id[id] = 1'b1;
       `uvm_error(id, message)
-    else if (error_count == 41)
-      `uvm_error("USB_INT_CHK", "Further internal checker errors are suppressed; counters continue accumulating")
+    end
   endtask
 
   task automatic reset_reference_models();
@@ -961,7 +978,9 @@ class usb_phy_internal_checker extends uvm_component;
     end
     else if (vif.unst_valid === 1'b1) begin
       exp_rx_sipo_busy = 1;
-      rx_sipo_shift = {vif.unst_bit, rx_sipo_shift[7:1]};
+      // Match the RTL nonblocking assignments: parallel_out is formed from
+      // the OLD shift_reg plus the incoming serial bit. Do not update the
+      // reference shift register before constructing the completed byte.
       if (rx_sipo_count == 7) begin
         exp_rx_sipo_data = {vif.unst_bit, rx_sipo_shift[7:1]};
         exp_rx_sipo_valid = 1;
@@ -970,6 +989,7 @@ class usb_phy_internal_checker extends uvm_component;
       else begin
         rx_sipo_count++;
       end
+      rx_sipo_shift = {vif.unst_bit, rx_sipo_shift[7:1]};
     end
     else begin
       exp_rx_sipo_busy = 0;
@@ -1188,11 +1208,15 @@ class usb_phy_internal_checker extends uvm_component;
       report_check_error("CDR_NCO", "phase_idx is not phase[23:18]");
     if (vif.phase_frac !== cdr_phase_ref[17])
       report_check_error("CDR_NCO", "phase_frac is not phase[17]");
-    if (cdr_phase_ref[23:18] >= 40)
-      report_check_error("CDR_NCO", $sformatf("phase tap index is outside 0..39: %0d", cdr_phase_ref[23:18]));
-
     expected_phase_index = cdr_phase_ref[23:18];
     raw_tap = expected_phase_index + (cdr_phase_ref[17] ? 1 : 0);
+    // phase_idx is the six most-significant bits of a 24-bit fractional NCO
+    // phase. It can legitimately be 40..63 between bit strobes. The sampler
+    // consumes the selected tap only when bit_strobe && ce; therefore range
+    // validity is checked only at that consuming event, not on every cycle.
+    // This avoids treating an unused intermediate phase as a bad sample.
+    if ((cdr_bit_strobe_ref && expected_ce) && (raw_tap >= 40))
+      report_check_error("CDR_NCO", $sformatf("consumed sample tap is outside the 40-entry window: phase_idx=%0d frac=%0b raw_tap=%0d", expected_phase_index, cdr_phase_ref[17], raw_tap));
     if (raw_tap > 39) raw_tap = 39;
     expected_sample_tap = cdr_window_ref[raw_tap];
     if ((^cdr_window_ref !== 1'bx) && (vif.sample_tap !== expected_sample_tap))
@@ -1420,6 +1444,9 @@ class usb_phy_internal_checker extends uvm_component;
 
   task run_phase(uvm_phase phase);
     error_count = 0;
+    error_count_by_id.delete();
+    first_error_by_id.delete();
+    error_reported_by_id.delete();
     tx_piso_checks = 0;
     tx_stuff_checks = 0;
     tx_nrzi_checks = 0;
@@ -1577,6 +1604,9 @@ class usb_phy_internal_checker extends uvm_component;
       tx_fifo_errors, tx_piso_errors, tx_stuff_errors, tx_nrzi_errors, tx_line_errors, tx_eop_errors,
       rx_analog_errors, rx_line_errors, rx_sync_eop_errors, rx_nrzi_errors, rx_unstuff_errors, rx_sipo_errors,
       rx_ctrl_errors, rx_reset_errors, cdr_errors), UVM_NONE)
+    foreach (error_count_by_id[id]) begin
+      `uvm_info("USB_INT_CHK", $sformatf("CHECK_ID=%s mismatches=%0d first_failure=%s", id, error_count_by_id[id], first_error_by_id[id]), UVM_NONE)
+    end
     if (error_count != 0)
       `uvm_error("USB_INT_CHK", $sformatf("Internal reference checking detected %0d DUT mismatches", error_count))
     else
