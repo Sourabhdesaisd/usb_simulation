@@ -12,15 +12,13 @@ class usb_phy_slave_rx_test extends usb_phy_base_test;
     phase.raise_objection(this);
     wait (env_cfg.phy_cfg.vif.rst_n === 1'b1);
 
-    if (env_cfg.speed == HS)
-      `uvm_fatal("SLAVE_TEST", "Supplied CDR has no HS RX path; use LS or FS")
     if (env.usb_ag == null || env.usb_ag.sequencer == null)
       `uvm_fatal("SLAVE_TEST", "Active external USB bus agent is required")
     if (env.scoreboard == null)
       `uvm_fatal("SLAVE_TEST", "RX scoreboard is required")
 
     env.scoreboard.require_expected_rx = 1;
-    // Leave a stable idle J before the device begins its SYNC.
+    // Leave a stable idle J before the device begins its SYNC at every speed.
     repeat (env_cfg.usb_bfm_cfg.default_bit_time_cycles * 8)
       @(posedge env_cfg.phy_cfg.vif.clk);
 

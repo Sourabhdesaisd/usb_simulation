@@ -60,6 +60,7 @@ package usb_phy_tb_pkg;
   `include "../serial_agent/usb_slave_model.sv"
   `include "../env/usb_phy_scb.sv"
   `include "../env/usb_phy_coverage.sv"
+  `include "../env/usb_phy_internal_checker.sv"
 
 
   // --------------------------------------------------

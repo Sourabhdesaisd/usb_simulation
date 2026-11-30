@@ -248,8 +248,10 @@ class usb_tx_wire_checker extends uvm_component;
           if (building != null)
             `uvm_error("TX_WIRE","New SIE SOP before previous EOP")
           building = usb_tx_expected_packet::type_id::create("building");
-          building.speed = (vif.cb_mon.usb_speed == speed_t'(2'b11)) ?
-                           FS : vif.cb_mon.usb_speed;
+          if (!(vif.cb_mon.usb_speed inside {LS, FS, HS})) begin
+            `uvm_error("TX_WIRE", $sformatf("Reserved USB speed encoding observed: %b", vif.cb_mon.usb_speed))
+          end
+          building.speed = vif.cb_mon.usb_speed;
           building.sof = vif.cb_mon.sof_packet;
         end
         if (building == null)
@@ -267,8 +269,12 @@ class usb_tx_wire_checker extends uvm_component;
           observed.delete();
           cycles_in_packet = 0;
         end
-        period = clocks_per_bit((vif.cb_mon.usb_speed == speed_t'(2'b11)) ?
-                                FS : vif.cb_mon.usb_speed);
+        if (!(vif.cb_mon.usb_speed inside {LS, FS, HS})) begin
+          `uvm_error("TX_WIRE", $sformatf("Reserved USB speed encoding during TX: %b", vif.cb_mon.usb_speed))
+          period = 0;
+        end else begin
+          period = clocks_per_bit(vif.cb_mon.usb_speed);
+        end
         if (period == 0)
           `uvm_error("TX_WIRE","Invalid speed during TX")
         else if ((cycles_in_packet % period) == 0)
@@ -306,12 +312,13 @@ class usb_slave_packet_seq extends uvm_sequence #(usb_bfm_transaction);
   byte unsigned payload[$];
   bit score_packet = 1;
   int unsigned packet_id;
-  int unsigned eop_se0_bits = 2; // Detector accepts 1..3 at FS/LS.
+  int unsigned eop_se0_bits = 2; // FS/LS EOP SE0 duration; HS uses HS EOP symbols.
   bit inject_se1 = 0;
   bit omit_stuffed_zero = 0;
   bit break_sync = 0;
+  bit inject_long_se0 = 0;
   int unsigned jitter_cycles = 0; // alternating +/- system clocks per bit
-  int unsigned dribble_bits = 0; // extra identical J/K bits before FS/LS EOP
+  int unsigned dribble_bits = 0; // extra identical J/K symbols before EOP
   bit hs_sof_eop = 0; // HS SOF uses forty EOP symbols rather than eight.
 
   function new(string name = "usb_slave_packet_seq");
@@ -350,14 +357,14 @@ class usb_slave_packet_seq extends uvm_sequence #(usb_bfm_transaction);
 
     if (!(packet_speed inside {LS, FS, HS}))
       `uvm_fatal("USB_SLAVE", "Invalid USB speed")
-    // Scoring is a choice of the integration. With an external HS RX source
-    // wired to phy_rx_top, the same sequence can publish expected HS bytes.
+    // All valid packets are scored at LS, FS and HS. Do not suppress expected
+    // bytes based on a DUT capability assumption.
     if (payload.size() == 0)
       `uvm_fatal("USB_SLAVE", "Use at least one byte for a scored packet")
     if (jitter_cycles > 1 || (packet_speed == HS && jitter_cycles != 0))
       `uvm_fatal("USB_SLAVE", "This directed CDR test supports at most +/-1 system clock")
-    if (dribble_bits > 6 || (packet_speed == HS && dribble_bits != 0))
-      `uvm_fatal("USB_SLAVE", "Dribble option is FS/LS only (at most six bits)")
+    if (dribble_bits > 6)
+      `uvm_fatal("USB_SLAVE", "Dribble option is limited to six bits")
 
     `uvm_info("USB_PEER_PACKET",$sformatf(
       "Peer->PHY packet id=%0d speed=%s bytes=%0d scored=%0b EOP_SE0_bits=%0d HS_SOF_EOP=%0b inject_SE1=%0b omit_stuff=%0b break_sync=%0b",
@@ -394,7 +401,11 @@ class usb_slave_packet_seq extends uvm_sequence #(usb_bfm_transaction);
     // ending in zero in the alignment test so dribble cannot imply stuffing.
     repeat (dribble_bits) symbols.push_back(level);
     if (inject_se1) symbols.push_back(SYM_SE1);
-    if (packet_speed == HS) begin
+    if (inject_long_se0) begin
+      // Deliberately malformed long-SE0 sequence used by the negative test.
+      repeat ((packet_speed == HS) ? 4 : eop_se0_bits) symbols.push_back(SYM_SE0);
+      symbols.push_back(SYM_J);
+    end else if (packet_speed == HS) begin
       // HS EOP is an unstuffed NRZ 01111111 (40 bits for SOF):
       // a transition, followed by an identical J/K symbol run.
       repeat (hs_sof_eop ? 40 : 8) symbols.push_back(opposite(level));
@@ -424,16 +435,17 @@ class usb_slave_packet_seq extends uvm_sequence #(usb_bfm_transaction);
   endtask
 endclass
 
-// External host holds SE0 long enough for the LS/FS bus-reset detector.
+// Short SE0 threshold stimulus for the LS/FS reset-detector block.
+// The default 1240 clocks is only about 2.58 us at 480 MHz; it is NOT the
+// full-duration USB bus-reset protocol sequence. Protocol reset timing and
+// HS reset/chirp/termination switching require separate dedicated sequences.
 class usb_slave_reset_seq extends uvm_sequence #(usb_bfm_transaction);
   `uvm_object_utils(usb_slave_reset_seq)
   speed_t reset_speed = FS;
-  int unsigned reset_cycles = 1240; // > default 1200-clk threshold
+  int unsigned reset_cycles = 1240; // local LS/FS 2.5-us detector threshold exercise only
   function new(string name="usb_slave_reset_seq"); super.new(name); endfunction
   virtual task body();
     usb_bfm_transaction req;
-    if (reset_speed == HS)
-      `uvm_fatal("SLAVE_RESET","Bus reset detector is LS/FS only")
     req = usb_bfm_transaction::type_id::create("reset_se0");
     start_item(req);
     req.speed = reset_speed;
@@ -453,7 +465,7 @@ class usb_slave_response_seq extends uvm_sequence #(usb_bfm_transaction);
   speed_t packet_speed = FS;
   byte unsigned response_bytes[$];
   int unsigned turnaround_bits = 2;
-  bit score_hs_rx = 0;
+  bit score_hs_rx = 1; // retained for source compatibility; HS scoring is mandatory
   int unsigned timeout_clocks = 1_000_000;
   int unsigned packet_id;
 
@@ -495,7 +507,7 @@ class usb_slave_response_seq extends uvm_sequence #(usb_bfm_transaction);
     packet = usb_slave_packet_seq::type_id::create("response_packet");
     packet.packet_speed = packet_speed;
     packet.packet_id = packet_id;
-    packet.score_packet = (packet_speed != HS) || score_hs_rx;
+    packet.score_packet = 1;
     foreach (response_bytes[i]) packet.payload.push_back(response_bytes[i]);
     packet.start(seqr);
   endtask
@@ -514,7 +526,7 @@ class usb_slave_model extends usb_bfm_agent;
   uvm_analysis_port #(phy_transaction) rxd_sent_ap;
   // phy_top presently has no HS CDR/bypass. A future HS RX integration may
   // enable this to compare the generated HS packet at the SIE output.
-  bit score_hs_rx = 0;
+  bit score_hs_rx = 1; // retained for source compatibility; HS scoring is mandatory
   int unsigned next_packet_id = 1;
 
   function new(string name="usb_slave_model",uvm_component parent=null);
@@ -578,7 +590,7 @@ class usb_slave_model extends usb_bfm_agent;
     packet.packet_id=next_packet_id++;
     packet.eop_se0_bits=se0_bits;
     packet.hs_sof_eop=hs_sof_eop;
-    packet.score_packet=(cfg.speed != HS) || score_hs_rx;
+    packet.score_packet=1;
     foreach (bytes[i]) packet.payload.push_back(bytes[i]);
     // Same-direction HS packets require a quiet interval. The response
     // sequence below uses its shorter, opposite-direction turnaround.
@@ -608,8 +620,8 @@ class usb_slave_model extends usb_bfm_agent;
     packet.start(sequencer);
   endtask
 
-  // HS line stimulus is unscored by default for the supplied phy_top.
-  // score_hs_rx can be enabled when a separate HS RX source is integrated.
+  // HS line stimulus is scored exactly like LS/FS. A DUT receive failure is
+  // a verification failure; the testbench does not waive it based on RTL.
   task send_hs_line_packet(input byte unsigned bytes[$], input bit sof_eop=0);
     if (sequencer == null) `uvm_fatal("USB_SLAVE","Active slave required")
     if (cfg.speed != HS) `uvm_fatal("USB_SLAVE","Set PHY speed to HS while idle")

@@ -4,5 +4,7 @@
 //
 -ACCESS
 +rwc
+-COVERAGE
+all
 
 top_tb

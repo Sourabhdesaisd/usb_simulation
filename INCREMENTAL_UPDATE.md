@@ -1,34 +1,48 @@
-# USB PHY UVM incremental update — work in progress
+# USB PHY UVM incremental update — internal checker snapshot
 
-This is a partial upgrade of the supplied environment, not a complete verification solution. Existing DUT RTL, architecture, agents, sequences and file list are retained. No HDL simulator was available; the modified code has not been compiled or run. No test, verification block or coverage target has passed as a result of this delivery.
+## Delivery status
 
-## Changes in this snapshot
+This snapshot extends the supplied UVM environment. It does not replace the existing agents, peer, sequences, scoreboard, TX wire oracle, tests, or functional DUT RTL. The USB 2.0 specification remains the acceptance target. No speed-specific waiver is added to make the supplied RTL pass.
 
-- The existing TX wire checker samples resolved D+/D− through `usb_bus_if`, while still using the PHY interface for SIE handshake and TX ownership.
-- The digital AFE abstraction derives `analog_serial` from the resolved bus. For LS and FS, J maps to 1 and K to 0; SE0 and SE1 use configurable `top_tb` parameters, initially 0. Contention or unknown bus levels produce X. These are digital modeling assumptions and need validation against the actual AFE. The HS mapping is only an abstraction; it does not implement HS RX.
-- The existing scoreboard adds conservative status lines and scoped byte-check event counts. Missing independent block checks cannot become PASS. Its overall FAIL is a deliberate conservative interim result, not the result of an executed simulation. UVM report counts are a report-phase snapshot; regression totals, complete comparison totals, assertion totals, actual seed and merged coverage are not supplied by the report.
-- `VERIFICATION_MATRIX.md` maps RTL hierarchy and actual port signals to planned independent checks, tests and coverage. The plan distinguishes existing RTL, proposed work and unsupported HS integration.
+**Important:** no SystemVerilog simulator/compiler is available in this environment. The updated source has not been compiled, elaborated, or simulated. It is an implementation snapshot for Xcelium validation—not a verified sign-off result. See `INTERNAL_CHECKER_README.md` for checker details and limitations.
 
-## Critical limitations and remaining work
+## Implemented in this snapshot
 
-The supplied `usb2_cdr_top` disables its CDR at HS and `phy_top` has no external HS receive bypass. The documented HS receive path needs an actual RTL/AFE integration and interface contract before top-level HS RX can work; the CDR v6 document expects a separate external HS PHY. The PHY RX module has HS-related digital logic, which must not be confused with a functioning top-level HS path.
+- Added `rtl/usb_internal_if.sv`, a passive observation interface with a rising-edge clocking block for pre-update SIE/FIFO event capture. The UVM checker consumes those captured events after the edge, avoiding the driver's same-edge `sie_valid` deassertion race.
+- Added `env/usb_phy_internal_checker.sv` and instantiated it in the existing `usb_phy_env`.
+- Added TX reference checks for FIFO push/pop ordering and metadata, the SIE-to-PISO SYNC/payload bit stream, USB bit stuffing, NRZI encode, speed-specific J/K mapping, EOP state sequence, TX mux priority, and pad mapping.
+- Added RX reference checks for the digital AFE bus-to-serial abstraction, independent DP/DM line decode, SYNC/EOP state recognition, NRZI decode, bit unstuffing, SIPO byte assembly, independently delayed RX controller SOP/EOP markers, and the LS/FS SE0 reset detector.
+- Added a cycle-by-cycle reference model for the supplied LS/FS CDR microarchitecture: input synchronizers, deglitch, clock enable, 40-sample history, TED, loop filter, NCO, sampler registers, and lock FSM.
+- Added an explicit HS RX integration failure when the receiver is enabled but the top-level does not provide the HS sample-valid path. The existing CDR is documented as LS/FS; the HS receive datapath must be provided separately and connected. The checker does not claim the LS/FS CDR itself is the HS receiver.
+- Added per-block PASS / FAIL / NOT TESTED reporting. The full-path test enables strict per-speed gating. An observed mismatch raises UVM_ERROR; any mandatory block with no checks or errors prevents full-path PASS.
+- Kept LS, FS, and HS in the regression matrix. The regression continues after individual run failures and returns a failing shell status when any run fails.
+- Updated the docs with the new checker hierarchy and current limitations.
 
-Independent stage monitors and reference models, bus-decoded RX oracle, CDR timing checks, full protocol/packet validation, randomized/negative tests, functional coverage extensions, failure attribution and regression aggregation remain to be implemented. Existing byte checks and the old CDR test do not establish these capabilities. The PHY is a byte-oriented digital interface; packet-level CRC/PID checking belongs in an explicitly defined verification layer and must not be mistaken for DUT functionality.
+## Remaining verification work
 
-The scoreboard is a fail-closed interim report, not a complete coverage-driven status engine. Its printed overall FAIL is informational and does not by itself force a nonzero simulator exit status. It cannot yet attribute TX wire-checker errors to every block, count all assertions or aggregate separate test runs. Detailed acceptance criteria are not met. Revalidate old testbench behavior after the AFE change. In particular, check SE0/SE1, back-to-back packets, reset, contention and speed polarity.
+1. Compile and elaborate with the project's supported Cadence Xcelium/UVM version. Fix syntax, hierarchy, interface, and scheduling issues revealed by the actual compiler.
+2. Run focused LS, FS, and HS tests and examine the per-block check counts and first mismatch. Validate the rising-edge capture / falling-edge compare convention against the Xcelium scheduling and the clocking blocks used by the drivers.
+3. Debug checker timing or DUT mismatches from the first failing stage. Do not add waivers or source expected data from the same DUT output being checked.
+4. The CDR cycle model is microarchitecture-specific and needs Xcelium validation against the exact parameter values. It is not yet an external timestamp/tolerance compliance measurement.
+5. The digital AFE check is not an electrical analog model. Eye, jitter, slew, common-mode, receiver threshold, and electrical compliance are not proven.
+6. The present 1240-clock reset stimulus is only a roughly 2.58-us LS/FS detector-threshold exercise, not a full-duration USB bus-reset protocol test. Add a dedicated long-duration reset sequence. HS reset/chirp/termination switching remains not tested.
+7. The supplied `phy_top` routes RX `sample_valid` from the CDR recovered strobe. Its CDR disables its recovery path at HS. HS RX is therefore expected to fail until a valid HS receiver/sample path is connected at the top-level boundary.
+8. Add regression aggregation, assertion-result extraction, and simulator-exported coverage merging before claiming multi-seed regression sign-off. The UVM report is only a per-simulation snapshot.
 
-## Commands for an Xcelium environment
+## Commands for a licensed Xcelium environment
 
-From `sim/`, run:
+From `sim/`:
 
 ```sh
 make compile
-make run TEST=usb_phy_full_path_test USB_SPEED=1 SEED=123
-make run TEST=usb_phy_cdr_test USB_SPEED=0 SEED=123
-make run TEST=usb_phy_cdr_test USB_SPEED=1 SEED=123
-make regression SEED=123
+make run TEST=usb_phy_full_path_test USB_SPEED=0 SEED=11
+make run TEST=usb_phy_full_path_test USB_SPEED=1 SEED=11
+make run TEST=usb_phy_full_path_test USB_SPEED=2 SEED=11
+make run TEST=usb_phy_cdr_test USB_SPEED=0 SEED=11
+make run TEST=usb_phy_cdr_test USB_SPEED=1 SEED=11
+make regression SEEDS="11 22 33"
 ```
 
-Logs are written under `sim/logs/`. `USB_SPEED=0`, `1`, and `2` select LS, FS and HS respectively. The existing regression is a baseline list, not the complete randomized and negative test matrix. A passing process exit or successful TX run does not imply the requested overall acceptance has passed. Investigate `UVM_ERROR`, `UVM_FATAL`, bus contention, X/Z, pending queues and the conservative `USB_VERIFY` report. The existing log may use scoreboard local error totals distinct from the global UVM error count.
+`USB_SPEED=0/1/2` selects LS/FS/HS. Each full-path speed run enables strict per-run internal-block evidence. The HS run must exercise and check the high-speed receive interface; absent required HS sampling is a failure, not a skip. `make -n compile` and `make -n regression SEEDS="11 22"` only print commands and do not validate HDL.
 
-Before relying on these modifications, compile and run the baseline against the original and modified bench with a licensed Xcelium, compare logs, and review the AFE treatment and timing with the design owner.
+All logs are placed under `sim/logs/`. Inspect `UVM_ERROR`, `UVM_FATAL`, the `USB_VERIFY` block report, packet comparisons, pending queues, and coverage sample counts. A clean compile or a passing focused test is not overall USB 2.0 PHY sign-off.

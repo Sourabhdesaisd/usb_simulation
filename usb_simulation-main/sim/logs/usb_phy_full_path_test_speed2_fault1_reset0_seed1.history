@@ -1,0 +1,1 @@
+s1(30Nov2026:12:13:41):  xrun -64bit -uvm -sv -access +rwc -coverage all -exitstatus -f filelist.f -top top_tb +UVM_TESTNAME=usb_phy_full_path_test +USB_SPEED=2 +USB_FAULT=1 +RESET_CASE=0 +UVM_VERBOSITY=UVM_MEDIUM -seed 1 -l logs/usb_phy_full_path_test_speed2_fault1_reset0_seed1.log 

@@ -50,6 +50,7 @@ UVM_PLI
 ../rtl/phy_top.sv
 ../rtl/usb_phy_if.sv
 ../rtl/usb_bus_if.sv
+../rtl/usb_internal_if.sv
 ../test_pkg/usb_phy_tb_pkg.sv
 ../env/top_tb.sv
 -CDSLIB

@@ -11,8 +11,6 @@ class usb_phy_fault_test extends usb_phy_base_test;
     int mode;
     phase.raise_objection(this);
     wait (env_cfg.phy_cfg.vif.rst_n === 1'b1);
-    if (env_cfg.speed == HS)
-      `uvm_fatal("FAULT","HS receive is absent from supplied CDR")
     if (!$value$plusargs("USB_FAULT=%d",mode)) mode=1;
     if (!(mode inside {1,2,3,4}))
       `uvm_fatal("FAULT","USB_FAULT must be 1, 2, 3 or 4")
@@ -31,12 +29,13 @@ class usb_phy_fault_test extends usb_phy_base_test;
     packet.inject_se1=(mode==1);
     packet.omit_stuffed_zero=(mode==2);
     packet.eop_se0_bits=(mode==3) ? 4 : 2;
+    packet.inject_long_se0=(mode==3 && env_cfg.speed==HS);
     packet.break_sync=(mode==4);
     packet.start(env.usb_ag.sequencer);
-    for (int t=0;t<env_cfg.usb_bfm_cfg.default_bit_time_cycles*40;t++) begin
+    for (int t=0;t<((env_cfg.speed==HS) ? 1000 : env_cfg.usb_bfm_cfg.default_bit_time_cycles*40);t++) begin
       if ((mode==1 && env.scoreboard.rx_line_error_count!=0) ||
           (mode==2 && env.scoreboard.rx_stuff_error_count!=0) ||
-          (mode==3 && env.scoreboard.rx_eop_count!=0) ||
+          (mode==3 && ((env_cfg.speed==HS) ? (env.scoreboard.rx_bus_reset_count!=0) : (env.scoreboard.rx_eop_count!=0))) ||
           (mode==4 && env.scoreboard.rx_sync_error_count!=0)) break;
       @(posedge env_cfg.phy_cfg.vif.clk);
     end
@@ -44,9 +43,14 @@ class usb_phy_fault_test extends usb_phy_base_test;
       `uvm_error("FAULT","SE1 did not raise rx_line_err")
     if (mode==2 && env.scoreboard.rx_stuff_error_count==0)
       `uvm_error("FAULT","Missing stuffed zero did not raise rx_stuff_err")
-    if (mode==3 && (env.scoreboard.rx_eop_count==0 ||
-                    env.scoreboard.rx_line_error_count!=0))
-      `uvm_error("FAULT","Long SE0 must abort/close without a line error")
+    if (mode==3) begin
+      if (env_cfg.speed==HS) begin
+        if (env.scoreboard.rx_bus_reset_count==0)
+          `uvm_error("FAULT","Long HS SE0 did not produce the required reset indication")
+      end else if (env.scoreboard.rx_eop_count==0 || env.scoreboard.rx_line_error_count!=0) begin
+        `uvm_error("FAULT","Long SE0 must abort/close without a line error")
+      end
+    end
     if (mode==4 && env.scoreboard.rx_sync_error_count==0)
       `uvm_error("FAULT","Broken SYNC did not raise rx_sync_err")
     if (mode==1) begin

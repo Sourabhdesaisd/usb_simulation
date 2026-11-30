@@ -2,7 +2,7 @@
 // File created by:  xrun
 // Do not modify this file
 //
-+USB_SPEED=2
++USB_SPEED=0
 +USB_FAULT=1
 +RESET_CASE=0
 +UVM_VERBOSITY=UVM_MEDIUM
@@ -16,6 +16,8 @@
 /tools/cadence_march2021/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/additions/sv/lib/64bit/libuvmpli.so:uvm_pli_boot
 -ACCESS
 +rwc
+-COVERAGE
+all
 +UVM_TESTNAME=usb_phy_full_path_test
 -MESSAGES
 top_tb

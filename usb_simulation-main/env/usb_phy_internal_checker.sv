@@ -1,0 +1,1561 @@
+// Independent, passive internal-path checker for the supplied USB PHY RTL.
+// The checker samples only. It never drives DUT pins and never changes DUT RTL.
+class usb_phy_internal_checker extends uvm_component;
+  `uvm_component_utils(usb_phy_internal_checker)
+
+  virtual usb_internal_if vif;
+
+  int unsigned error_count;
+  int unsigned tx_piso_checks;
+  int unsigned tx_stuff_checks;
+  int unsigned tx_nrzi_checks;
+  int unsigned tx_line_checks;
+  int unsigned tx_eop_checks;
+  int unsigned rx_line_checks;
+  int unsigned rx_sync_eop_checks;
+  int unsigned rx_reset_checks;
+  int unsigned rx_nrzi_checks;
+  int unsigned rx_unstuff_checks;
+  int unsigned rx_sipo_checks;
+  int unsigned rx_ctrl_checks;
+  int unsigned cdr_oversample_checks;
+  int unsigned cdr_phase_checks;
+  int unsigned tx_piso_errors, tx_stuff_errors, tx_nrzi_errors;
+  int unsigned tx_line_errors, tx_eop_errors;
+  int unsigned rx_line_errors, rx_sync_eop_errors, rx_nrzi_errors, rx_unstuff_errors;
+  int unsigned rx_sipo_errors, rx_ctrl_errors, rx_reset_errors;
+  int unsigned cdr_errors;
+  int unsigned tx_fifo_checks, tx_fifo_errors;
+  int unsigned rx_analog_checks, rx_analog_errors;
+
+  // Independent PISO model built from SIE handshakes.
+  typedef struct packed {
+    bit [7:0] data;
+    bit sop;
+    bit eop;
+  } tx_fifo_item_t;
+  tx_fifo_item_t tx_fifo_model[$];
+  bit expected_piso_bits[$];
+  bit expected_piso_sop[$];
+
+  // Rising-edge clocking-block snapshot. Raw SIE signals are not reliable at
+  // negedge because phy_driver may already have deasserted valid after a
+  // successful posedge handshake.
+  bit pending_sie_hs;
+  bit [7:0] pending_sie_data;
+  bit pending_sie_sop, pending_sie_eop;
+  bit pending_fifo_pop;
+
+  // TX bit-stuffer reference state.
+  int unsigned tx_ones_count;
+  bit tx_last_held;
+
+  // TX NRZI reference state and next registered outputs.
+  bit tx_nrzi_state;
+  bit exp_tx_nrzi_bit;
+  bit exp_tx_nrzi_valid;
+  bit exp_tx_nrzi_last;
+
+  // EOP reference FSM: 0=IDLE, 1=SE0_1, 2=SE0_2, 3=FS_J, 4=HS_EOP.
+  int unsigned tx_eop_state;
+  int unsigned tx_eop_count;
+  int unsigned tx_eop_length;
+  bit tx_eop_force_k;
+
+  // RX NRZI decoder reference state / registered output.
+  bit rx_nrzi_active;
+  bit rx_nrzi_prev;
+  bit exp_rx_nrzi_data;
+  bit exp_rx_nrzi_valid;
+
+  // RX bit-unstuffer reference state / registered output.
+  int unsigned rx_ones_count;
+  bit exp_rx_unstuff_bit;
+  bit exp_rx_unstuff_valid;
+  bit exp_rx_stuff_error;
+
+  // RX SIPO reference state / registered outputs.
+  bit [7:0] rx_sipo_shift;
+  int unsigned rx_sipo_count;
+  bit [7:0] exp_rx_sipo_data;
+  bit exp_rx_sipo_valid;
+  bit exp_rx_sipo_busy;
+
+  // RX reset detector reference state.
+  int unsigned rx_reset_count;
+  bit exp_rx_bus_reset;
+
+  // CDR synchronizer and deglitch reference state.
+  logic cdr_rx_ff0_ref, cdr_rx_ff1_ref;
+  logic cdr_dp_ff0_ref, cdr_dp_ff1_ref;
+  logic cdr_dn_ff0_ref, cdr_dn_ff1_ref;
+  logic cdr_rx_s_ref;
+  int unsigned cdr_dg_count;
+  bit cdr_sync_ref_initialized;
+
+  // CDR oversampler reference state.
+  logic [39:0] cdr_shift_ref;
+  logic [39:0] cdr_window_ref;
+  logic cdr_rx_s_d_ref;
+  bit cdr_oversample_ref_initialized;
+  int unsigned cdr_ls_ce_count;
+  bit cdr_hs_failure_reported;
+
+  // Exact CDR arithmetic reference state.
+  logic [23:0] cdr_phase_ref;
+  bit cdr_bit_strobe_ref;
+  bit cdr_recovered_data_ref;
+  bit cdr_rx_bit_valid_ref;
+  longint signed cdr_i_state_ref;
+  longint signed cdr_p_hold_ref;
+  logic [23:0] cdr_ted_phase_value_ref;
+  bit cdr_ted_edge_q_ref;
+  logic [31:0] cdr_ted_phase_acc_ref;
+  bit cdr_ted_phase_msb_ref;
+  bit cdr_ted_bit_center_ref;
+
+  // Independent CDR lock-FSM state/counter model.
+  int unsigned cdr_fsm_state_ref;
+  int unsigned cdr_edge_count_ref;
+  int unsigned cdr_good_count_ref;
+  int unsigned cdr_bad_count_ref;
+  int unsigned cdr_timeout_count_ref;
+  int unsigned cdr_se0_count_ref;
+  int unsigned cdr_idle_count_ref;
+
+  // Independent packet-boundary detector state. The model consumes only the
+  // resolved line-state/sample-valid interface and does not read DUT state.
+  logic [5:0] rx_sync_count_ref;
+  bit rx_sync_active_ref;
+  int unsigned rx_sync_se0_count_ref;
+  bit rx_sync_previous_valid_ref;
+  bit rx_sync_previous_line_ref;
+  int unsigned rx_sync_hs_repeat_count_ref;
+  int unsigned rx_sync_hs_hold_ref;
+  bit rx_sync_dead_ref;
+  bit rx_sync_last_valid_ref;
+  bit rx_sync_last_sym_ref;
+  bit exp_rx_sop_det;
+  bit exp_rx_eop_det;
+  bit exp_rx_sync_error;
+
+  // Independent sequential reference for the controller's SOP/EOP delay taps.
+  bit rx_ctrl_sop_d1_ref, rx_ctrl_sop_d2_ref;
+  bit rx_ctrl_eop_d1_ref, rx_ctrl_eop_d2_ref;
+
+  localparam int unsigned CDR_OS = 40;
+  localparam int unsigned CDR_STEP_NOM = (32'd1 << 24) / CDR_OS;
+  localparam int unsigned CDR_STEP_FS_LIM = (CDR_STEP_NOM + 100) / 200;
+  localparam int unsigned CDR_STEP_LS_LIM = (CDR_STEP_NOM + 25) / 50;
+  localparam logic [23:0] CDR_RESET_PHASE = 24'h83333b;
+  localparam logic [23:0] CDR_EDGE_REF = 24'h76666f;
+  localparam logic [31:0] CDR_TED_FCW = 32'd515396076;
+
+  function new(string name = "usb_phy_internal_checker", uvm_component parent = null);
+    super.new(name, parent);
+  endfunction
+
+  function void build_phase(uvm_phase phase);
+    super.build_phase(phase);
+    if (!uvm_config_db#(virtual usb_internal_if)::get(this, "", "vif", vif))
+      `uvm_fatal("USB_INT_CHK", "usb_internal_if virtual interface was not configured")
+  endfunction
+
+  task automatic report_check_error(string id, string message);
+    error_count++;
+    case (id)
+      "TX_FIFO": tx_fifo_errors++;
+      "TX_PISO": tx_piso_errors++;
+      "RX_ANALOG": rx_analog_errors++;
+      "TX_STUFF": tx_stuff_errors++;
+      "TX_NRZI": tx_nrzi_errors++;
+      "TX_LINE", "TX_MUX", "TX_PADS": tx_line_errors++;
+      "TX_EOP": tx_eop_errors++;
+      "RX_LINE": rx_line_errors++;
+      "RX_SYNC_EOP": rx_sync_eop_errors++;
+      "RX_NRZI": rx_nrzi_errors++;
+      "RX_UNSTUFF": rx_unstuff_errors++;
+      "RX_SIPO": rx_sipo_errors++;
+      "RX_CTRL": rx_ctrl_errors++;
+      "RX_RESET": rx_reset_errors++;
+      default: cdr_errors++;
+    endcase
+    if (error_count <= 40)
+      `uvm_error(id, message)
+    else if (error_count == 41)
+      `uvm_error("USB_INT_CHK", "Further internal checker errors are suppressed; counters continue accumulating")
+  endtask
+
+  task automatic reset_reference_models();
+    tx_fifo_model.delete();
+    expected_piso_bits.delete();
+    pending_sie_hs = 0;
+    pending_sie_data = '0;
+    pending_sie_sop = 0;
+    pending_sie_eop = 0;
+    pending_fifo_pop = 0;
+    expected_piso_sop.delete();
+
+    tx_ones_count = 0;
+    tx_last_held = 0;
+    tx_nrzi_state = 1;
+    exp_tx_nrzi_bit = 1;
+    exp_tx_nrzi_valid = 0;
+    exp_tx_nrzi_last = 0;
+    tx_eop_state = 0;
+    tx_eop_count = 0;
+    tx_eop_length = 8;
+    tx_eop_force_k = 0;
+
+    rx_nrzi_active = 0;
+    rx_nrzi_prev = 0;
+    exp_rx_nrzi_data = 0;
+    exp_rx_nrzi_valid = 0;
+    rx_ones_count = 0;
+    exp_rx_unstuff_bit = 0;
+    exp_rx_unstuff_valid = 0;
+    exp_rx_stuff_error = 0;
+
+    rx_sipo_shift = 0;
+    rx_sipo_count = 0;
+    exp_rx_sipo_data = 0;
+    exp_rx_sipo_valid = 0;
+    exp_rx_sipo_busy = 0;
+    rx_reset_count = 0;
+    exp_rx_bus_reset = 0;
+
+    // The input synchronizers have no reset in RTL. Their independently
+    // advanced ff1 reference is the value loaded into the deglitch register
+    // on this reset edge; do not seed the model from the DUT's rx_s output.
+    cdr_rx_s_ref = cdr_rx_ff1_ref;
+    cdr_dg_count = 0;
+
+    // The oversampler reset loads the independently modeled deglitched level.
+    cdr_shift_ref = {40{cdr_rx_s_ref}};
+    cdr_window_ref = {40{cdr_rx_s_ref}};
+    cdr_rx_s_d_ref = cdr_rx_s_ref;
+    cdr_oversample_ref_initialized = 1;
+    cdr_ls_ce_count = 0;
+    cdr_hs_failure_reported = 0;
+
+    cdr_phase_ref = CDR_RESET_PHASE;
+    cdr_bit_strobe_ref = 0;
+    cdr_recovered_data_ref = 1'b1;
+    cdr_rx_bit_valid_ref = 1'b0;
+    cdr_i_state_ref = 0;
+    cdr_p_hold_ref = 0;
+    cdr_ted_phase_value_ref = 0;
+    cdr_ted_edge_q_ref = 0;
+    cdr_ted_phase_acc_ref = 0;
+    cdr_ted_phase_msb_ref = 0;
+    cdr_ted_bit_center_ref = 0;
+
+    cdr_fsm_state_ref = 0;
+    cdr_edge_count_ref = 0;
+    cdr_good_count_ref = 0;
+    cdr_bad_count_ref = 0;
+    cdr_timeout_count_ref = 0;
+    cdr_se0_count_ref = 0;
+    cdr_idle_count_ref = 0;
+
+    rx_sync_count_ref = 0;
+    rx_sync_active_ref = 0;
+    rx_sync_se0_count_ref = 0;
+    rx_sync_previous_valid_ref = 0;
+    rx_sync_previous_line_ref = 0;
+    rx_sync_hs_repeat_count_ref = 0;
+    rx_sync_hs_hold_ref = 0;
+    rx_sync_dead_ref = 0;
+    rx_sync_last_valid_ref = 0;
+    rx_sync_last_sym_ref = 0;
+    exp_rx_sop_det = 0;
+    exp_rx_eop_det = 0;
+    exp_rx_sync_error = 0;
+    rx_ctrl_sop_d1_ref = 0;
+    rx_ctrl_sop_d2_ref = 0;
+    rx_ctrl_eop_d1_ref = 0;
+    rx_ctrl_eop_d2_ref = 0;
+  endtask
+
+  function automatic longint signed clamp_loop_value(
+    input longint signed value,
+    input longint signed limit_value
+  );
+    if (value > limit_value)
+      return limit_value;
+    if (value < -limit_value)
+      return -limit_value;
+    return value;
+  endfunction
+
+  task automatic check_tx_fifo();
+    tx_fifo_item_t expected_item;
+    tx_fifo_item_t incoming_item;
+    bit push_now;
+    bit pop_now;
+
+    // These events were sampled immediately before the posedge. Apply them
+    // in the same order as the FIFO's pointer/count update, then compare the
+    // post-edge FIFO state visible at this negedge.
+    push_now = pending_sie_hs;
+    pop_now  = pending_fifo_pop;
+
+    if (pop_now) begin
+      if (tx_fifo_model.size() == 0)
+        report_check_error("TX_FIFO", "FIFO accepted a pop while the reference queue was empty");
+      else
+        void'(tx_fifo_model.pop_front());
+    end
+
+    if (push_now) begin
+      incoming_item.data = pending_sie_data;
+      incoming_item.sop  = pending_sie_sop;
+      incoming_item.eop  = pending_sie_eop;
+      tx_fifo_model.push_back(incoming_item);
+    end
+
+    if (push_now || pop_now || (tx_fifo_model.size() != 0))
+      tx_fifo_checks++;
+
+    if (vif.fifo_valid !== (tx_fifo_model.size() != 0))
+      report_check_error("TX_FIFO", $sformatf("FIFO valid mismatch: model_count=%0d fifo_valid=%0b", tx_fifo_model.size(), vif.fifo_valid));
+    if (vif.fifo_empty !== (tx_fifo_model.size() == 0))
+      report_check_error("TX_FIFO", $sformatf("FIFO empty mismatch: model_count=%0d fifo_empty=%0b", tx_fifo_model.size(), vif.fifo_empty));
+    if (vif.fifo_full !== (tx_fifo_model.size() == 16))
+      report_check_error("TX_FIFO", $sformatf("FIFO full mismatch: model_count=%0d fifo_full=%0b", tx_fifo_model.size(), vif.fifo_full));
+    if (vif.sie_ready !== (tx_fifo_model.size() < 16))
+      report_check_error("TX_FIFO", $sformatf("SIE ready mismatch: model_count=%0d sie_ready=%0b", tx_fifo_model.size(), vif.sie_ready));
+
+    if (tx_fifo_model.size() != 0) begin
+      expected_item = tx_fifo_model[0];
+      if (vif.fifo_data !== expected_item.data)
+        report_check_error("TX_FIFO", $sformatf("FIFO head data mismatch: expected=0x%02x observed=0x%02x", expected_item.data, vif.fifo_data));
+      if (vif.fifo_sop !== expected_item.sop)
+        report_check_error("TX_FIFO", "FIFO head SOP metadata mismatch");
+      if (vif.fifo_eop !== expected_item.eop)
+        report_check_error("TX_FIFO", "FIFO head EOP metadata mismatch");
+    end
+
+    // Current fifo_pop is the request for the NEXT posedge. It must never
+    // target an empty FIFO. The completed pop was sampled in pending_fifo_pop.
+    if ((vif.fifo_pop === 1'b1) && (vif.fifo_valid !== 1'b1))
+      report_check_error("TX_FIFO", "PISO asserted FIFO pop while fifo_valid was low");
+  endtask
+
+  task automatic check_rx_analog_boundary();
+    logic expected_serial;
+    expected_serial = 1'bx;
+    rx_analog_checks++;
+
+    if (vif.bus_contention === 1'b1) begin
+      expected_serial = 1'bx;
+    end
+    else begin
+      case ({vif.afe_dp, vif.afe_dm})
+        2'b10: expected_serial = (vif.speed == 2'b00) ? 1'b0 : 1'b1;
+        2'b01: expected_serial = (vif.speed == 2'b00) ? 1'b1 : 1'b0;
+        2'b00: expected_serial = vif.afe_se0_serial;
+        2'b11: expected_serial = vif.afe_se1_serial;
+        default: expected_serial = 1'bx;
+      endcase
+    end
+
+    if (vif.rx_serial !== expected_serial)
+      report_check_error("RX_ANALOG", $sformatf("AFE differential-to-serial decode mismatch: DP/DM=%b%b speed=%0d expected=%b observed=%b", vif.afe_dp, vif.afe_dm, vif.speed, expected_serial, vif.rx_serial));
+  endtask
+
+  task automatic check_tx_path();
+    bit expected_bit;
+    bit expected_sop;
+    bit expected_stuffed_bit;
+    bit expected_stuffed_valid;
+    bit expected_stuffed_sop;
+    bit expected_stuffed_last;
+    bit stuff_now;
+    bit will_stuff;
+    bit [1:0] expected_j;
+    bit [1:0] expected_line;
+    bit expected_line_valid;
+    bit [1:0] expected_eop_line;
+    bit expected_eop_valid;
+    bit expected_eop_done;
+    bit expected_eop_busy;
+    bit [1:0] expected_tx_line;
+    bit expected_tx_valid;
+    bit expected_dp;
+    bit expected_dm;
+    bit prev_nrzi;
+    int i;
+
+    check_tx_fifo();
+
+    // PISO oracle: reconstruct SYNC + payload bits from accepted SIE bytes.
+    // Bytes are consumed LSB first. SYNC is 8 bits for LS/FS and 32 bits for HS.
+    if (pending_sie_hs) begin
+      if (pending_sie_sop) begin
+        for (i = 0; i < ((vif.speed == 2'b10) ? 32 : 8); i++) begin
+          expected_piso_bits.push_back((i == ((vif.speed == 2'b10) ? 31 : 7)) ? 1'b1 : 1'b0);
+          expected_piso_sop.push_back((i == 0) ? 1'b1 : 1'b0);
+        end
+      end
+      for (i = 0; i < 8; i++) begin
+        expected_piso_bits.push_back(pending_sie_data[i]);
+        expected_piso_sop.push_back(1'b0);
+      end
+    end
+
+    if ((vif.bit_tick === 1'b1) && (vif.serial_valid === 1'b1) && (vif.stuff_ready === 1'b1)) begin
+      tx_piso_checks++;
+      if (expected_piso_bits.size() == 0) begin
+        report_check_error("TX_PISO", "PISO consumed a serial bit but the independent SIE-to-PISO model had no expected bit");
+      end
+      else begin
+        expected_bit = expected_piso_bits.pop_front();
+        expected_sop = expected_piso_sop.pop_front();
+        if (vif.serial_out !== expected_bit)
+          report_check_error("TX_PISO", $sformatf("PISO bit mismatch: expected=%0b observed=%0b speed=%0d", expected_bit, vif.serial_out, vif.speed));
+        if (vif.serial_sop !== expected_sop)
+          report_check_error("TX_PISO", $sformatf("PISO SOP tag mismatch: expected=%0b observed=%0b", expected_sop, vif.serial_sop));
+      end
+    end
+
+    // Independent USB bit-stuffing model. The final SYNC 1 is part of the run.
+    stuff_now = (tx_ones_count == 6);
+    will_stuff = (vif.serial_out === 1'b1) && (tx_ones_count == 5);
+    expected_stuffed_bit = stuff_now ? 1'b0 : vif.serial_out;
+    expected_stuffed_valid = stuff_now ? 1'b1 : vif.serial_valid;
+    expected_stuffed_sop = (!stuff_now) && vif.serial_sop;
+    expected_stuffed_last = stuff_now ? tx_last_held :
+                              ((vif.serial_valid === 1'b1) && (vif.serial_last === 1'b1) && !will_stuff);
+    if ((vif.serial_valid === 1'b1) || stuff_now)
+      tx_stuff_checks++;
+    if (vif.stuff_ready !== !stuff_now)
+      report_check_error("TX_STUFF", $sformatf("bit_in_ready mismatch: ones_count=%0d expected=%0b observed=%0b", tx_ones_count, !stuff_now, vif.stuff_ready));
+    if (vif.stuffed_bit !== expected_stuffed_bit)
+      report_check_error("TX_STUFF", $sformatf("stuffed bit mismatch: expected=%0b observed=%0b", expected_stuffed_bit, vif.stuffed_bit));
+    if (vif.stuffed_valid !== expected_stuffed_valid)
+      report_check_error("TX_STUFF", $sformatf("stuffed valid mismatch: expected=%0b observed=%0b", expected_stuffed_valid, vif.stuffed_valid));
+    if (vif.stuffed_sop !== expected_stuffed_sop)
+      report_check_error("TX_STUFF", $sformatf("stuffed SOP mismatch: expected=%0b observed=%0b", expected_stuffed_sop, vif.stuffed_sop));
+    if (vif.stuffed_last !== expected_stuffed_last)
+      report_check_error("TX_STUFF", $sformatf("stuffed last mismatch: expected=%0b observed=%0b", expected_stuffed_last, vif.stuffed_last));
+
+    // NRZI reference model: 0 toggles, 1 holds; SOP reference level is J.
+    if ((vif.stuffed_valid === 1'b1) || (exp_tx_nrzi_valid === 1'b1))
+      tx_nrzi_checks++;
+    if (vif.nrzi_bit !== exp_tx_nrzi_bit)
+      report_check_error("TX_NRZI", $sformatf("NRZI output mismatch: expected=%0b observed=%0b", exp_tx_nrzi_bit, vif.nrzi_bit));
+    if (vif.nrzi_valid !== exp_tx_nrzi_valid)
+      report_check_error("TX_NRZI", $sformatf("NRZI valid mismatch: expected=%0b observed=%0b", exp_tx_nrzi_valid, vif.nrzi_valid));
+    if (vif.nrzi_last !== exp_tx_nrzi_last)
+      report_check_error("TX_NRZI", $sformatf("NRZI last tag mismatch: expected=%0b observed=%0b", exp_tx_nrzi_last, vif.nrzi_last));
+
+    // NRZI symbol -> speed-correct J/K line-state reference model.
+    expected_j = (vif.speed == 2'b00) ? 2'b01 : 2'b10;
+    expected_line = vif.nrzi_bit ? expected_j : ~expected_j;
+    expected_line_valid = vif.nrzi_valid;
+    if ((vif.nrzi_valid === 1'b1) || (vif.data_line_valid === 1'b1))
+      tx_line_checks++;
+    if (vif.data_line_state !== expected_line)
+      report_check_error("TX_LINE", $sformatf("line conversion mismatch: nrzi=%0b speed=%0d expected=%b observed=%b", vif.nrzi_bit, vif.speed, expected_line, vif.data_line_state));
+    if (vif.data_line_valid !== expected_line_valid)
+      report_check_error("TX_LINE", "line converter valid does not match NRZI valid");
+
+    // Independent EOP FSM oracle.
+    expected_eop_line = expected_j;
+    expected_eop_valid = 0;
+    expected_eop_done = 0;
+    expected_eop_busy = (tx_eop_state != 0);
+    case (tx_eop_state)
+      1, 2: begin
+        expected_eop_line = 2'b00;
+        expected_eop_valid = 1;
+      end
+      3: begin
+        expected_eop_line = expected_j;
+        expected_eop_valid = 1;
+        expected_eop_done = 1;
+      end
+      4: begin
+        expected_eop_line = tx_eop_force_k ? ~expected_j : expected_j;
+        expected_eop_valid = 1;
+        expected_eop_done = (tx_eop_count == tx_eop_length-1);
+      end
+      default: ;
+    endcase
+
+    if ((tx_eop_state != 0) || (vif.eop_start === 1'b1))
+      tx_eop_checks++;
+    if (vif.eop_line_state !== expected_eop_line)
+      report_check_error("TX_EOP", $sformatf("EOP line state mismatch: state=%0d expected=%b observed=%b", tx_eop_state, expected_eop_line, vif.eop_line_state));
+    if (vif.eop_valid !== expected_eop_valid)
+      report_check_error("TX_EOP", $sformatf("EOP valid mismatch: state=%0d expected=%0b observed=%0b", tx_eop_state, expected_eop_valid, vif.eop_valid));
+    if (vif.eop_done !== expected_eop_done)
+      report_check_error("TX_EOP", $sformatf("EOP done mismatch: state=%0d count=%0d length=%0d", tx_eop_state, tx_eop_count, tx_eop_length));
+    if (vif.eop_busy !== expected_eop_busy)
+      report_check_error("TX_EOP", "EOP busy does not match reference FSM state");
+
+    // EOP has priority over data; otherwise the output is speed-correct J idle.
+    if (vif.eop_valid === 1'b1) begin
+      expected_tx_line = vif.eop_line_state;
+      expected_tx_valid = 1;
+    end
+    else if (vif.data_line_valid === 1'b1) begin
+      expected_tx_line = vif.data_line_state;
+      expected_tx_valid = 1;
+    end
+    else begin
+      expected_tx_valid = 0;
+      expected_tx_line = (vif.speed == 2'b00) ? 2'b01 :
+                         (vif.speed == 2'b01) ? 2'b10 : 2'b00;
+    end
+    if ((expected_tx_valid === 1'b1) || (vif.tx_valid === 1'b1))
+      tx_line_checks++;
+    if (vif.tx_line_state !== expected_tx_line)
+      report_check_error("TX_MUX", $sformatf("TX mux line mismatch: expected=%b observed=%b", expected_tx_line, vif.tx_line_state));
+    if (vif.tx_valid !== expected_tx_valid)
+      report_check_error("TX_MUX", $sformatf("TX mux valid mismatch: expected=%0b observed=%0b", expected_tx_valid, vif.tx_valid));
+
+    case (vif.speed)
+      2'b00: begin
+        expected_dp = expected_tx_valid ? expected_tx_line[1] : 1'b0;
+        expected_dm = expected_tx_valid ? expected_tx_line[0] : 1'b1;
+      end
+      2'b01: begin
+        expected_dp = expected_tx_valid ? expected_tx_line[1] : 1'b1;
+        expected_dm = expected_tx_valid ? expected_tx_line[0] : 1'b0;
+      end
+      default: begin
+        expected_dp = expected_tx_valid ? expected_tx_line[1] : 1'b0;
+        expected_dm = expected_tx_valid ? expected_tx_line[0] : 1'b0;
+      end
+    endcase
+    if (vif.dp !== expected_dp || vif.dm !== expected_dm)
+      report_check_error("TX_PADS", $sformatf("TX pad mapping mismatch: expected DP/DM=%0b%0b observed=%0b%0b", expected_dp, expected_dm, vif.dp, vif.dm));
+
+    // Advance the reference states for the next active clock edge.
+    if (vif.bit_tick === 1'b1) begin
+      if (stuff_now) begin
+        tx_ones_count = 0;
+        tx_last_held = 0;
+      end
+      else if (vif.serial_valid === 1'b1) begin
+        if (vif.serial_out === 1'b1)
+          tx_ones_count++;
+        else
+          tx_ones_count = 0;
+        tx_last_held = vif.serial_last;
+      end
+
+      if (vif.stuffed_valid === 1'b1) begin
+        prev_nrzi = vif.stuffed_sop ? 1'b1 : tx_nrzi_state;
+        tx_nrzi_state = vif.stuffed_bit ? prev_nrzi : ~prev_nrzi;
+        exp_tx_nrzi_bit = tx_nrzi_state;
+        exp_tx_nrzi_valid = 1;
+        exp_tx_nrzi_last = vif.stuffed_last;
+      end
+      else begin
+        exp_tx_nrzi_valid = 0;
+        exp_tx_nrzi_last = 0;
+      end
+
+      case (tx_eop_state)
+        0: if (vif.eop_start === 1'b1) begin
+          tx_eop_count = 0;
+          if (vif.speed == 2'b10) begin
+            tx_eop_force_k = vif.nrzi_bit;
+            tx_eop_length = (vif.cb_ref.sof_packet === 1'b1) ? 40 : 8;
+            tx_eop_state = 4;
+          end
+          else begin
+            tx_eop_state = 1;
+          end
+        end
+        1: tx_eop_state = 2;
+        2: tx_eop_state = 3;
+        3: tx_eop_state = 0;
+        4: begin
+          if (tx_eop_count == tx_eop_length-1) begin
+            tx_eop_count = 0;
+            tx_eop_state = 0;
+          end
+          else tx_eop_count++;
+        end
+        default: tx_eop_state = 0;
+      endcase
+    end
+
+    pending_sie_hs = 0;
+    pending_fifo_pop = 0;
+  endtask
+
+  task automatic check_rx_sync_eop();
+    bit is_jk;
+    bit current_line;
+    bit eop_hit_fsls;
+    bit eop_hit_hs;
+    bit eop_hit;
+    int unsigned sync_min;
+    int unsigned sync_max;
+    int unsigned hs_hold_old;
+    bit prior_sop;
+    bit prior_last_valid;
+    bit prior_last_sym;
+    bit exp_line_j;
+    bit exp_line_k;
+    bit exp_line_se0;
+    bit exp_line_se1;
+
+    exp_line_j = 0;
+    exp_line_k = 0;
+    exp_line_se0 = ({vif.d_plus, vif.d_minus} == 2'b00);
+    exp_line_se1 = ({vif.d_plus, vif.d_minus} == 2'b11);
+    if (!exp_line_se0 && !exp_line_se1) begin
+      if (vif.speed == 2'b00) begin
+        exp_line_j = (vif.d_plus == 1'b0) && (vif.d_minus == 1'b1);
+        exp_line_k = (vif.d_plus == 1'b1) && (vif.d_minus == 1'b0);
+      end
+      else begin
+        exp_line_j = (vif.d_plus == 1'b1) && (vif.d_minus == 1'b0);
+        exp_line_k = (vif.d_plus == 1'b0) && (vif.d_minus == 1'b1);
+      end
+    end
+    is_jk = exp_line_j || exp_line_k;
+    current_line = exp_line_j; // J=1, K=0
+    sync_min = (vif.speed == 2'b10) ? 11 : 7;
+    sync_max = (vif.speed == 2'b10) ? 31 : 15;
+
+    eop_hit_fsls = ((vif.speed == 2'b00) || (vif.speed == 2'b01)) &&
+                   (vif.sample_valid === 1'b1) && (exp_line_j === 1'b1) &&
+                   (rx_sync_se0_count_ref >= 1) &&
+                   (rx_sync_se0_count_ref <= 3) &&
+                   (vif.sync_search_en === 1'b0);
+    eop_hit_hs = (vif.speed == 2'b10) && (vif.sample_valid === 1'b1) &&
+                 is_jk && rx_sync_previous_valid_ref &&
+                 (current_line == rx_sync_previous_line_ref) &&
+                 (rx_sync_hs_repeat_count_ref == 6) &&
+                 (vif.sync_search_en === 1'b0);
+    eop_hit = eop_hit_fsls || eop_hit_hs;
+    prior_sop = exp_rx_sop_det;
+    prior_last_valid = rx_sync_last_valid_ref;
+    prior_last_sym = rx_sync_last_sym_ref;
+    hs_hold_old = rx_sync_hs_hold_ref;
+
+    if (vif.sop_det !== exp_rx_sop_det)
+      report_check_error("RX_SYNC_EOP", $sformatf("SYNC detector SOP mismatch: expected=%0b observed=%0b", exp_rx_sop_det, vif.sop_det));
+    if (vif.eop_det !== exp_rx_eop_det)
+      report_check_error("RX_SYNC_EOP", $sformatf("EOP detector mismatch: expected=%0b observed=%0b", exp_rx_eop_det, vif.eop_det));
+    if (vif.sync_error !== exp_rx_sync_error)
+      report_check_error("RX_SYNC_EOP", $sformatf("SYNC error pulse mismatch: expected=%0b observed=%0b", exp_rx_sync_error, vif.sync_error));
+    if ((vif.sample_valid === 1'b1) || (vif.sop_det === 1'b1) ||
+        (vif.eop_det === 1'b1) || (vif.sync_error === 1'b1) ||
+        (rx_sync_active_ref === 1'b1) || (rx_sync_se0_count_ref != 0) ||
+        (rx_sync_hs_repeat_count_ref != 0))
+      rx_sync_eop_checks++;
+
+    // Every pulse output is a register: default low on every clock, updated
+    // only when one sample-valid symbol is consumed.
+    exp_rx_sop_det = 0;
+    exp_rx_eop_det = 0;
+    exp_rx_sync_error = 0;
+
+    if (vif.sample_valid === 1'b1) begin
+      exp_rx_eop_det = eop_hit;
+
+      // FS/LS EOP: count 1..3 SE0 symbols, then recognize J as the EOP end.
+      if ((vif.speed == 2'b00) || (vif.speed == 2'b01)) begin
+        if (exp_line_se0) begin
+          if (rx_sync_se0_count_ref != 4)
+            rx_sync_se0_count_ref++;
+        end
+        else rx_sync_se0_count_ref = 0;
+      end
+      else rx_sync_se0_count_ref = 0;
+
+      // HS EOP: seven repeated J/K symbols after the first occurrence.
+      if (vif.speed == 2'b10) begin
+        if (is_jk) begin
+          if (rx_sync_previous_valid_ref && (current_line == rx_sync_previous_line_ref)) begin
+            if (rx_sync_hs_repeat_count_ref < 7)
+              rx_sync_hs_repeat_count_ref++;
+          end
+          else rx_sync_hs_repeat_count_ref = 0;
+          rx_sync_previous_line_ref = current_line;
+          rx_sync_previous_valid_ref = 1;
+        end
+        else begin
+          rx_sync_previous_valid_ref = 0;
+          rx_sync_hs_repeat_count_ref = 0;
+        end
+      end
+      else begin
+        rx_sync_previous_valid_ref = 0;
+        rx_sync_hs_repeat_count_ref = 0;
+      end
+
+      // The HS holdoff state is updated by this edge, but SYNC search uses
+      // the pre-edge holdoff value (nonblocking RTL semantics).
+      // SYNC search is armed only outside a packet/drain and is blocked for
+      // the cycle immediately following a detected SOP.
+      if ((vif.sync_search_en !== 1'b1) || (prior_sop === 1'b1)) begin
+        rx_sync_count_ref = 0;
+        rx_sync_active_ref = 0;
+        rx_sync_dead_ref = 0;
+      end
+      else if (exp_line_se1 || exp_line_se0) begin
+        if (rx_sync_active_ref && (rx_sync_count_ref >= 5))
+          exp_rx_sync_error = 1;
+        rx_sync_count_ref = 0;
+        rx_sync_active_ref = 0;
+        rx_sync_dead_ref = 0;
+      end
+      else if (is_jk) begin
+        if (rx_sync_dead_ref) begin
+          if (prior_last_valid && (current_line == prior_last_sym))
+            rx_sync_dead_ref = 0;
+        end
+        else if ((vif.speed == 2'b10) && (hs_hold_old != 0)) begin
+          rx_sync_count_ref = 0;
+          rx_sync_active_ref = 0;
+        end
+        else if (!rx_sync_active_ref) begin
+          if (exp_line_k) begin
+            rx_sync_active_ref = 1;
+            rx_sync_count_ref = 1;
+          end
+        end
+        else if (rx_sync_count_ref[0]) begin
+          if (exp_line_j) begin
+            if (rx_sync_count_ref >= sync_max) begin
+              exp_rx_sync_error = 1;
+              rx_sync_count_ref = 0;
+              rx_sync_active_ref = 0;
+              rx_sync_dead_ref = 1;
+            end
+            else rx_sync_count_ref++;
+          end
+          else if (rx_sync_count_ref >= sync_min) begin
+            exp_rx_sop_det = 1;
+            rx_sync_active_ref = 0;
+            rx_sync_count_ref = 0;
+          end
+          else begin
+            if (rx_sync_count_ref >= 5)
+              exp_rx_sync_error = 1;
+            rx_sync_count_ref = 1;
+          end
+        end
+        else begin
+          if (exp_line_k)
+            rx_sync_count_ref++;
+          else begin
+            if (rx_sync_count_ref >= 5)
+              exp_rx_sync_error = 1;
+            rx_sync_count_ref = 0;
+            rx_sync_active_ref = 0;
+          end
+        end
+      end
+
+      // An EOP always terminates any partial SYNC search.
+      if (eop_hit) begin
+        rx_sync_count_ref = 0;
+        rx_sync_active_ref = 0;
+      end
+
+      // Commit state that is updated in separate nonblocking assignments in
+      // the RTL, after all decisions above used the pre-edge values.
+      if (vif.speed == 2'b10) begin
+        if (exp_line_se0)
+          rx_sync_hs_hold_ref = 0;
+        else if (hs_hold_old != 0)
+          rx_sync_hs_hold_ref = hs_hold_old - 1;
+        else
+          rx_sync_hs_hold_ref = 0;
+        if (eop_hit_hs)
+          rx_sync_hs_hold_ref = 16384;
+      end
+      else rx_sync_hs_hold_ref = 0;
+
+      rx_sync_last_valid_ref = is_jk;
+      if (is_jk)
+        rx_sync_last_sym_ref = current_line;
+    end
+  endtask
+
+  task automatic check_rx_path();
+    bit exp_j;
+    bit exp_k;
+    int unsigned cnt_eff;
+    bit expected_bit;
+
+    check_rx_analog_boundary();
+    check_rx_sync_eop();
+
+    // Independent line-state decoder.
+    exp_j = 0;
+    exp_k = 0;
+    if ({vif.d_plus, vif.d_minus} == 2'b00) begin
+      // SE0: neither J nor K.
+    end
+    else if ({vif.d_plus, vif.d_minus} == 2'b11) begin
+      // SE1: neither J nor K.
+    end
+    else if (vif.speed == 2'b00) begin
+      exp_j = (vif.d_plus == 1'b0) && (vif.d_minus == 1'b1);
+      exp_k = (vif.d_plus == 1'b1) && (vif.d_minus == 1'b0);
+    end
+    else begin
+      exp_j = (vif.d_plus == 1'b1) && (vif.d_minus == 1'b0);
+      exp_k = (vif.d_plus == 1'b0) && (vif.d_minus == 1'b1);
+    end
+    if (vif.sample_valid === 1'b1)
+      rx_line_checks++;
+    if ((^({vif.d_plus, vif.d_minus, vif.line_j, vif.line_k, vif.line_se0, vif.line_se1}) !== 1'bx) &&
+        ((vif.line_j !== exp_j) || (vif.line_k !== exp_k) ||
+         (vif.line_se0 !== ({vif.d_plus, vif.d_minus} == 2'b00)) ||
+         (vif.line_se1 !== ({vif.d_plus, vif.d_minus} == 2'b11))))
+      report_check_error("RX_LINE", "RX line-state detector does not match the independent J/K/SE0/SE1 decode");
+
+    // RX controller framing and pipeline alignment. The d1/d2 references
+    // were captured on the preceding negedge from the independent SOP/EOP
+    // boundary events; they are not aliases of the DUT delay flops.
+    if ((vif.sop_det === 1'b1) || (vif.eop_det === 1'b1) ||
+        (vif.rx_pkt_active === 1'b1) || (vif.rx_drain === 1'b1) ||
+        (vif.rx_sop_d1 === 1'b1) || (vif.rx_eop_d1 === 1'b1) ||
+        (vif.rx_sop_d2 === 1'b1) || (vif.rx_eop_d2 === 1'b1))
+      rx_ctrl_checks++;
+    if (vif.sync_search_en !== ((!vif.rx_pkt_active) && (!vif.rx_drain)))
+      report_check_error("RX_CTRL", "sync_search_en must be !pkt_active && !drain");
+    if (vif.dec_sop !== vif.rx_sop_eff || vif.dec_eop !== vif.rx_eop_eff)
+      report_check_error("RX_CTRL", "NRZI decoder SOP/EOP controls are not aligned with accepted SOP/EOP");
+    if (vif.rx_sop_d1 !== rx_ctrl_sop_d1_ref || vif.rx_eop_d1 !== rx_ctrl_eop_d1_ref)
+      report_check_error("RX_CTRL", $sformatf("one-cycle controller delay mismatch: SOP expected=%0b observed=%0b EOP expected=%0b observed=%0b", rx_ctrl_sop_d1_ref, vif.rx_sop_d1, rx_ctrl_eop_d1_ref, vif.rx_eop_d1));
+    if (vif.rx_sop_d2 !== rx_ctrl_sop_d2_ref || vif.rx_eop_d2 !== rx_ctrl_eop_d2_ref)
+      report_check_error("RX_CTRL", $sformatf("two-cycle controller delay mismatch: SOP expected=%0b observed=%0b EOP expected=%0b observed=%0b", rx_ctrl_sop_d2_ref, vif.rx_sop_d2, rx_ctrl_eop_d2_ref, vif.rx_eop_d2));
+    if (vif.unst_sop !== rx_ctrl_sop_d1_ref || vif.unst_eop !== rx_ctrl_eop_d1_ref)
+      report_check_error("RX_CTRL", "unstuffer SOP/EOP controls do not match the independent one-cycle delay reference");
+    if (vif.sipo_clear !== rx_ctrl_sop_d2_ref || vif.rx_fin !== rx_ctrl_eop_d2_ref)
+      report_check_error("RX_CTRL", "SIPO clear / finish controls do not match the independent two-cycle delay reference");
+    if (((vif.rx_sop === 1'b1) || (vif.rx_eop === 1'b1)) && (vif.RxValid !== 1'b1))
+      report_check_error("RX_CTRL", "RX SOP/EOP marker asserted without a valid output byte");
+
+    // Predict the controller's registered d1/d2 values for the following
+    // active edge. At this negedge, sop_eff/eop_eff are the values sampled by
+    // the next posedge in the same timing convention used by the datapath.
+    rx_ctrl_sop_d2_ref = rx_ctrl_sop_d1_ref;
+    rx_ctrl_sop_d1_ref = vif.rx_sop_eff;
+    rx_ctrl_eop_d2_ref = rx_ctrl_eop_d1_ref;
+    rx_ctrl_eop_d1_ref = vif.rx_eop_eff;
+
+    // NRZI decoder reference: SYNC final K loads the reference level; 0 toggles.
+    if ((vif.sym_valid === 1'b1) || (vif.dec_valid === 1'b1) ||
+        (vif.dec_sop === 1'b1) || (vif.dec_eop === 1'b1))
+      rx_nrzi_checks++;
+    if (vif.nrzi_dec_out !== exp_rx_nrzi_data)
+      report_check_error("RX_NRZI", $sformatf("RX NRZI data mismatch: expected=%0b observed=%0b", exp_rx_nrzi_data, vif.nrzi_dec_out));
+    if (vif.dec_valid !== exp_rx_nrzi_valid)
+      report_check_error("RX_NRZI", $sformatf("RX NRZI valid mismatch: expected=%0b observed=%0b", exp_rx_nrzi_valid, vif.dec_valid));
+
+    // Bit-unstuffer reference: discard the zero after six consecutive ones.
+    if ((vif.dec_valid === 1'b1) || (vif.unst_valid === 1'b1) ||
+        (vif.stuff_err === 1'b1) || (exp_rx_unstuff_valid === 1'b1))
+      rx_unstuff_checks++;
+    if (vif.unst_bit !== exp_rx_unstuff_bit)
+      report_check_error("RX_UNSTUFF", $sformatf("unstuffed data mismatch: expected=%0b observed=%0b", exp_rx_unstuff_bit, vif.unst_bit));
+    if (vif.unst_valid !== exp_rx_unstuff_valid)
+      report_check_error("RX_UNSTUFF", $sformatf("unstuffed valid mismatch: expected=%0b observed=%0b", exp_rx_unstuff_valid, vif.unst_valid));
+    if (vif.stuff_err !== exp_rx_stuff_error)
+      report_check_error("RX_UNSTUFF", $sformatf("stuff error pulse mismatch: expected=%0b observed=%0b", exp_rx_stuff_error, vif.stuff_err));
+
+    // SIPO reference model, LSB-first on the serial wire.
+    if ((vif.unst_valid === 1'b1) || (vif.sipo_valid === 1'b1) ||
+        (vif.sipo_busy === 1'b1) || (exp_rx_sipo_busy === 1'b1))
+      rx_sipo_checks++;
+    if (vif.sipo_data !== exp_rx_sipo_data)
+      report_check_error("RX_SIPO", $sformatf("SIPO byte mismatch: expected=0x%02x observed=0x%02x", exp_rx_sipo_data, vif.sipo_data));
+    if (vif.sipo_valid !== exp_rx_sipo_valid)
+      report_check_error("RX_SIPO", "SIPO parallel_valid does not match the independent 8-bit counter");
+    if (vif.sipo_busy !== exp_rx_sipo_busy)
+      report_check_error("RX_SIPO", "SIPO busy does not match the independent serial activity model");
+    if (vif.sipo_bit_count !== rx_sipo_count[2:0])
+      report_check_error("RX_SIPO", $sformatf("SIPO bit count mismatch: expected=%0d observed=%0d", rx_sipo_count, vif.sipo_bit_count));
+
+    // The dedicated counter in this RTL is explicitly an LS/FS TDETRST
+    // detector. Do not score its constant-zero HS output as USB HS reset
+    // verification: HS reset requires the separate termination/chirp
+    // detection and speed-switch behavior. Leaving this counter at zero in
+    // HS makes strict full-path reporting classify that requirement as
+    // NOT TESTED (and the HS reset sequence is checked at top level).
+    if (vif.speed == 2'b10) begin
+      rx_reset_count = 0;
+      exp_rx_bus_reset = 0;
+    end
+    else begin
+      // Compare the registered output first, then predict the output after
+      // the NEXT active edge from the current settled line state. The RTL
+      // asserts bus_reset on the edge whose pre-edge counter is 1199, so
+      // predict it when the post-edge reference count reaches 1199.
+      if (({vif.d_plus, vif.d_minus} == 2'b00) ||
+          (rx_reset_count != 0) || (vif.bus_reset_internal === 1'b1) ||
+          (exp_rx_bus_reset === 1'b1))
+        rx_reset_checks++;
+      if (vif.bus_reset_internal !== exp_rx_bus_reset)
+        report_check_error("RX_RESET", $sformatf("LS/FS bus reset detector mismatch: expected=%0b observed=%0b", exp_rx_bus_reset, vif.bus_reset_internal));
+      if ({vif.d_plus, vif.d_minus} != 2'b00) begin
+        rx_reset_count = 0;
+        exp_rx_bus_reset = 0;
+      end
+      else begin
+        if (rx_reset_count < 1200)
+          rx_reset_count++;
+        if (rx_reset_count >= 1199)
+          exp_rx_bus_reset = 1;
+      end
+    end
+
+    // Advance reference states for the next clock edge.
+    exp_rx_nrzi_valid = 0;
+    if (vif.dec_sop === 1'b1) begin
+      rx_nrzi_prev = 0;
+      rx_nrzi_active = 1;
+    end
+    else if (vif.dec_eop === 1'b1) begin
+      rx_nrzi_active = 0;
+    end
+    else if ((rx_nrzi_active === 1'b1) && (vif.sym_valid === 1'b1)) begin
+      exp_rx_nrzi_data = ~(vif.sym_bit ^ rx_nrzi_prev);
+      rx_nrzi_prev = vif.sym_bit;
+      exp_rx_nrzi_valid = 1;
+    end
+
+    exp_rx_unstuff_valid = 0;
+    exp_rx_stuff_error = 0;
+    cnt_eff = (vif.unst_sop === 1'b1) ? 1 : rx_ones_count;
+    if (vif.unst_sop === 1'b1)
+      rx_ones_count = 1;
+    if (vif.dec_valid === 1'b1) begin
+      if (cnt_eff == 6) begin
+        if (vif.nrzi_dec_out === 1'b0) begin
+          rx_ones_count = 0;
+        end
+        else begin
+          exp_rx_stuff_error = 1;
+          rx_ones_count = 6;
+        end
+      end
+      else begin
+        exp_rx_unstuff_bit = vif.nrzi_dec_out;
+        exp_rx_unstuff_valid = 1;
+        rx_ones_count = (vif.nrzi_dec_out === 1'b1) ? (cnt_eff + 1) : 0;
+      end
+    end
+    if (vif.unst_eop === 1'b1)
+      rx_ones_count = 0;
+
+    exp_rx_sipo_valid = 0;
+    if (vif.sipo_clear === 1'b1) begin
+      rx_sipo_count = 0;
+      exp_rx_sipo_busy = 0;
+    end
+    else if (vif.unst_valid === 1'b1) begin
+      exp_rx_sipo_busy = 1;
+      rx_sipo_shift = {vif.unst_bit, rx_sipo_shift[7:1]};
+      if (rx_sipo_count == 7) begin
+        exp_rx_sipo_data = {vif.unst_bit, rx_sipo_shift[7:1]};
+        exp_rx_sipo_valid = 1;
+        rx_sipo_count = 0;
+      end
+      else begin
+        rx_sipo_count++;
+      end
+    end
+    else begin
+      exp_rx_sipo_busy = 0;
+    end
+  endtask
+
+  task automatic check_cdr_path();
+    int unsigned raw_tap;
+    int unsigned step_min;
+    int unsigned step_max;
+    int unsigned expected_step;
+    int unsigned expected_phase_index;
+    logic [23:0] ted_error_bits;
+    logic signed [5:0] expected_ted_value;
+    logic signed [17:0] expected_p_term;
+    logic signed [17:0] expected_i_delta;
+    logic signed [17:0] expected_loop_delta;
+    logic [24:0] nco_sum;
+    logic expected_rx_s;
+    logic expected_rx_s_d;
+    logic expected_edge;
+    logic expected_ted_valid;
+    logic expected_ce;
+    logic expected_en_eff;
+    logic expected_lf_valid;
+    logic expected_se0;
+    logic expected_se1;
+    logic expected_idle;
+    logic expected_sample_tap;
+    bit expected_locked;
+    bit expected_fsm_acc_reset;
+    bit expected_loop_reset;
+    bit expected_gain_sel;
+    bit err_small;
+    bit err_large;
+    bit se0_ok;
+    bit idle_ok;
+    bit lock_ev;
+    bit drop_ev;
+    bit timeout_ev;
+    longint signed ted_s;
+    longint signed ted_abs;
+    longint signed lim;
+    longint signed p_raw;
+    longint signed p_sat;
+    longint signed i_raw;
+    longint signed loop_sum;
+
+    // The two-flop input synchronizers have no reset in the RTL. Their
+    // references are advanced during reset by run_phase and compared here.
+    if (cdr_sync_ref_initialized) begin
+      if ((cdr_rx_ff1_ref !== 1'bx) && (vif.rx_sync !== cdr_rx_ff1_ref))
+        report_check_error("CDR_SYNC", "rx_serial two-flop synchronizer output mismatch");
+      if ((cdr_dp_ff1_ref !== 1'bx) && (vif.d_p_sync !== cdr_dp_ff1_ref))
+        report_check_error("CDR_SYNC", "D+ two-flop synchronizer output mismatch");
+      if ((cdr_dn_ff1_ref !== 1'bx) && (vif.d_n_sync !== cdr_dn_ff1_ref))
+        report_check_error("CDR_SYNC", "D- two-flop synchronizer output mismatch");
+    end
+
+    // The deglitch model consumes the independent two-flop reference output.
+    expected_rx_s = cdr_rx_s_ref;
+    if (cdr_sync_ref_initialized && (expected_rx_s !== 1'bx) && (vif.rx_s !== expected_rx_s))
+      report_check_error("CDR_DEGLITCH", $sformatf("deglitch mismatch: expected=%0b observed=%0b", expected_rx_s, vif.rx_s));
+
+    // Independent CDR clock-enable generation: FS/HS every clock, LS 1-in-8.
+    if (vif.speed == 2'b00) begin
+      // At this sampling point (negedge), the DUT counter has already been
+      // updated by the preceding posedge. Advance the reference counter first
+      // so its value represents the current post-edge CE decode.
+      if (cdr_ls_ce_count == 7) cdr_ls_ce_count = 0;
+      else cdr_ls_ce_count++;
+      expected_ce = (cdr_ls_ce_count == 7);
+      if (vif.cdr_ce !== expected_ce)
+        report_check_error("CDR_CE", $sformatf("LS CDR CE mismatch: model_count=%0d expected=%0b observed=%0b", cdr_ls_ce_count, expected_ce, vif.cdr_ce));
+    end
+    else begin
+      expected_ce = 1'b1;
+      if (vif.cdr_ce !== expected_ce)
+        report_check_error("CDR_CE", "FS/HS CDR clock-enable must be asserted on every 480-MHz system clock");
+      cdr_ls_ce_count = 0;
+    end
+
+    // This instantiated 40x digital CDR is the LS/FS recovery block. USB HS
+    // requires its own 480-Mbit/s receive front-end/sample path at the PHY
+    // boundary. We check this block's documented LS/FS enable behavior here;
+    // the separate HS integration check below is mandatory and fails when
+    // the PHY does not provide HS sample_valid to the RX datapath.
+    expected_en_eff = (vif.analog_enable === 1'b1) && (vif.speed != 2'b10);
+    if (vif.cdr_en_eff !== expected_en_eff)
+      report_check_error("CDR_FSM", "LS/FS CDR enable does not match receiver-enable and HS-mode gating contract");
+
+    // Independent line qualifier decode from the synchronized D+/D- model.
+    if ((cdr_dp_ff1_ref === 1'b0) && (cdr_dn_ff1_ref === 1'b0)) begin
+      expected_se0 = 1;
+      expected_se1 = 0;
+      expected_idle = 0;
+    end
+    else if ((cdr_dp_ff1_ref === 1'b1) && (cdr_dn_ff1_ref === 1'b1)) begin
+      expected_se0 = 0;
+      expected_se1 = 1;
+      expected_idle = 0;
+    end
+    else begin
+      expected_se0 = 0;
+      expected_se1 = 0;
+      if (vif.speed == 2'b00)
+        expected_idle = (cdr_dp_ff1_ref === 1'b0) && (cdr_dn_ff1_ref === 1'b1);
+      else
+        expected_idle = (cdr_dp_ff1_ref === 1'b1) && (cdr_dn_ff1_ref === 1'b0);
+    end
+    if ((vif.cdr_se0 !== expected_se0) || (vif.cdr_se1 !== expected_se1) ||
+        (vif.cdr_idle !== expected_idle))
+      report_check_error("CDR_SYNC", "CDR SE0/SE1/idle decode mismatch against synchronized differential inputs");
+
+    // 40-tap oversampler: each CE shifts a sample; sample_window is the
+    // previous shift-register image and rx_s_d is the previous CE sample.
+    if (cdr_oversample_ref_initialized) begin
+      if (vif.sample_shift !== cdr_shift_ref)
+        report_check_error("CDR_OVERSAMPLE", "sample_shift differs from the independent 40-sample history");
+      if (vif.sample_window !== cdr_window_ref)
+        report_check_error("CDR_OVERSAMPLE", "sample_window differs from the independently registered history");
+      if (vif.rx_s_d !== cdr_rx_s_d_ref)
+        report_check_error("CDR_OVERSAMPLE", "rx_s_d differs from the one-sample history model");
+      cdr_oversample_checks++;
+    end
+    expected_rx_s_d = cdr_rx_s_d_ref;
+    expected_edge = expected_rx_s ^ expected_rx_s_d;
+    if (vif.edge_w !== expected_edge)
+      report_check_error("CDR_TED", "TED edge detect is not the independent rx_s XOR rx_s_d result");
+
+    // TED phase and edge pipeline checks. EDGE_REF is calculated from OS=40,
+    // PIPE_LAT=2 and EDGE_LAT=2 in the CDR top.
+    if (vif.ted_phase_value !== cdr_ted_phase_value_ref)
+      report_check_error("CDR_TED", $sformatf("phase capture mismatch: expected=0x%06x observed=0x%06x", cdr_ted_phase_value_ref, vif.ted_phase_value));
+    if (vif.ted_edge_q !== cdr_ted_edge_q_ref)
+      report_check_error("CDR_TED", "TED edge_q pipeline register mismatch");
+    ted_error_bits = cdr_ted_phase_value_ref - CDR_EDGE_REF;
+    if (vif.ted_error !== $signed(ted_error_bits))
+      report_check_error("CDR_TED", $sformatf("signed phase error mismatch: expected=0x%06x observed=0x%06x", ted_error_bits, vif.ted_error));
+    expected_ted_value = cdr_ted_edge_q_ref ? $signed(ted_error_bits[23:18]) : 6'sd0;
+    if (vif.ted_value !== expected_ted_value)
+      report_check_error("CDR_TED", $sformatf("TED value mismatch: expected=%0d observed=%0d", expected_ted_value, vif.ted_value));
+    if (vif.ted_phase_acc !== cdr_ted_phase_acc_ref)
+      report_check_error("CDR_TED", "TED free-running phase accumulator mismatch");
+    if (vif.ted_phase_msb_d !== cdr_ted_phase_msb_ref)
+      report_check_error("CDR_TED", "TED phase MSB history register mismatch");
+    if (vif.ted_bit_center_tick !== cdr_ted_bit_center_ref)
+      report_check_error("CDR_TED", "TED center tick does not match the independent MSB rising-edge detector");
+    expected_ted_valid = cdr_ted_edge_q_ref || cdr_ted_bit_center_ref;
+    if (vif.ted_valid !== expected_ted_valid)
+      report_check_error("CDR_TED", "TED valid is not edge_q OR bit_center_tick");
+
+    // Moore outputs from the independent FSM state are established before
+    // using gain/reset to calculate loop-filter expectations.
+    expected_locked = (cdr_fsm_state_ref == 2);
+    expected_loop_reset = (cdr_fsm_state_ref == 0);
+    expected_fsm_acc_reset = (cdr_fsm_state_ref == 0) || (cdr_fsm_state_ref == 3);
+    expected_gain_sel = (cdr_fsm_state_ref == 0) || (cdr_fsm_state_ref == 1);
+    if (vif.cdr_fsm_state !== cdr_fsm_state_ref[1:0])
+      report_check_error("CDR_FSM", $sformatf("state mismatch: expected=%0d observed=%0d", cdr_fsm_state_ref, vif.cdr_fsm_state));
+    if (vif.locked !== expected_locked)
+      report_check_error("CDR_FSM", "locked output does not match TRACK state");
+    if (vif.cdr_fsm_acc_reset !== expected_fsm_acc_reset)
+      report_check_error("CDR_FSM", "acc_reset output does not match IDLE/LOSS state");
+    if (vif.cdr_loop_reset !== expected_loop_reset)
+      report_check_error("CDR_FSM", "loop_reset output does not match IDLE state");
+    if (vif.cdr_gain_sel !== expected_gain_sel)
+      report_check_error("CDR_FSM", "gain_sel output does not match ACQUIRE/TRACK state");
+    if (vif.cdr_acc_reset !== (expected_fsm_acc_reset || !expected_en_eff))
+      report_check_error("CDR_FSM", "NCO reset must combine FSM accumulator reset with disabled-speed gating");
+
+    // Loop-filter arithmetic uses the independent TED value and FSM gain.
+    ted_s = $signed(expected_ted_value);
+    lim = (vif.speed == 2'b00) ? CDR_STEP_LS_LIM : CDR_STEP_FS_LIM;
+    p_raw = - (ted_s <<< (expected_gain_sel ? 10 : 9));
+    p_sat = clamp_loop_value(p_raw, lim);
+    i_raw = - (ted_s <<< (expected_gain_sel ? 9 : 8));
+    expected_p_term = p_sat[17:0];
+    expected_i_delta = i_raw[17:0];
+    loop_sum = cdr_p_hold_ref + cdr_i_state_ref;
+    expected_loop_delta = clamp_loop_value(loop_sum, lim);
+    expected_lf_valid = expected_ted_valid && !expected_fsm_acc_reset;
+    if (vif.p_term !== expected_p_term)
+      report_check_error("CDR_LOOP", $sformatf("P term mismatch: expected=%0d observed=%0d", expected_p_term, vif.p_term));
+    if (vif.i_delta !== expected_i_delta)
+      report_check_error("CDR_LOOP", $sformatf("I delta mismatch: expected=%0d observed=%0d", expected_i_delta, vif.i_delta));
+    if (vif.i_state !== cdr_i_state_ref[17:0])
+      report_check_error("CDR_LOOP", $sformatf("integrator state mismatch: expected=%0d observed=%0d", cdr_i_state_ref, vif.i_state));
+    if (vif.loop_delta !== expected_loop_delta)
+      report_check_error("CDR_LOOP", $sformatf("loop delta mismatch: expected=%0d observed=%0d", expected_loop_delta, vif.loop_delta));
+    if (vif.cdr_lf_valid !== expected_lf_valid)
+      report_check_error("CDR_LOOP", "loop-filter valid does not match independent TED-valid and FSM reset model");
+
+    // NCO exact step/clamp, current phase, registered carry and tap selection.
+    if (vif.speed == 2'b00) begin
+      step_min = CDR_STEP_NOM - CDR_STEP_LS_LIM;
+      step_max = CDR_STEP_NOM + CDR_STEP_LS_LIM;
+    end
+    else begin
+      step_min = CDR_STEP_NOM - CDR_STEP_FS_LIM;
+      step_max = CDR_STEP_NOM + CDR_STEP_FS_LIM;
+    end
+    if ($signed(expected_loop_delta) < 0)
+      expected_step = CDR_STEP_NOM - (-$signed(expected_loop_delta));
+    else
+      expected_step = CDR_STEP_NOM + $signed(expected_loop_delta);
+    if (expected_step < step_min) expected_step = step_min;
+    if (expected_step > step_max) expected_step = step_max;
+    if (vif.step_eff !== expected_step[23:0])
+      report_check_error("CDR_NCO", $sformatf("step mismatch: expected=%0d observed=%0d allowed=[%0d,%0d]", expected_step, vif.step_eff, step_min, step_max));
+    if (vif.phase !== cdr_phase_ref)
+      report_check_error("CDR_NCO", $sformatf("phase mismatch: expected=0x%06x observed=0x%06x", cdr_phase_ref, vif.phase));
+    if (vif.bit_strobe !== cdr_bit_strobe_ref)
+      report_check_error("CDR_NCO", "NCO carry/strobe mismatch against independent accumulator");
+    if (vif.phase_idx !== cdr_phase_ref[23:18])
+      report_check_error("CDR_NCO", "phase_idx is not phase[23:18]");
+    if (vif.phase_frac !== cdr_phase_ref[17])
+      report_check_error("CDR_NCO", "phase_frac is not phase[17]");
+    if (cdr_phase_ref[23:18] >= 40)
+      report_check_error("CDR_NCO", $sformatf("phase tap index is outside 0..39: %0d", cdr_phase_ref[23:18]));
+
+    expected_phase_index = cdr_phase_ref[23:18];
+    raw_tap = expected_phase_index + (cdr_phase_ref[17] ? 1 : 0);
+    if (raw_tap > 39) raw_tap = 39;
+    expected_sample_tap = cdr_window_ref[raw_tap];
+    if ((^cdr_window_ref !== 1'bx) && (vif.sample_tap !== expected_sample_tap))
+      report_check_error("CDR_SAMPLER", $sformatf("sample tap mismatch: model index=%0d frac=%0b expected=%0b observed=%0b", expected_phase_index, cdr_phase_ref[17], expected_sample_tap, vif.sample_tap));
+    if (vif.recovered_bit_clk !== (cdr_bit_strobe_ref && expected_ce))
+      report_check_error("CDR_SAMPLER", "recovered_bit_clk does not match independent NCO strobe AND clock-enable references");
+    if (vif.rx_bit_valid !== cdr_rx_bit_valid_ref)
+      report_check_error("CDR_SAMPLER", $sformatf("registered rx_bit_valid mismatch: expected=%0b observed=%0b", cdr_rx_bit_valid_ref, vif.rx_bit_valid));
+    if (vif.recovered_data !== cdr_recovered_data_ref)
+      report_check_error("CDR_SAMPLER", $sformatf("registered recovered_data mismatch: expected=%0b observed=%0b", cdr_recovered_data_ref, vif.recovered_data));
+    if (vif.quality !== expected_ted_value)
+      report_check_error("CDR_TED", $sformatf("quality diagnostic does not match TED value: expected=%0d observed=%0d", expected_ted_value, vif.quality));
+    cdr_phase_checks++;
+
+    // FSM transition predicates use current reference state/counters and
+    // independent TED/line inputs, then the references advance for next edge.
+    ted_abs = (ted_s < 0) ? -ted_s : ted_s;
+    err_small = (ted_abs <= 8);
+    err_large = (ted_abs > 24);
+    se0_ok = (cdr_se0_count_ref >= 40);
+    idle_ok = (cdr_idle_count_ref >= 6);
+    timeout_ev = (cdr_fsm_state_ref == 1) && (cdr_timeout_count_ref == 319);
+    lock_ev = expected_ted_valid && err_small &&
+              (cdr_edge_count_ref >= 3) && (cdr_good_count_ref >= 2);
+    drop_ev = expected_ted_valid && err_large && (cdr_bad_count_ref >= 2);
+
+    // Deglitch state advances from the PRE-edge rx_sync reference. The
+    // synchronizer and deglitch blocks are separate always_ff blocks using
+    // nonblocking assignments, so rx_s_r samples the old ff1 value on this
+    // edge even though ff1 itself also receives old ff0 on the same edge.
+    if (vif.rst_n !== 1'b1) begin
+      cdr_rx_s_ref = cdr_rx_ff1_ref;
+      cdr_dg_count = 0;
+    end
+    else if ((cdr_rx_ff1_ref ^ cdr_rx_s_ref) === 1'b0) begin
+      cdr_dg_count = 0;
+    end
+    else if (cdr_dg_count == 1) begin
+      cdr_rx_s_ref = cdr_rx_ff1_ref;
+      cdr_dg_count = 0;
+    end
+    else begin
+      cdr_dg_count++;
+    end
+
+    // Advance the unreset two-flop synchronizer references for the next edge.
+    cdr_sync_ref_initialized = 1;
+    cdr_rx_ff1_ref = cdr_rx_ff0_ref;
+    cdr_rx_ff0_ref = vif.cb_ref.rx_serial;
+    cdr_dp_ff1_ref = cdr_dp_ff0_ref;
+    cdr_dp_ff0_ref = vif.cb_ref.afe_dp;
+    cdr_dn_ff1_ref = cdr_dn_ff0_ref;
+    cdr_dn_ff0_ref = vif.cb_ref.afe_dm;
+
+    // Oversampler next-state model. Reset loads the current deglitched level;
+    // otherwise a CE moves one sample into the 40-entry history.
+    if (vif.rst_n !== 1'b1) begin
+      cdr_shift_ref = {40{expected_rx_s}};
+      cdr_window_ref = {40{expected_rx_s}};
+      cdr_rx_s_d_ref = expected_rx_s;
+      cdr_oversample_ref_initialized = 1;
+    end
+    else if (expected_ce) begin
+      cdr_window_ref = cdr_shift_ref;
+      cdr_shift_ref = {cdr_shift_ref[38:0], expected_rx_s};
+      cdr_rx_s_d_ref = expected_rx_s;
+    end
+
+    // TED state advances on CE; the center-tick phase accumulator advances on
+    // every system clock independently of CE.
+    if (vif.rst_n !== 1'b1) begin
+      cdr_ted_edge_q_ref = 0;
+      cdr_ted_phase_value_ref = 0;
+      cdr_ted_phase_acc_ref = 0;
+      cdr_ted_phase_msb_ref = 0;
+      cdr_ted_bit_center_ref = 0;
+    end
+    else begin
+      if (expected_ce) begin
+        cdr_ted_edge_q_ref = expected_edge;
+        if (expected_edge)
+          cdr_ted_phase_value_ref = cdr_phase_ref;
+      end
+      cdr_ted_bit_center_ref = cdr_ted_phase_acc_ref[31] && !cdr_ted_phase_msb_ref;
+      cdr_ted_phase_msb_ref = cdr_ted_phase_acc_ref[31];
+      cdr_ted_phase_acc_ref = cdr_ted_phase_acc_ref + CDR_TED_FCW;
+    end
+
+    // Loop-filter state updates on CE and reference lf_valid, and is cleared
+    // asynchronously to CE whenever reset or reference loop_reset is active.
+    if ((vif.rst_n !== 1'b1) || expected_loop_reset) begin
+      cdr_i_state_ref = 0;
+      cdr_p_hold_ref = 0;
+    end
+    else if (expected_ce && expected_lf_valid) begin
+      cdr_i_state_ref = clamp_loop_value(cdr_i_state_ref + i_raw, lim);
+      cdr_p_hold_ref = p_sat;
+    end
+
+    // Sampler output registers consume the current (post-edge) NCO strobe
+    // and CE at the next posedge. Model both registered outputs independently.
+    if (vif.rst_n !== 1'b1) begin
+      cdr_recovered_data_ref = 1'b1;
+      cdr_rx_bit_valid_ref = 1'b0;
+    end
+    else if (cdr_bit_strobe_ref && expected_ce) begin
+      cdr_recovered_data_ref = expected_sample_tap;
+      cdr_rx_bit_valid_ref = 1'b1;
+    end
+    else begin
+      cdr_rx_bit_valid_ref = 1'b0;
+    end
+
+    // NCO uses the independently modeled loop delta and reference reset state.
+    if ((vif.rst_n !== 1'b1) || expected_fsm_acc_reset || !expected_en_eff) begin
+      cdr_phase_ref = CDR_RESET_PHASE;
+      cdr_bit_strobe_ref = 0;
+    end
+    else if (expected_ce) begin
+      nco_sum = {1'b0, cdr_phase_ref} + expected_step[23:0];
+      cdr_phase_ref = nco_sum[23:0];
+      cdr_bit_strobe_ref = nco_sum[24];
+    end
+
+    // Separate qualifier counters use pre-update values for the FSM decision.
+    if (vif.rst_n !== 1'b1) begin
+      cdr_se0_count_ref = 0;
+      cdr_idle_count_ref = 0;
+    end
+    else if (expected_ce) begin
+      if (!(expected_se0 || expected_se1)) cdr_se0_count_ref = 0;
+      else if (cdr_se0_count_ref < 40) cdr_se0_count_ref++;
+      if (!expected_idle) cdr_idle_count_ref = 0;
+      else if (cdr_idle_count_ref < 6) cdr_idle_count_ref++;
+    end
+
+    // Lock FSM reference transitions. Its state/counters reset whenever the
+    // effective enable is low, independent of CE.
+    if ((vif.rst_n !== 1'b1) || !expected_en_eff) begin
+      cdr_fsm_state_ref = 0;
+      cdr_edge_count_ref = 0;
+      cdr_good_count_ref = 0;
+      cdr_bad_count_ref = 0;
+      cdr_timeout_count_ref = 0;
+    end
+    else if (expected_ce) begin
+      case (cdr_fsm_state_ref)
+        0: begin
+          cdr_edge_count_ref = 0;
+          cdr_good_count_ref = 0;
+          cdr_bad_count_ref = 0;
+          cdr_timeout_count_ref = 0;
+          if (expected_ted_valid) begin
+            cdr_edge_count_ref = 1;
+            cdr_fsm_state_ref = 1;
+          end
+        end
+        1: begin
+          cdr_timeout_count_ref++;
+          if (expected_ted_valid) begin
+            if (cdr_edge_count_ref != 7) cdr_edge_count_ref++;
+            if (err_small) begin
+              if (cdr_good_count_ref != 3) cdr_good_count_ref++;
+            end
+            else cdr_good_count_ref = 0;
+          end
+          if (se0_ok)
+            cdr_fsm_state_ref = 3;
+          else if (lock_ev) begin
+            cdr_fsm_state_ref = 2;
+            cdr_bad_count_ref = 0;
+          end
+          else if (timeout_ev)
+            cdr_fsm_state_ref = 0;
+        end
+        2: begin
+          if (expected_ted_valid) begin
+            if (err_large) cdr_bad_count_ref = (cdr_bad_count_ref + 1) & 3;
+            else cdr_bad_count_ref = 0;
+          end
+          if (se0_ok)
+            cdr_fsm_state_ref = 3;
+          else if (drop_ev)
+            cdr_fsm_state_ref = 0;
+        end
+        3: begin
+          if (idle_ok)
+            cdr_fsm_state_ref = 0;
+        end
+        default: begin
+          cdr_fsm_state_ref = 0;
+          cdr_edge_count_ref = 0;
+          cdr_good_count_ref = 0;
+          cdr_bad_count_ref = 0;
+          cdr_timeout_count_ref = 0;
+        end
+      endcase
+    end
+
+    // HS remains mandatory for RX: at 480 Mbps the receiver needs one
+    // consume/sample opportunity each 480-MHz cycle. Missing strobe is a DUT fail.
+    if ((vif.speed == 2'b10) && (vif.analog_enable === 1'b1) &&
+        (vif.sample_valid !== 1'b1) && !cdr_hs_failure_reported) begin
+      report_check_error("CDR_HS_RX", "HS receiver enabled but no recovered/sample-valid strobe is provided for 480-Mbit/s operation");
+      cdr_hs_failure_reported = 1;
+    end
+    if ((vif.speed != 2'b10) || (vif.analog_enable !== 1'b1))
+      cdr_hs_failure_reported = 0;
+  endtask
+
+  task automatic capture_tx_events();
+    forever begin
+      @(vif.cb_ref);
+      pending_sie_hs = (vif.cb_ref.rst_n === 1'b1) &&
+                       (vif.cb_ref.sie_valid === 1'b1) &&
+                       (vif.cb_ref.sie_ready === 1'b1);
+      pending_sie_data = vif.cb_ref.sie_data;
+      pending_sie_sop = vif.cb_ref.sie_sop;
+      pending_sie_eop = vif.cb_ref.sie_eop;
+      pending_fifo_pop = (vif.cb_ref.rst_n === 1'b1) &&
+                         (vif.cb_ref.fifo_pop === 1'b1) &&
+                         (vif.cb_ref.fifo_valid === 1'b1);
+    end
+  endtask
+
+  task run_phase(uvm_phase phase);
+    error_count = 0;
+    tx_piso_checks = 0;
+    tx_stuff_checks = 0;
+    tx_nrzi_checks = 0;
+    tx_line_checks = 0;
+    tx_eop_checks = 0;
+    rx_line_checks = 0;
+    rx_sync_eop_checks = 0;
+    rx_reset_checks = 0;
+    rx_nrzi_checks = 0;
+    rx_unstuff_checks = 0;
+    rx_sipo_checks = 0;
+    rx_ctrl_checks = 0;
+    cdr_oversample_checks = 0;
+    cdr_phase_checks = 0;
+    tx_piso_errors = 0;
+    tx_stuff_errors = 0;
+    tx_nrzi_errors = 0;
+    tx_line_errors = 0;
+    tx_eop_errors = 0;
+    rx_line_errors = 0;
+    rx_sync_eop_errors = 0;
+    rx_nrzi_errors = 0;
+    rx_unstuff_errors = 0;
+    rx_sipo_errors = 0;
+    rx_ctrl_errors = 0;
+    rx_reset_errors = 0;
+    cdr_errors = 0;
+    tx_fifo_checks = 0;
+    tx_fifo_errors = 0;
+    rx_analog_checks = 0;
+    rx_analog_errors = 0;
+
+    vif.tx_piso_checks = 0;
+    vif.tx_stuff_checks = 0;
+    vif.tx_nrzi_checks = 0;
+    vif.tx_line_checks = 0;
+    vif.tx_eop_checks = 0;
+    vif.rx_line_checks = 0;
+    vif.rx_sync_eop_checks = 0;
+    vif.rx_reset_checks = 0;
+    vif.rx_nrzi_checks = 0;
+    vif.rx_unstuff_checks = 0;
+    vif.rx_sipo_checks = 0;
+    vif.rx_ctrl_checks = 0;
+    vif.cdr_oversample_checks = 0;
+    vif.cdr_phase_checks = 0;
+    vif.internal_error_count = 0;
+    vif.tx_fifo_checks = 0;
+    vif.tx_fifo_errors = 0;
+    vif.rx_analog_checks = 0;
+    vif.rx_analog_errors = 0;
+    vif.tx_piso_errors = 0;
+    vif.tx_stuff_errors = 0;
+    vif.tx_nrzi_errors = 0;
+    vif.tx_line_errors = 0;
+    vif.tx_eop_errors = 0;
+    vif.rx_line_errors = 0;
+    vif.rx_sync_eop_errors = 0;
+    vif.rx_nrzi_errors = 0;
+    vif.rx_unstuff_errors = 0;
+    vif.rx_sipo_errors = 0;
+    vif.rx_ctrl_errors = 0;
+    vif.rx_reset_errors = 0;
+    vif.cdr_errors = 0;
+
+    reset_reference_models();
+    fork
+      capture_tx_events();
+      begin : checker_sampling_loop
+        forever begin
+          @(negedge vif.clk);
+          if (vif.rst_n !== 1'b1) begin
+            // Nonblocking-assignment timing matters here: on this reset
+            // edge, the deglitch register samples the OLD second-stage
+            // synchronizer output, while each synchronizer stage advances.
+            // Seed reset-dependent references from that pre-edge value,
+            // then advance the unreset synchronizer reference for next cycle.
+            reset_reference_models();
+            cdr_rx_ff1_ref = cdr_rx_ff0_ref;
+            cdr_rx_ff0_ref = vif.cb_ref.rx_serial;
+            cdr_dp_ff1_ref = cdr_dp_ff0_ref;
+            cdr_dp_ff0_ref = vif.cb_ref.afe_dp;
+            cdr_dn_ff1_ref = cdr_dn_ff0_ref;
+            cdr_dn_ff0_ref = vif.cb_ref.afe_dm;
+            cdr_sync_ref_initialized = 1;
+          end
+          else begin
+            check_tx_path();
+            check_rx_path();
+            check_cdr_path();
+            vif.tx_piso_checks = tx_piso_checks;
+            vif.tx_stuff_checks = tx_stuff_checks;
+            vif.tx_nrzi_checks = tx_nrzi_checks;
+            vif.tx_line_checks = tx_line_checks;
+            vif.tx_eop_checks = tx_eop_checks;
+            vif.rx_line_checks = rx_line_checks;
+            vif.rx_sync_eop_checks = rx_sync_eop_checks;
+            vif.rx_reset_checks = rx_reset_checks;
+            vif.rx_nrzi_checks = rx_nrzi_checks;
+            vif.rx_unstuff_checks = rx_unstuff_checks;
+            vif.rx_sipo_checks = rx_sipo_checks;
+            vif.rx_ctrl_checks = rx_ctrl_checks;
+            vif.cdr_oversample_checks = cdr_oversample_checks;
+            vif.cdr_phase_checks = cdr_phase_checks;
+            vif.internal_error_count = error_count;
+            vif.tx_piso_errors = tx_piso_errors;
+            vif.tx_stuff_errors = tx_stuff_errors;
+            vif.tx_nrzi_errors = tx_nrzi_errors;
+            vif.tx_line_errors = tx_line_errors;
+            vif.tx_eop_errors = tx_eop_errors;
+            vif.rx_line_errors = rx_line_errors;
+            vif.rx_sync_eop_errors = rx_sync_eop_errors;
+            vif.rx_nrzi_errors = rx_nrzi_errors;
+            vif.rx_unstuff_errors = rx_unstuff_errors;
+            vif.rx_sipo_errors = rx_sipo_errors;
+            vif.rx_ctrl_errors = rx_ctrl_errors;
+            vif.rx_reset_errors = rx_reset_errors;
+            vif.cdr_errors = cdr_errors;
+            vif.tx_fifo_checks = tx_fifo_checks;
+            vif.tx_fifo_errors = tx_fifo_errors;
+            vif.rx_analog_checks = rx_analog_checks;
+            vif.rx_analog_errors = rx_analog_errors;
+          end
+        end
+      end
+    join
+  endtask
+
+  function void report_phase(uvm_phase phase);
+    super.report_phase(phase);
+    `uvm_info("USB_INT_CHK", $sformatf("Internal checker summary: errors=%0d TX_FIFO=%0d TX_PISO=%0d TX_STUFF=%0d TX_NRZI=%0d TX_LINE/MUX=%0d TX_EOP=%0d RX_ANALOG=%0d RX_LINE=%0d RX_SYNC_EOP=%0d RX_NRZI=%0d RX_UNSTUFF=%0d RX_SIPO=%0d RX_CTRL=%0d RX_RESET=%0d CDR_OS=%0d CDR_FULL=%0d",
+      error_count, tx_fifo_checks, tx_piso_checks, tx_stuff_checks, tx_nrzi_checks, tx_line_checks, tx_eop_checks,
+      rx_analog_checks, rx_line_checks, rx_sync_eop_checks, rx_nrzi_checks, rx_unstuff_checks, rx_sipo_checks, rx_ctrl_checks,
+      rx_reset_checks, cdr_oversample_checks, cdr_phase_checks), UVM_NONE)
+    if (error_count != 0)
+      `uvm_error("USB_INT_CHK", $sformatf("Internal reference checking detected %0d DUT mismatches", error_count))
+    else
+      `uvm_info("USB_INT_CHK", "No mismatches were detected by the implemented internal reference checks", UVM_NONE)
+  endfunction
+endclass

@@ -76,6 +76,7 @@
 
 ../rtl/usb_phy_if.sv
 ../rtl/usb_bus_if.sv
+../rtl/usb_internal_if.sv
 
 
   

@@ -3,6 +3,7 @@ class usb_phy_coverage extends uvm_component;
   `uvm_component_utils(usb_phy_coverage)
   virtual usb_phy_if #(8) vif;
   int tx_len, rx_len;
+  int unsigned tx_samples, rx_samples, status_samples;
   covergroup cg_tx with function sample(speed_t speed, int length,
                                         bit sof, bit stuffing_pattern);
     option.per_instance = 1;
@@ -16,7 +17,7 @@ class usb_phy_coverage extends uvm_component;
                                         bit rx_error, bit stuff, bit align,
                                         bit line_error, bit bus_reset);
     option.per_instance = 1;
-    cp_speed: coverpoint speed { bins ls={LS}; bins fs={FS}; }
+    cp_speed: coverpoint speed { bins ls={LS}; bins fs={FS}; bins hs={HS}; }
     cp_len: coverpoint length { bins empty={0}; bins one={1}; bins multiple={[2:$]}; }
     cp_error: coverpoint rx_error { bins clean={0}; bins error={1}; }
     cp_stuff: coverpoint stuff { bins no={0}; bins yes={1}; }
@@ -45,6 +46,7 @@ class usb_phy_coverage extends uvm_component;
   endfunction
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
+    tx_samples=0; rx_samples=0; status_samples=0;
     if (!uvm_config_db#(virtual usb_phy_if #(8))::get(this,"","vif",vif))
       `uvm_fatal("USB_COV","Missing usb_phy_if")
   endfunction
@@ -68,8 +70,10 @@ class usb_phy_coverage extends uvm_component;
         end
         tx_len++;
         if (vif.cb_mon.sie_data == 8'hff) tx_stuff_pattern=1;
-        if (vif.cb_mon.sie_eop)
+        if (vif.cb_mon.sie_eop) begin
           cg_tx.sample(vif.cb_mon.usb_speed,tx_len,tx_sof,tx_stuff_pattern);
+          tx_samples++;
+        end
       end
       if (vif.cb_mon.RxActive && !rx_active_prev) begin
         rx_len=0;
@@ -86,20 +90,25 @@ class usb_phy_coverage extends uvm_component;
       new_flags={vif.cb_mon.rx_stuff_err,vif.cb_mon.rx_align_err,
                  vif.cb_mon.rx_line_err,vif.cb_mon.rx_sync_err,
                  vif.cb_mon.rx_bus_reset};
-      if ((new_flags & ~old_flags) != 5'b0)
+      if ((new_flags & ~old_flags) != 5'b0) begin
         cg_status.sample(vif.cb_mon.usb_speed,new_flags[4],new_flags[3],
                          new_flags[2],new_flags[1],new_flags[0]);
+        status_samples++;
+      end
       old_flags=new_flags;
-      if (!vif.cb_mon.RxActive && rx_active_prev && vif.cb_mon.usb_speed != HS)
+      if (!vif.cb_mon.RxActive && rx_active_prev) begin
         cg_rx.sample(vif.cb_mon.usb_speed,rx_len,rx_error_seen,stuff_seen,
                      align_seen,line_seen,reset_seen);
+        rx_samples++;
+      end
       rx_active_prev=vif.cb_mon.RxActive;
     end
   endtask
   function void report_phase(uvm_phase phase);
     super.report_phase(phase);
-    `uvm_info("USB_COV",$sformatf("TX=%0.1f%% RX=%0.1f%% STATUS=%0.1f%%",
-              cg_tx.get_inst_coverage(),cg_rx.get_inst_coverage(),
-              cg_status.get_inst_coverage()),UVM_NONE)
+    `uvm_info("USB_COV",$sformatf(
+      "TX=%0.1f%% RX=%0.1f%% STATUS=%0.1f%% | sample_events TX=%0d RX=%0d STATUS=%0d",
+      cg_tx.get_inst_coverage(),cg_rx.get_inst_coverage(),cg_status.get_inst_coverage(),
+      tx_samples,rx_samples,status_samples),UVM_NONE)
   endfunction
 endclass

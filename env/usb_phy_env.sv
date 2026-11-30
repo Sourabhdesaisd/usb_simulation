@@ -25,6 +25,7 @@ class usb_phy_env extends uvm_env;
   usb_phy_scb scoreboard;
   usb_tx_wire_checker tx_wire_checker;
   usb_phy_coverage coverage;
+  usb_phy_internal_checker internal_checker;
 
 
   // ==================================================
@@ -142,6 +143,11 @@ class usb_phy_env extends uvm_env;
       uvm_config_db#(virtual usb_phy_if #(8))::set(
         this, "coverage", "vif", cfg.phy_cfg.vif);
       coverage = usb_phy_coverage::type_id::create("coverage",this);
+
+      // Independent passive checks of the internal TX, RX and CDR datapaths.
+      internal_checker = usb_phy_internal_checker::type_id::create(
+        "internal_checker", this
+      );
 
     end
 

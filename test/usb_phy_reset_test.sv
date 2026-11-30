@@ -1,5 +1,5 @@
 // RESET_CASE=0: initialization; 1: reset during TX; 2: reset during RX.
-// RX case uses the real LS/FS CDR; HS RX has no implementation in this RTL.
+// RX interruption and recovery are checked at every USB speed.
 class usb_phy_reset_test extends usb_phy_base_test;
   `uvm_component_utils(usb_phy_reset_test)
   virtual usb_phy_if #(8) vif;
@@ -34,15 +34,14 @@ class usb_phy_reset_test extends usb_phy_base_test;
     int period;
     int waited;
     byte unsigned recovery[$];
-    if (env_cfg.speed==HS)
-      `uvm_fatal("RESET_RX","The supplied CDR does not implement HS receive")
     period=env_cfg.usb_bfm_cfg.default_bit_time_cycles;
     jp=(env_cfg.speed!=LS);jm=!jp;
     repeat (period*10) @(negedge vif.clk);
-    // FS/LS SYNC K,J,K,J,K,J,K,K, using analog_serial=1 on J.
-    for (int i=0;i<8;i++) begin
+    // USB SYNC: 8 symbols for LS/FS and 32 symbols for HS.
+    // The final SYNC bit is the NRZI one after the alternating zero run.
+    for (int i=0;i<((env_cfg.speed==HS) ? 32 : 8);i++) begin
       bit k;
-      k=(i%2)==0 || i==7;
+      k=(i%2)==0 || (i==((env_cfg.speed==HS) ? 31 : 7));
       drive_line(k ? !jp : jp, k ? !jm : jm, period);
     end
     // Continue K symbols until RX becomes active, then interrupt the packet.

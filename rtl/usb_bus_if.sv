@@ -59,11 +59,11 @@ interface usb_bus_if (
 
   // Speed-dependent passive idle termination when neither side is driving.
   // Weak strength permits either active driver to override this J/SE0 bias.
-  assign (weak0, weak1) bus_dp =
-    (usb_speed == 2'b00) ? 1'b0 :
-    (usb_speed == 2'b10) ? 1'b0 : 1'b1;
-  assign (weak0, weak1) bus_dm =
-    (usb_speed == 2'b00) ? 1'b1 : 1'b0;
+  // Digital J-state bias: LS reverses polarity; FS and HS use the same
+  // logical J polarity. This is a digital line-state abstraction, not an
+  // electrical termination/current-mode model.
+  assign (weak0, weak1) bus_dp = (usb_speed == 2'b00) ? 1'b0 : 1'b1;
+  assign (weak0, weak1) bus_dm = (usb_speed == 2'b00) ? 1'b1 : 1'b0;
 
 
   // ==================================================

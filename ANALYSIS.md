@@ -25,7 +25,7 @@ All SIE signals are synchronous to the 480 MHz `clk`; `rst_n` is active low. The
 
 ## Architecture and RTL discrepancies / assumptions
 
-1. The final-top document describes HS downstream receive, but `usb2_cdr_top` explicitly parks its lock/strobe at HS; `phy_top` has no external HS RX bypass. The user confirmed HS RX is out of scope. HS TX is exercised.
+1. The RTL source currently documents/implements an HS CDR limitation. This is a DUT limitation to be verified against the USB 2.0 requirement, not a testbench waiver. The UVM must attempt HS RX/CDR checks and report FAIL if expected behavior is absent.
 2. `phy_rx_top` comment says `LineState={DM,DP}`, but code assigns `{d_plus,d_minus}`. The requested testbench follows actual RTL order.
 3. CDR receives 480 MHz independent of `CLK_HZ` top parameter; use default 480 MHz. WIDTH=8 and default RX/TX parameters are the configured run; other parameters need separate elaboration and tests.
 4. The DUT accepts `analog_serial` independently of D+/D− at its port. The testbench AFE derives it from the resolved bus: J=1 and K=0, with configurable SE0/SE1 defaults of 0 (`top_tb` parameters), and X on unknown lines, unknown speed, or contention. These SE0/SE1 choices are simulation assumptions, not an analog compliance model. Confirm the actual external AFE mapping before silicon-signoff. The HS digital polarity convention does not implement HS receive.
@@ -35,3 +35,8 @@ All SIE signals are synchronous to the 480 MHz `clk`; `rst_n` is active low. The
 8. Default `ALIGN_IN_RXERROR=0` is assumed by the pin-level RxError checker; nondefault variants need checker parameterization.
 
 No simulation results are claimed. A UVM simulator with covergroup support is required.
+
+
+## User-required verification policy (overrides implementation-based exclusions)
+
+The verification target is USB 2.0 specification behavior, not the current RTL feature set. The testbench must not skip HS RX/CDR checks, suppress expected packets, or label a required behavior out of scope because the current RTL lacks it. The DUT RTL is not to be modified as part of this UVM work. A missing or incorrect required behavior must be observed as a mismatch/timeout and fail the test.
