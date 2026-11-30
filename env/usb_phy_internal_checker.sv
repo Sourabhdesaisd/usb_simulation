@@ -106,7 +106,6 @@ class usb_phy_internal_checker extends uvm_component;
   logic cdr_rx_s_d_ref;
   bit cdr_oversample_ref_initialized;
   int unsigned cdr_ls_ce_count;
-  bit cdr_ls_ce_first_active_pending;
   bit cdr_hs_failure_reported;
 
   // Exact CDR arithmetic reference state.
@@ -205,6 +204,14 @@ class usb_phy_internal_checker extends uvm_component;
   endtask
 
   task automatic reset_reference_models();
+    logic old_cdr_rx_s;
+
+    // Each RTL block samples its own pre-edge input, even when two blocks
+    // update on the same edge. Preserve the current deglitch output because
+    // the oversampler samples that old value while the deglitch flop itself
+    // is being reset to the old synchronizer FF1 value.
+    old_cdr_rx_s = cdr_rx_s_ref;
+
     tx_fifo_model.delete();
     expected_piso_bits.delete();
     pending_sie_hs = 0;
@@ -242,17 +249,29 @@ class usb_phy_internal_checker extends uvm_component;
     rx_reset_count = 0;
     exp_rx_bus_reset = 0;
 
-    // The input synchronizers have no reset in RTL. Their independently
-    // advanced ff1 reference is the value loaded into the deglitch register
-    // on this reset edge; do not seed the model from the DUT's rx_s output.
+    // The input synchronizers have no reset in RTL. The deglitch register
+    // samples the pre-edge FF1 value on this edge, while the oversampler
+    // independently samples the PRE-edge deglitch output. These are not the
+    // same value on a reset edge because both blocks use nonblocking updates.
     cdr_rx_s_ref = cdr_rx_ff1_ref;
     cdr_dg_count = 0;
 
-    // The oversampler reset loads the independently modeled deglitched level.
-    cdr_shift_ref = {40{cdr_rx_s_ref}};
-    cdr_window_ref = {40{cdr_rx_s_ref}};
-    cdr_rx_s_d_ref = cdr_rx_s_ref;
-    cdr_oversample_ref_initialized = 1;
+    // Reset-load the oversampler from the old deglitch output, not the newly
+    // predicted deglitch output. Until that old value is known, leave the
+    // independent history uninitialized and suppress only these startup
+    // comparisons; normal checking begins once a known reset sample arrives.
+    if ((old_cdr_rx_s === 1'b0) || (old_cdr_rx_s === 1'b1)) begin
+      cdr_shift_ref = {40{old_cdr_rx_s}};
+      cdr_window_ref = {40{old_cdr_rx_s}};
+      cdr_rx_s_d_ref = old_cdr_rx_s;
+      cdr_oversample_ref_initialized = 1;
+    end
+    else begin
+      cdr_shift_ref = 'x;
+      cdr_window_ref = 'x;
+      cdr_rx_s_d_ref = 1'bx;
+      cdr_oversample_ref_initialized = 0;
+    end
     cdr_ls_ce_count = 0;
     cdr_hs_failure_reported = 0;
 
@@ -813,10 +832,10 @@ class usb_phy_internal_checker extends uvm_component;
     // Independent line-state decoder.
     exp_j = 0;
     exp_k = 0;
-    if ({vif.d_plus, vif.d_minus} == 2'b00) begin
+    if ({vif.cb_ref.d_plus, vif.cb_ref.d_minus} == 2'b00) begin
       // SE0: neither J nor K.
     end
-    else if ({vif.d_plus, vif.d_minus} == 2'b11) begin
+    else if ({vif.cb_ref.d_plus, vif.cb_ref.d_minus} == 2'b11) begin
       // SE1: neither J nor K.
     end
     else if (vif.speed == 2'b00) begin
@@ -831,8 +850,8 @@ class usb_phy_internal_checker extends uvm_component;
       rx_line_checks++;
     if ((^({vif.d_plus, vif.d_minus, vif.line_j, vif.line_k, vif.line_se0, vif.line_se1}) !== 1'bx) &&
         ((vif.line_j !== exp_j) || (vif.line_k !== exp_k) ||
-         (vif.line_se0 !== ({vif.d_plus, vif.d_minus} == 2'b00)) ||
-         (vif.line_se1 !== ({vif.d_plus, vif.d_minus} == 2'b11))))
+         (vif.line_se0 !== ({vif.cb_ref.d_plus, vif.cb_ref.d_minus} == 2'b00)) ||
+         (vif.line_se1 !== ({vif.cb_ref.d_plus, vif.cb_ref.d_minus} == 2'b11))))
       report_check_error("RX_LINE", "RX line-state detector does not match the independent J/K/SE0/SE1 decode");
 
     // RX controller framing and pipeline alignment. The d1/d2 references
@@ -905,29 +924,30 @@ class usb_phy_internal_checker extends uvm_component;
     // detection and speed-switch behavior. Leaving this counter at zero in
     // HS makes strict full-path reporting classify that requirement as
     // NOT TESTED (and the HS reset sequence is checked at top level).
-    if (vif.speed == 2'b10) begin
+    if (vif.cb_ref.speed == 2'b10) begin
       rx_reset_count = 0;
       exp_rx_bus_reset = 0;
     end
     else begin
-      // Compare the registered output first, then predict the output after
-      // the NEXT active edge from the current settled line state. The RTL
-      // asserts bus_reset on the edge whose pre-edge counter is 1199, so
-      // predict it when the post-edge reference count reaches 1199.
-      if (({vif.d_plus, vif.d_minus} == 2'b00) ||
-          (rx_reset_count != 0) || (vif.bus_reset_internal === 1'b1) ||
+      // cb_ref captures the bus_reset output before the active edge. The RTL
+      // asserts bus_reset at the edge whose pre-edge counter is 1199; therefore
+      // the pre-edge output remains low while the model count is 1199. The
+      // reference output becomes high for the following sampled edge, after
+      // the count advances to 1200.
+      if (({vif.cb_ref.d_plus, vif.cb_ref.d_minus} == 2'b00) ||
+          (rx_reset_count != 0) || (vif.cb_ref.bus_reset_internal === 1'b1) ||
           (exp_rx_bus_reset === 1'b1))
         rx_reset_checks++;
-      if (vif.bus_reset_internal !== exp_rx_bus_reset)
-        report_check_error("RX_RESET", $sformatf("LS/FS bus reset detector mismatch: expected=%0b observed=%0b", exp_rx_bus_reset, vif.bus_reset_internal));
-      if ({vif.d_plus, vif.d_minus} != 2'b00) begin
+      if (vif.cb_ref.bus_reset_internal !== exp_rx_bus_reset)
+        report_check_error("RX_RESET", $sformatf("LS/FS bus reset detector mismatch: expected=%0b observed=%0b", exp_rx_bus_reset, vif.cb_ref.bus_reset_internal));
+      if ({vif.cb_ref.d_plus, vif.cb_ref.d_minus} != 2'b00) begin
         rx_reset_count = 0;
         exp_rx_bus_reset = 0;
       end
       else begin
         if (rx_reset_count < 1200)
           rx_reset_count++;
-        if (rx_reset_count >= 1199)
+        if (rx_reset_count >= 1200)
           exp_rx_bus_reset = 1;
       end
     end
@@ -1041,33 +1061,39 @@ class usb_phy_internal_checker extends uvm_component;
     // The two-flop input synchronizers have no reset in the RTL. Their
     // references are advanced during reset by run_phase and compared here.
     if (cdr_sync_ref_initialized) begin
-      if ((cdr_rx_ff1_ref !== 1'bx) && (vif.rx_sync !== cdr_rx_ff1_ref))
-        report_check_error("CDR_SYNC", "rx_serial two-flop synchronizer output mismatch");
-      if ((cdr_dp_ff1_ref !== 1'bx) && (vif.d_p_sync !== cdr_dp_ff1_ref))
-        report_check_error("CDR_SYNC", "D+ two-flop synchronizer output mismatch");
-      if ((cdr_dn_ff1_ref !== 1'bx) && (vif.d_n_sync !== cdr_dn_ff1_ref))
-        report_check_error("CDR_SYNC", "D- two-flop synchronizer output mismatch");
+      if ((cdr_rx_ff1_ref !== 1'bx) && (vif.cb_ref.rx_sync !== cdr_rx_ff1_ref))
+        report_check_error("CDR_SYNC", $sformatf(
+          "rx_serial synchronizer mismatch: expected ff1=%0b observed rx_sync=%0b model_ff0=%0b sampled_rx_serial=%0b",
+          cdr_rx_ff1_ref, vif.cb_ref.rx_sync, cdr_rx_ff0_ref, vif.cb_ref.rx_serial));
+      if ((cdr_dp_ff1_ref !== 1'bx) && (vif.cb_ref.d_p_sync !== cdr_dp_ff1_ref))
+        report_check_error("CDR_SYNC", $sformatf(
+          "D+ synchronizer mismatch: expected ff1=%0b observed=%0b model_ff0=%0b sampled_dp=%0b",
+          cdr_dp_ff1_ref, vif.cb_ref.d_p_sync, cdr_dp_ff0_ref, vif.cb_ref.afe_dp));
+      if ((cdr_dn_ff1_ref !== 1'bx) && (vif.cb_ref.d_n_sync !== cdr_dn_ff1_ref))
+        report_check_error("CDR_SYNC", $sformatf(
+          "D- synchronizer mismatch: expected ff1=%0b observed=%0b model_ff0=%0b sampled_dm=%0b",
+          cdr_dn_ff1_ref, vif.cb_ref.d_n_sync, cdr_dn_ff0_ref, vif.cb_ref.afe_dm));
     end
 
     // The deglitch model consumes the independent two-flop reference output.
     expected_rx_s = cdr_rx_s_ref;
-    if (cdr_sync_ref_initialized && (expected_rx_s !== 1'bx) && (vif.rx_s !== expected_rx_s))
-      report_check_error("CDR_DEGLITCH", $sformatf("deglitch mismatch: expected=%0b observed=%0b", expected_rx_s, vif.rx_s));
+    if (cdr_sync_ref_initialized && (expected_rx_s !== 1'bx) && (vif.cb_ref.rx_s !== expected_rx_s))
+      report_check_error("CDR_DEGLITCH", $sformatf("deglitch mismatch: expected=%0b observed=%0b", expected_rx_s, vif.cb_ref.rx_s));
 
     // Independent CDR clock-enable generation: FS/HS every clock, LS 1-in-8.
-    if (vif.speed == 2'b00) begin
-      // At this sampling point (negedge), the DUT counter has already been
-      // updated by the preceding posedge. Advance the reference counter first
-      // so its value represents the current post-edge CE decode.
+    if (vif.cb_ref.speed == 2'b00) begin
+      // cb_ref captures the CDR outputs before the active edge. The model
+      // count therefore represents the pre-edge ce_cnt value consumed by the
+      // DUT's sequential CDR blocks on this edge.
+      expected_ce = (cdr_ls_ce_count == 7);
+      if (vif.cb_ref.cdr_ce !== expected_ce)
+        report_check_error("CDR_CE", $sformatf("LS CDR CE mismatch: model_count=%0d expected=%0b observed=%0b", cdr_ls_ce_count, expected_ce, vif.cb_ref.cdr_ce));
       if (cdr_ls_ce_count == 7) cdr_ls_ce_count = 0;
       else cdr_ls_ce_count++;
-      expected_ce = (cdr_ls_ce_count == 7);
-      if (vif.cdr_ce !== expected_ce)
-        report_check_error("CDR_CE", $sformatf("LS CDR CE mismatch: model_count=%0d expected=%0b observed=%0b", cdr_ls_ce_count, expected_ce, vif.cdr_ce));
     end
     else begin
       expected_ce = 1'b1;
-      if (vif.cdr_ce !== expected_ce)
+      if (vif.cb_ref.cdr_ce !== expected_ce)
         report_check_error("CDR_CE", "FS/HS CDR clock-enable must be asserted on every 480-MHz system clock");
       cdr_ls_ce_count = 0;
     end
@@ -1077,8 +1103,8 @@ class usb_phy_internal_checker extends uvm_component;
     // boundary. We check this block's documented LS/FS enable behavior here;
     // the separate HS integration check below is mandatory and fails when
     // the PHY does not provide HS sample_valid to the RX datapath.
-    expected_en_eff = (vif.analog_enable === 1'b1) && (vif.speed != 2'b10);
-    if (vif.cdr_en_eff !== expected_en_eff)
+    expected_en_eff = (vif.cb_ref.analog_enable === 1'b1) && (vif.cb_ref.speed != 2'b10);
+    if (vif.cb_ref.cdr_en_eff !== expected_en_eff)
       report_check_error("CDR_FSM", "LS/FS CDR enable does not match receiver-enable and HS-mode gating contract");
 
     // Independent line qualifier decode from the synchronized D+/D- model.
@@ -1095,51 +1121,51 @@ class usb_phy_internal_checker extends uvm_component;
     else begin
       expected_se0 = 0;
       expected_se1 = 0;
-      if (vif.speed == 2'b00)
+      if (vif.cb_ref.speed == 2'b00)
         expected_idle = (cdr_dp_ff1_ref === 1'b0) && (cdr_dn_ff1_ref === 1'b1);
       else
         expected_idle = (cdr_dp_ff1_ref === 1'b1) && (cdr_dn_ff1_ref === 1'b0);
     end
-    if ((vif.cdr_se0 !== expected_se0) || (vif.cdr_se1 !== expected_se1) ||
-        (vif.cdr_idle !== expected_idle))
+    if ((vif.cb_ref.cdr_se0 !== expected_se0) || (vif.cb_ref.cdr_se1 !== expected_se1) ||
+        (vif.cb_ref.cdr_idle !== expected_idle))
       report_check_error("CDR_SYNC", "CDR SE0/SE1/idle decode mismatch against synchronized differential inputs");
 
     // 40-tap oversampler: each CE shifts a sample; sample_window is the
     // previous shift-register image and rx_s_d is the previous CE sample.
     if (cdr_oversample_ref_initialized) begin
-      if (vif.sample_shift !== cdr_shift_ref)
+      if (vif.cb_ref.sample_shift !== cdr_shift_ref)
         report_check_error("CDR_OVERSAMPLE", "sample_shift differs from the independent 40-sample history");
-      if (vif.sample_window !== cdr_window_ref)
+      if (vif.cb_ref.sample_window !== cdr_window_ref)
         report_check_error("CDR_OVERSAMPLE", "sample_window differs from the independently registered history");
-      if (vif.rx_s_d !== cdr_rx_s_d_ref)
+      if (vif.cb_ref.rx_s_d !== cdr_rx_s_d_ref)
         report_check_error("CDR_OVERSAMPLE", "rx_s_d differs from the one-sample history model");
       cdr_oversample_checks++;
     end
     expected_rx_s_d = cdr_rx_s_d_ref;
     expected_edge = expected_rx_s ^ expected_rx_s_d;
-    if (vif.edge_w !== expected_edge)
+    if (vif.cb_ref.edge_w !== expected_edge)
       report_check_error("CDR_TED", "TED edge detect is not the independent rx_s XOR rx_s_d result");
 
     // TED phase and edge pipeline checks. EDGE_REF is calculated from OS=40,
     // PIPE_LAT=2 and EDGE_LAT=2 in the CDR top.
-    if (vif.ted_phase_value !== cdr_ted_phase_value_ref)
-      report_check_error("CDR_TED", $sformatf("phase capture mismatch: expected=0x%06x observed=0x%06x", cdr_ted_phase_value_ref, vif.ted_phase_value));
-    if (vif.ted_edge_q !== cdr_ted_edge_q_ref)
+    if (vif.cb_ref.ted_phase_value !== cdr_ted_phase_value_ref)
+      report_check_error("CDR_TED", $sformatf("phase capture mismatch: expected=0x%06x observed=0x%06x", cdr_ted_phase_value_ref, vif.cb_ref.ted_phase_value));
+    if (vif.cb_ref.ted_edge_q !== cdr_ted_edge_q_ref)
       report_check_error("CDR_TED", "TED edge_q pipeline register mismatch");
     ted_error_bits = cdr_ted_phase_value_ref - CDR_EDGE_REF;
-    if (vif.ted_error !== $signed(ted_error_bits))
-      report_check_error("CDR_TED", $sformatf("signed phase error mismatch: expected=0x%06x observed=0x%06x", ted_error_bits, vif.ted_error));
+    if (vif.cb_ref.ted_error !== $signed(ted_error_bits))
+      report_check_error("CDR_TED", $sformatf("signed phase error mismatch: expected=0x%06x observed=0x%06x", ted_error_bits, vif.cb_ref.ted_error));
     expected_ted_value = cdr_ted_edge_q_ref ? $signed(ted_error_bits[23:18]) : 6'sd0;
-    if (vif.ted_value !== expected_ted_value)
-      report_check_error("CDR_TED", $sformatf("TED value mismatch: expected=%0d observed=%0d", expected_ted_value, vif.ted_value));
-    if (vif.ted_phase_acc !== cdr_ted_phase_acc_ref)
+    if (vif.cb_ref.ted_value !== expected_ted_value)
+      report_check_error("CDR_TED", $sformatf("TED value mismatch: expected=%0d observed=%0d", expected_ted_value, vif.cb_ref.ted_value));
+    if (vif.cb_ref.ted_phase_acc !== cdr_ted_phase_acc_ref)
       report_check_error("CDR_TED", "TED free-running phase accumulator mismatch");
-    if (vif.ted_phase_msb_d !== cdr_ted_phase_msb_ref)
+    if (vif.cb_ref.ted_phase_msb_d !== cdr_ted_phase_msb_ref)
       report_check_error("CDR_TED", "TED phase MSB history register mismatch");
-    if (vif.ted_bit_center_tick !== cdr_ted_bit_center_ref)
+    if (vif.cb_ref.ted_bit_center_tick !== cdr_ted_bit_center_ref)
       report_check_error("CDR_TED", "TED center tick does not match the independent MSB rising-edge detector");
     expected_ted_valid = cdr_ted_edge_q_ref || cdr_ted_bit_center_ref;
-    if (vif.ted_valid !== expected_ted_valid)
+    if (vif.cb_ref.ted_valid !== expected_ted_valid)
       report_check_error("CDR_TED", "TED valid is not edge_q OR bit_center_tick");
 
     // Moore outputs from the independent FSM state are established before
@@ -1148,22 +1174,22 @@ class usb_phy_internal_checker extends uvm_component;
     expected_loop_reset = (cdr_fsm_state_ref == 0);
     expected_fsm_acc_reset = (cdr_fsm_state_ref == 0) || (cdr_fsm_state_ref == 3);
     expected_gain_sel = (cdr_fsm_state_ref == 0) || (cdr_fsm_state_ref == 1);
-    if (vif.cdr_fsm_state !== cdr_fsm_state_ref[1:0])
-      report_check_error("CDR_FSM", $sformatf("state mismatch: expected=%0d observed=%0d", cdr_fsm_state_ref, vif.cdr_fsm_state));
-    if (vif.locked !== expected_locked)
+    if (vif.cb_ref.cdr_fsm_state !== cdr_fsm_state_ref[1:0])
+      report_check_error("CDR_FSM", $sformatf("state mismatch: expected=%0d observed=%0d", cdr_fsm_state_ref, vif.cb_ref.cdr_fsm_state));
+    if (vif.cb_ref.locked !== expected_locked)
       report_check_error("CDR_FSM", "locked output does not match TRACK state");
-    if (vif.cdr_fsm_acc_reset !== expected_fsm_acc_reset)
+    if (vif.cb_ref.cdr_fsm_acc_reset !== expected_fsm_acc_reset)
       report_check_error("CDR_FSM", "acc_reset output does not match IDLE/LOSS state");
-    if (vif.cdr_loop_reset !== expected_loop_reset)
+    if (vif.cb_ref.cdr_loop_reset !== expected_loop_reset)
       report_check_error("CDR_FSM", "loop_reset output does not match IDLE state");
-    if (vif.cdr_gain_sel !== expected_gain_sel)
+    if (vif.cb_ref.cdr_gain_sel !== expected_gain_sel)
       report_check_error("CDR_FSM", "gain_sel output does not match ACQUIRE/TRACK state");
-    if (vif.cdr_acc_reset !== (expected_fsm_acc_reset || !expected_en_eff))
+    if (vif.cb_ref.cdr_acc_reset !== (expected_fsm_acc_reset || !expected_en_eff))
       report_check_error("CDR_FSM", "NCO reset must combine FSM accumulator reset with disabled-speed gating");
 
     // Loop-filter arithmetic uses the independent TED value and FSM gain.
     ted_s = $signed(expected_ted_value);
-    lim = (vif.speed == 2'b00) ? CDR_STEP_LS_LIM : CDR_STEP_FS_LIM;
+    lim = (vif.cb_ref.speed == 2'b00) ? CDR_STEP_LS_LIM : CDR_STEP_FS_LIM;
     p_raw = - (ted_s <<< (expected_gain_sel ? 10 : 9));
     p_sat = clamp_loop_value(p_raw, lim);
     i_raw = - (ted_s <<< (expected_gain_sel ? 9 : 8));
@@ -1172,19 +1198,19 @@ class usb_phy_internal_checker extends uvm_component;
     loop_sum = cdr_p_hold_ref + cdr_i_state_ref;
     expected_loop_delta = clamp_loop_value(loop_sum, lim);
     expected_lf_valid = expected_ted_valid && !expected_fsm_acc_reset;
-    if (vif.p_term !== expected_p_term)
-      report_check_error("CDR_LOOP", $sformatf("P term mismatch: expected=%0d observed=%0d", expected_p_term, vif.p_term));
-    if (vif.i_delta !== expected_i_delta)
-      report_check_error("CDR_LOOP", $sformatf("I delta mismatch: expected=%0d observed=%0d", expected_i_delta, vif.i_delta));
-    if (vif.i_state !== cdr_i_state_ref[17:0])
-      report_check_error("CDR_LOOP", $sformatf("integrator state mismatch: expected=%0d observed=%0d", cdr_i_state_ref, vif.i_state));
-    if (vif.loop_delta !== expected_loop_delta)
-      report_check_error("CDR_LOOP", $sformatf("loop delta mismatch: expected=%0d observed=%0d", expected_loop_delta, vif.loop_delta));
-    if (vif.cdr_lf_valid !== expected_lf_valid)
+    if (vif.cb_ref.p_term !== expected_p_term)
+      report_check_error("CDR_LOOP", $sformatf("P term mismatch: expected=%0d observed=%0d", expected_p_term, vif.cb_ref.p_term));
+    if (vif.cb_ref.i_delta !== expected_i_delta)
+      report_check_error("CDR_LOOP", $sformatf("I delta mismatch: expected=%0d observed=%0d", expected_i_delta, vif.cb_ref.i_delta));
+    if (vif.cb_ref.i_state !== cdr_i_state_ref[17:0])
+      report_check_error("CDR_LOOP", $sformatf("integrator state mismatch: expected=%0d observed=%0d", cdr_i_state_ref, vif.cb_ref.i_state));
+    if (vif.cb_ref.loop_delta !== expected_loop_delta)
+      report_check_error("CDR_LOOP", $sformatf("loop delta mismatch: expected=%0d observed=%0d", expected_loop_delta, vif.cb_ref.loop_delta));
+    if (vif.cb_ref.cdr_lf_valid !== expected_lf_valid)
       report_check_error("CDR_LOOP", "loop-filter valid does not match independent TED-valid and FSM reset model");
 
     // NCO exact step/clamp, current phase, registered carry and tap selection.
-    if (vif.speed == 2'b00) begin
+    if (vif.cb_ref.speed == 2'b00) begin
       step_min = CDR_STEP_NOM - CDR_STEP_LS_LIM;
       step_max = CDR_STEP_NOM + CDR_STEP_LS_LIM;
     end
@@ -1198,15 +1224,15 @@ class usb_phy_internal_checker extends uvm_component;
       expected_step = CDR_STEP_NOM + $signed(expected_loop_delta);
     if (expected_step < step_min) expected_step = step_min;
     if (expected_step > step_max) expected_step = step_max;
-    if (vif.step_eff !== expected_step[23:0])
-      report_check_error("CDR_NCO", $sformatf("step mismatch: expected=%0d observed=%0d allowed=[%0d,%0d]", expected_step, vif.step_eff, step_min, step_max));
-    if (vif.phase !== cdr_phase_ref)
-      report_check_error("CDR_NCO", $sformatf("phase mismatch: expected=0x%06x observed=0x%06x", cdr_phase_ref, vif.phase));
-    if (vif.bit_strobe !== cdr_bit_strobe_ref)
+    if (vif.cb_ref.step_eff !== expected_step[23:0])
+      report_check_error("CDR_NCO", $sformatf("step mismatch: expected=%0d observed=%0d allowed=[%0d,%0d]", expected_step, vif.cb_ref.step_eff, step_min, step_max));
+    if (vif.cb_ref.phase !== cdr_phase_ref)
+      report_check_error("CDR_NCO", $sformatf("phase mismatch: expected=0x%06x observed=0x%06x", cdr_phase_ref, vif.cb_ref.phase));
+    if (vif.cb_ref.bit_strobe !== cdr_bit_strobe_ref)
       report_check_error("CDR_NCO", "NCO carry/strobe mismatch against independent accumulator");
-    if (vif.phase_idx !== cdr_phase_ref[23:18])
+    if (vif.cb_ref.phase_idx !== cdr_phase_ref[23:18])
       report_check_error("CDR_NCO", "phase_idx is not phase[23:18]");
-    if (vif.phase_frac !== cdr_phase_ref[17])
+    if (vif.cb_ref.phase_frac !== cdr_phase_ref[17])
       report_check_error("CDR_NCO", "phase_frac is not phase[17]");
     expected_phase_index = cdr_phase_ref[23:18];
     raw_tap = expected_phase_index + (cdr_phase_ref[17] ? 1 : 0);
@@ -1219,16 +1245,16 @@ class usb_phy_internal_checker extends uvm_component;
       report_check_error("CDR_NCO", $sformatf("consumed sample tap is outside the 40-entry window: phase_idx=%0d frac=%0b raw_tap=%0d", expected_phase_index, cdr_phase_ref[17], raw_tap));
     if (raw_tap > 39) raw_tap = 39;
     expected_sample_tap = cdr_window_ref[raw_tap];
-    if ((^cdr_window_ref !== 1'bx) && (vif.sample_tap !== expected_sample_tap))
-      report_check_error("CDR_SAMPLER", $sformatf("sample tap mismatch: model index=%0d frac=%0b expected=%0b observed=%0b", expected_phase_index, cdr_phase_ref[17], expected_sample_tap, vif.sample_tap));
-    if (vif.recovered_bit_clk !== (cdr_bit_strobe_ref && expected_ce))
+    if ((^cdr_window_ref !== 1'bx) && (vif.cb_ref.sample_tap !== expected_sample_tap))
+      report_check_error("CDR_SAMPLER", $sformatf("sample tap mismatch: model index=%0d frac=%0b expected=%0b observed=%0b", expected_phase_index, cdr_phase_ref[17], expected_sample_tap, vif.cb_ref.sample_tap));
+    if (vif.cb_ref.recovered_bit_clk !== (cdr_bit_strobe_ref && expected_ce))
       report_check_error("CDR_SAMPLER", "recovered_bit_clk does not match independent NCO strobe AND clock-enable references");
-    if (vif.rx_bit_valid !== cdr_rx_bit_valid_ref)
-      report_check_error("CDR_SAMPLER", $sformatf("registered rx_bit_valid mismatch: expected=%0b observed=%0b", cdr_rx_bit_valid_ref, vif.rx_bit_valid));
-    if (vif.recovered_data !== cdr_recovered_data_ref)
-      report_check_error("CDR_SAMPLER", $sformatf("registered recovered_data mismatch: expected=%0b observed=%0b", cdr_recovered_data_ref, vif.recovered_data));
-    if (vif.quality !== expected_ted_value)
-      report_check_error("CDR_TED", $sformatf("quality diagnostic does not match TED value: expected=%0d observed=%0d", expected_ted_value, vif.quality));
+    if (vif.cb_ref.rx_bit_valid !== cdr_rx_bit_valid_ref)
+      report_check_error("CDR_SAMPLER", $sformatf("registered rx_bit_valid mismatch: expected=%0b observed=%0b", cdr_rx_bit_valid_ref, vif.cb_ref.rx_bit_valid));
+    if (vif.cb_ref.recovered_data !== cdr_recovered_data_ref)
+      report_check_error("CDR_SAMPLER", $sformatf("registered recovered_data mismatch: expected=%0b observed=%0b", cdr_recovered_data_ref, vif.cb_ref.recovered_data));
+    if (vif.cb_ref.quality !== expected_ted_value)
+      report_check_error("CDR_TED", $sformatf("quality diagnostic does not match TED value: expected=%0d observed=%0d", expected_ted_value, vif.cb_ref.quality));
     cdr_phase_checks++;
 
     // FSM transition predicates use current reference state/counters and
@@ -1247,7 +1273,7 @@ class usb_phy_internal_checker extends uvm_component;
     // synchronizer and deglitch blocks are separate always_ff blocks using
     // nonblocking assignments, so rx_s_r samples the old ff1 value on this
     // edge even though ff1 itself also receives old ff0 on the same edge.
-    if (vif.rst_n !== 1'b1) begin
+    if (vif.cb_ref.rst_n !== 1'b1) begin
       cdr_rx_s_ref = cdr_rx_ff1_ref;
       cdr_dg_count = 0;
     end
@@ -1273,7 +1299,7 @@ class usb_phy_internal_checker extends uvm_component;
 
     // Oversampler next-state model. Reset loads the current deglitched level;
     // otherwise a CE moves one sample into the 40-entry history.
-    if (vif.rst_n !== 1'b1) begin
+    if (vif.cb_ref.rst_n !== 1'b1) begin
       cdr_shift_ref = {40{expected_rx_s}};
       cdr_window_ref = {40{expected_rx_s}};
       cdr_rx_s_d_ref = expected_rx_s;
@@ -1287,7 +1313,7 @@ class usb_phy_internal_checker extends uvm_component;
 
     // TED state advances on CE; the center-tick phase accumulator advances on
     // every system clock independently of CE.
-    if (vif.rst_n !== 1'b1) begin
+    if (vif.cb_ref.rst_n !== 1'b1) begin
       cdr_ted_edge_q_ref = 0;
       cdr_ted_phase_value_ref = 0;
       cdr_ted_phase_acc_ref = 0;
@@ -1307,7 +1333,7 @@ class usb_phy_internal_checker extends uvm_component;
 
     // Loop-filter state updates on CE and reference lf_valid, and is cleared
     // asynchronously to CE whenever reset or reference loop_reset is active.
-    if ((vif.rst_n !== 1'b1) || expected_loop_reset) begin
+    if ((vif.cb_ref.rst_n !== 1'b1) || expected_loop_reset) begin
       cdr_i_state_ref = 0;
       cdr_p_hold_ref = 0;
     end
@@ -1318,7 +1344,7 @@ class usb_phy_internal_checker extends uvm_component;
 
     // Sampler output registers consume the current (post-edge) NCO strobe
     // and CE at the next posedge. Model both registered outputs independently.
-    if (vif.rst_n !== 1'b1) begin
+    if (vif.cb_ref.rst_n !== 1'b1) begin
       cdr_recovered_data_ref = 1'b1;
       cdr_rx_bit_valid_ref = 1'b0;
     end
@@ -1331,7 +1357,7 @@ class usb_phy_internal_checker extends uvm_component;
     end
 
     // NCO uses the independently modeled loop delta and reference reset state.
-    if ((vif.rst_n !== 1'b1) || expected_fsm_acc_reset || !expected_en_eff) begin
+    if ((vif.cb_ref.rst_n !== 1'b1) || expected_fsm_acc_reset || !expected_en_eff) begin
       cdr_phase_ref = CDR_RESET_PHASE;
       cdr_bit_strobe_ref = 0;
     end
@@ -1342,7 +1368,7 @@ class usb_phy_internal_checker extends uvm_component;
     end
 
     // Separate qualifier counters use pre-update values for the FSM decision.
-    if (vif.rst_n !== 1'b1) begin
+    if (vif.cb_ref.rst_n !== 1'b1) begin
       cdr_se0_count_ref = 0;
       cdr_idle_count_ref = 0;
     end
@@ -1355,7 +1381,7 @@ class usb_phy_internal_checker extends uvm_component;
 
     // Lock FSM reference transitions. Its state/counters reset whenever the
     // effective enable is low, independent of CE.
-    if ((vif.rst_n !== 1'b1) || !expected_en_eff) begin
+    if ((vif.cb_ref.rst_n !== 1'b1) || !expected_en_eff) begin
       cdr_fsm_state_ref = 0;
       cdr_edge_count_ref = 0;
       cdr_good_count_ref = 0;
@@ -1418,12 +1444,12 @@ class usb_phy_internal_checker extends uvm_component;
 
     // HS remains mandatory for RX: at 480 Mbps the receiver needs one
     // consume/sample opportunity each 480-MHz cycle. Missing strobe is a DUT fail.
-    if ((vif.speed == 2'b10) && (vif.analog_enable === 1'b1) &&
-        (vif.sample_valid !== 1'b1) && !cdr_hs_failure_reported) begin
+    if ((vif.cb_ref.speed == 2'b10) && (vif.cb_ref.analog_enable === 1'b1) &&
+        (vif.cb_ref.sample_valid !== 1'b1) && !cdr_hs_failure_reported) begin
       report_check_error("CDR_HS_RX", "HS receiver enabled but no recovered/sample-valid strobe is provided for 480-Mbit/s operation");
       cdr_hs_failure_reported = 1;
     end
-    if ((vif.speed != 2'b10) || (vif.analog_enable !== 1'b1))
+    if ((vif.cb_ref.speed != 2'b10) || (vif.cb_ref.analog_enable !== 1'b1))
       cdr_hs_failure_reported = 0;
   endtask
 
@@ -1513,27 +1539,17 @@ class usb_phy_internal_checker extends uvm_component;
     vif.cdr_errors = 0;
 
     reset_reference_models();
-    cdr_ls_ce_first_active_pending = 1;
     fork
       capture_tx_events();
       begin : checker_sampling_loop
         forever begin
           @(negedge vif.clk);
-          if (vif.rst_n !== 1'b1) begin
-            // Nonblocking-assignment timing matters here: on this reset
-            // edge, the deglitch register samples the OLD second-stage
-            // synchronizer output, while each synchronizer stage advances.
-            // Seed reset-dependent references from that pre-edge value,
-            // then advance the unreset synchronizer reference for next cycle.
+          if (vif.cb_ref.rst_n !== 1'b1) begin
+            // cb_ref is the pre-edge snapshot captured by the posedge
+            // clocking block. Each reference block models the value that its
+            // own RTL sequential block samples on this edge. The synchronizer
+            // references continue shifting because those flops have no reset.
             reset_reference_models();
-            // The LS divider is reset by the last posedge that sampled rst_n=0.
-            // Keep this flag set until the first checker sample after reset is
-            // deasserted.  The testbench releases reset on a negedge, so the
-            // first active negedge can occur before any posedge has clocked the
-            // divider out of reset.  The rest of the CDR model is predictive
-            // from this negedge, but the divider counter itself must not be
-            // advanced for that already-completed reset posedge.
-            cdr_ls_ce_first_active_pending = 1;
             cdr_rx_ff1_ref = cdr_rx_ff0_ref;
             cdr_rx_ff0_ref = vif.cb_ref.rx_serial;
             cdr_dp_ff1_ref = cdr_dp_ff0_ref;
@@ -1545,16 +1561,6 @@ class usb_phy_internal_checker extends uvm_component;
           else begin
             check_tx_path();
             check_rx_path();
-            if (cdr_ls_ce_first_active_pending) begin
-              // cb_ref.rst_n is the value sampled by the immediately preceding
-              // posedge.  If it was still low, that edge reset ce_cnt even
-              // though rst_n is now high at this negedge.  Start the LS
-              // reference at 7 so check_cdr_path's normal increment wraps to
-              // zero, matching the DUT's post-reset ce_cnt=0 state.
-              if ((vif.speed == 2'b00) && (vif.cb_ref.rst_n === 1'b0))
-                cdr_ls_ce_count = 7;
-              cdr_ls_ce_first_active_pending = 0;
-            end
             check_cdr_path();
             vif.tx_piso_checks = tx_piso_checks;
             vif.tx_stuff_checks = tx_stuff_checks;

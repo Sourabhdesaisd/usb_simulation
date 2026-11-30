@@ -153,7 +153,7 @@ assign phy_if.analog_serial = afe_serial_from_bus(
   bus_if.bus_dp, bus_if.bus_dm, phy_if.usb_speed, bus_if.bus_contention
 );
 // Model the external analog receiver's local-TX squelch.
-assign phy_if.analog_enable = phy_if.analog_enable_req ;//&& !phy_if.tx_valid;
+assign phy_if.analog_enable = phy_if.analog_enable_req && !phy_if.tx_valid;
 
 
 // Common reset

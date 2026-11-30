@@ -1,5 +1,5 @@
 xrun(64): 20.09-s009: (c) Copyright 1995-2021 Cadence Design Systems, Inc.
-TOOL:	xrun(64)	20.09-s009: Started on Nov 30, 2026 at 16:45:13 IST
+TOOL:	xrun(64)	20.09-s009: Started on Nov 30, 2026 at 18:05:16 IST
 xrun
 	-64bit
 	-uvm
@@ -320,43 +320,43 @@ xmelab: *W,COVDCL: By default expression coverage is scored only for Verilog log
 			streams:   8, words:  4031
 		worklib.cdns_uvm_pkg:sv <0x01eed89e>
 			streams:  10, words:  8705
-		worklib.uvm_pkg:sv <0x73570ae8>
+		worklib.uvm_pkg:sv <0x239c5c90>
 			streams:  24, words: 37967
-		worklib.uvm_pkg:sv <0x73b07132>
+		worklib.uvm_pkg:sv <0x066bd0f6>
 			streams:  23, words: 38718
-		worklib.uvm_pkg:sv <0x429ec985>
+		worklib.uvm_pkg:sv <0x6c0a5fda>
 			streams:  25, words: 40060
-		worklib.uvm_pkg:sv <0x3da80ddc>
+		worklib.uvm_pkg:sv <0x68bbcee1>
 			streams:  25, words: 64166
-		worklib.uvm_pkg:sv <0x47b4e0f0>
+		worklib.uvm_pkg:sv <0x321f1fd1>
 			streams:  25, words: 68101
 		worklib.uvm_pkg:sv <0x6665cc72>
 			streams:  25, words: 26153
-		worklib.uvm_pkg:sv <0x7fc64a6f>
+		worklib.uvm_pkg:sv <0x41a21d89>
 			streams:  23, words: 57752
-		worklib.uvm_pkg:sv <0x36426929>
+		worklib.uvm_pkg:sv <0x46d35ac9>
 			streams:  24, words: 46347
-		worklib.uvm_pkg:sv <0x07b55914>
+		worklib.uvm_pkg:sv <0x57e5d0d7>
 			streams:  29, words: 73687
-		worklib.uvm_pkg:sv <0x42aa73d4>
+		worklib.uvm_pkg:sv <0x1bed9daf>
 			streams:  23, words: 43423
-		worklib.uvm_pkg:sv <0x1705f23a>
+		worklib.uvm_pkg:sv <0x4ecb307b>
 			streams:  23, words: 30079
-		worklib.uvm_pkg:sv <0x6f5d7667>
+		worklib.uvm_pkg:sv <0x3fa306a1>
 			streams:  25, words: 26272
-		worklib.uvm_pkg:sv <0x5344d0ce>
+		worklib.uvm_pkg:sv <0x788cb916>
 			streams:  25, words: 28270
 		worklib.uvm_pkg:sv <0x004f014c>
 			streams:  33, words: 44128
-		worklib.uvm_pkg:sv <0x1a334ae8>
+		worklib.uvm_pkg:sv <0x2c4acd4a>
 			streams:  23, words: 34827
-		worklib.uvm_pkg:sv <0x5cb7720a>
+		worklib.uvm_pkg:sv <0x0e2646ac>
 			streams:  23, words: 33668
-		worklib.usb_phy_tb_pkg:sv <0x52a4d785>
+		worklib.usb_phy_tb_pkg:sv <0x268b51fc>
 			streams:  27, words: 41297
 		worklib.uvm_pkg:sv <0x6e61c5e8>
 			streams:   7, words:  3099
-		worklib.uvm_pkg:sv <0x3c627ce9>
+		worklib.uvm_pkg:sv <0x143fb21f>
 			streams:  26, words: 40310
 		worklib.uvm_pkg:sv <0x71294fba>
 			streams:  26, words: 36566
@@ -364,7 +364,7 @@ xmelab: *W,COVDCL: By default expression coverage is scored only for Verilog log
 			streams:  31, words: 71022
 		worklib.uvm_pkg:sv <0x2f0b20cb>
 			streams: 116, words: 174206
-		worklib.uvm_pkg:sv <0x21674d92>
+		worklib.uvm_pkg:sv <0x4e87e2a3>
 			streams:  45, words: 307475
 		worklib.uvm_pkg:sv <0x1d46756c>
 			streams:   7, words:  3099
@@ -392,17 +392,17 @@ xmelab: *W,COVDCL: By default expression coverage is scored only for Verilog log
 			streams:  25, words: 83503
 		worklib.uvm_pkg:sv <0x0e3be4b3>
 			streams:  24, words: 21700
-		worklib.uvm_pkg:sv <0x7a154c74>
-			streams:  37, words: 259979
+		worklib.uvm_pkg:sv <0x29388de9>
+			streams:  37, words: 258825
 		worklib.uvm_pkg:sv <0x4fff4a51>
 			streams:  36, words: 51371
 		worklib.uvm_pkg:sv <0x2b04817d>
 			streams: 298, words: 341927
 		worklib.uvm_pkg:sv <0x655142fd>
 			streams:  25, words: 117171
-		worklib.top_tb:sv <0x13cf350c>
-			streams: 314, words: 297608
-		worklib.uvm_pkg:sv <0x5defc206>
+		worklib.top_tb:sv <0x4f3f2f9e>
+			streams: 314, words: 296747
+		worklib.uvm_pkg:sv <0x2a2c1eef>
 			streams:  27, words: 42821
 		worklib.uvm_pkg:sv <0x2dccf106>
 			streams:  26, words: 28647
@@ -420,8 +420,8 @@ xmelab: *W,COVDCL: By default expression coverage is scored only for Verilog log
 			streams: 4439, words: 7175085
 		worklib.usb_phy_if:sv <0x197c6bbd>
 			streams:  66, words: 36779
-		worklib.usb_internal_if:sv <0x2fb5d695>
-			streams:  28, words: 12671
+		worklib.usb_internal_if:sv <0x6b3f2614>
+			streams: 122, words: 58807
 		worklib.usb_bus_if:sv <0x62330135>
 			streams:  33, words: 18072
 		worklib.phy_tx_top:sv <0x45298229>
@@ -452,14 +452,14 @@ xmelab: *N,COVCGN: Coverage configuration file command "set_covergroup -new_inst
 		Modules:                      27      27
 		Interfaces:                    3       3
 		Verilog packages:              6       6
-		Registers:                 17459   11768
+		Registers:                 17460   11768
 		Scalar wires:                472       -
 		Vectored wires:              105       -
 		Named events:                  4      12
 		Always blocks:                36      36
 		Initial blocks:              391     187
 		Clocking blocks:               6       6
-		Clocking items:               66      66
+		Clocking items:              113     113
 		Parallel blocks:              33      34
 		Cont. assignments:           258     279
 		Pseudo assignments:          169     169
@@ -795,11 +795,6 @@ UVM_INFO ../apb_agent/phy_driver.sv(79) @ 21: uvm_test_top.env.phy_ag.driver [PH
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(92) @ 23: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] USB BFM driver started
 UVM_INFO ../env/usb_phy_scb.sv(344) @ 25: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=0 speed=LS data=0x00 SOP=1 EOP=1 SOF=0
 UVM_INFO ../env/usb_phy_scb.sv(433) @ 25: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=0 SPEED=0 DATA=0x00 VALID=1 READY=1 SOP=1 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_ERROR ../env/usb_phy_internal_checker.sv(203) @ 1306: uvm_test_top.env.internal_checker [CDR_SYNC] rx_serial two-flop synchronizer output mismatch
-UVM_ERROR ../env/usb_phy_internal_checker.sv(203) @ 1310: uvm_test_top.env.internal_checker [CDR_DEGLITCH] deglitch mismatch: expected=1 observed=0
-UVM_ERROR ../env/usb_phy_internal_checker.sv(203) @ 1310: uvm_test_top.env.internal_checker [CDR_TED] TED edge detect is not the independent rx_s XOR rx_s_d result
-UVM_ERROR ../env/usb_phy_internal_checker.sv(203) @ 9652: uvm_test_top.env.internal_checker [CDR_NCO] step mismatch: expected=427819 observed=419174 allowed=[411041,427819]
-UVM_ERROR ../env/usb_phy_internal_checker.sv(203) @ 11204: uvm_test_top.env.internal_checker [CDR_SAMPLER] sample tap mismatch: model index=0 frac=1 expected=0 observed=1
 UVM_INFO ../apb_agent/phy_driver.sv(266) @ 13461: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 1: PHY_TXN ID=0 SPEED=0 DATA=0x00 VALID=1 READY=0 SOP=1 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../serial_agent/usb_slave_model.sv(143) @ 13463: uvm_test_top.env.usb_ag.tx_wire_checker [USB_TX_WIRE] packet 1    MATCH speed=LS bytes=1 symbols_expected=19 symbols_actual=19 cycles_expected=6080 cycles_actual=6080
 UVM_INFO ../env/usb_phy_scb.sv(464) @ 13463: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[0]    MATCH expected=0x00 actual_wire=0x00 speed_exp=LS speed_actual=LS SOP_exp/actual=1/1 EOP_exp/actual=1/1
@@ -814,15 +809,6 @@ UVM_INFO ../env/usb_phy_scb.sv(344) @ 13473: uvm_test_top.env.scoreboard [USB_TX
 UVM_INFO ../env/usb_phy_scb.sv(433) @ 13473: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=3 SPEED=0 DATA=0x7e VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../env/usb_phy_scb.sv(344) @ 13477: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=4 speed=LS data=0x80 SOP=0 EOP=1 SOF=0
 UVM_INFO ../env/usb_phy_scb.sv(433) @ 13477: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=4 SPEED=0 DATA=0x80 VALID=1 READY=1 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 14267: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=0 actual=0x00 SOP=1 EOP=1; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 14267: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=0 SPEED=0 DATA=0x00 VALID=1 READY=0 SOP=1 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_ERROR ../env/usb_phy_internal_checker.sv(203) @ 15396: uvm_test_top.env.internal_checker [CDR_LOOP] I delta mismatch: expected=-5632 observed=-4864
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 31869: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=1 actual=0xff SOP=1 EOP=0; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 31869: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=1 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 37645: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=2 actual=0xff SOP=0 EOP=0; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 37645: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=2 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 42669: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=3 actual=0x7e SOP=0 EOP=0; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 42669: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=3 SPEED=0 DATA=0x7e VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../apb_agent/phy_driver.sv(266) @ 44181: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 5: PHY_TXN ID=0 SPEED=0 DATA=0x80 VALID=1 READY=0 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../serial_agent/usb_slave_model.sv(143) @ 44183: uvm_test_top.env.usb_ag.tx_wire_checker [USB_TX_WIRE] packet 2    MATCH speed=LS bytes=4 symbols_expected=46 symbols_actual=46 cycles_expected=14720 cycles_actual=14720
 UVM_INFO ../env/usb_phy_scb.sv(464) @ 44183: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[1]    MATCH expected=0xff actual_wire=0xff speed_exp=LS speed_actual=LS SOP_exp/actual=1/1 EOP_exp/actual=0/0
@@ -877,8 +863,6 @@ UVM_INFO ../env/usb_phy_scb.sv(433) @ 44241: uvm_test_top.env.scoreboard [USB_SC
 UVM_INFO ../apb_agent/phy_driver.sv(266) @ 44245: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 21: PHY_TXN ID=0 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../env/usb_phy_scb.sv(344) @ 44245: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=20 speed=LS data=0xff SOP=0 EOP=0 SOF=0
 UVM_INFO ../env/usb_phy_scb.sv(433) @ 44245: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=20 SPEED=0 DATA=0xff VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 44667: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=4 actual=0x80 SOP=0 EOP=1; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 44667: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=4 SPEED=0 DATA=0x80 VALID=1 READY=0 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../apb_agent/phy_driver.sv(266) @ 44823: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 22: PHY_TXN ID=0 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../env/usb_phy_scb.sv(344) @ 44823: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=21 speed=LS data=0xff SOP=0 EOP=0 SOF=0
 UVM_INFO ../env/usb_phy_scb.sv(433) @ 44823: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=21 SPEED=0 DATA=0xff VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
@@ -888,46 +872,8 @@ UVM_INFO ../env/usb_phy_scb.sv(433) @ 55703: uvm_test_top.env.scoreboard [USB_SC
 UVM_INFO ../apb_agent/phy_driver.sv(266) @ 61463: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 24: PHY_TXN ID=0 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../env/usb_phy_scb.sv(344) @ 61463: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=23 speed=LS data=0xff SOP=0 EOP=0 SOF=0
 UVM_INFO ../env/usb_phy_scb.sv(433) @ 61463: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=23 SPEED=0 DATA=0xff VALID=1 READY=1 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 62317: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=5 actual=0xff SOP=1 EOP=0; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 62317: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=5 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../env/usb_phy_scb.sv(344) @ 67863: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=24 speed=LS data=0xff SOP=0 EOP=1 SOF=0
 UVM_INFO ../env/usb_phy_scb.sv(433) @ 67863: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=24 SPEED=0 DATA=0xff VALID=1 READY=1 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 68717: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=6 actual=0xff SOP=0 EOP=0; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 68717: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=6 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 74557: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=7 actual=0xff SOP=0 EOP=0; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 74557: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=7 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 80429: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=8 actual=0xff SOP=0 EOP=0; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 80429: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=8 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 86925: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=9 actual=0xff SOP=0 EOP=0; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 86925: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=9 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 92717: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=10 actual=0xff SOP=0 EOP=0; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 92717: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=10 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 98429: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=11 actual=0xff SOP=0 EOP=0; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 98429: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=11 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 104717: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=12 actual=0xff SOP=0 EOP=0; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 104717: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=12 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 110381: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=13 actual=0xff SOP=0 EOP=0; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 110381: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=13 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 116077: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=14 actual=0xff SOP=0 EOP=0; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 116077: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=14 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 122493: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=15 actual=0xff SOP=0 EOP=0; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 122493: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=15 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 128333: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=16 actual=0xff SOP=0 EOP=0; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 128333: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=16 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 134189: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=17 actual=0xff SOP=0 EOP=0; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 134189: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=17 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 140669: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=18 actual=0xff SOP=0 EOP=0; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 140669: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=18 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 146445: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=19 actual=0xff SOP=0 EOP=0; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 146445: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=19 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 152173: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=20 actual=0xff SOP=0 EOP=0; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 152173: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=20 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 158477: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=21 actual=0xff SOP=0 EOP=0; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 158477: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=21 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 164157: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=22 actual=0xff SOP=0 EOP=0; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 164157: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=22 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 169869: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=23 actual=0xff SOP=0 EOP=0; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 169869: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=23 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../apb_agent/phy_driver.sv(266) @ 171541: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 25: PHY_TXN ID=0 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../serial_agent/usb_slave_model.sv(143) @ 171543: uvm_test_top.env.usb_ag.tx_wire_checker [USB_TX_WIRE] packet 3    MATCH speed=LS bytes=20 symbols_expected=197 symbols_actual=197 cycles_expected=63040 cycles_actual=63040
 UVM_INFO ../env/usb_phy_scb.sv(464) @ 171543: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[5]    MATCH expected=0xff actual_wire=0xff speed_exp=LS speed_actual=LS SOP_exp/actual=1/1 EOP_exp/actual=0/0
@@ -950,8 +896,6 @@ UVM_INFO ../env/usb_phy_scb.sv(464) @ 171543: uvm_test_top.env.scoreboard [USB_T
 UVM_INFO ../env/usb_phy_scb.sv(464) @ 171543: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[22]    MATCH expected=0xff actual_wire=0xff speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
 UVM_INFO ../env/usb_phy_scb.sv(464) @ 171543: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[23]    MATCH expected=0xff actual_wire=0xff speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=0/0
 UVM_INFO ../env/usb_phy_scb.sv(464) @ 171543: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[24]    MATCH expected=0xff actual_wire=0xff speed_exp=LS speed_actual=LS SOP_exp/actual=0/0 EOP_exp/actual=1/1
-UVM_INFO ../env/usb_phy_scb.sv(586) @ 172267: uvm_test_top.env.scoreboard [USB_RX_UNSCORED] byte id=24 actual=0xff SOP=0 EOP=1; no expected byte (fault or unexpected output)
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 172267: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=24 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../serial_agent/usb_slave_model.sv(372) @ 177947: uvm_test_top.env.usb_ag.sequencer@@slave_packet [USB_PEER_PACKET] Peer->PHY packet id=1 speed=LS bytes=3 scored=1 EOP_SE0_bits=1 HS_SOF_EOP=0 inject_SE1=0 omit_stuff=0 break_sync=0
 UVM_INFO ../serial_agent/usb_slave_model.sv(376) @ 177947: uvm_test_top.env.usb_ag.sequencer@@slave_packet [USB_PEER_DATA] Peer->PHY packet id=1 byte[0] sent=0x2d
 UVM_INFO ../serial_agent/usb_slave_model.sv(376) @ 177947: uvm_test_top.env.usb_ag.sequencer@@slave_packet [USB_PEER_DATA] Peer->PHY packet id=1 byte[1] sent=0xff
@@ -1008,20 +952,24 @@ UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 191386: uvm_test_top.env.usb_a
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 191386: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=1 SPEED=0 DP=1 DM=0 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=0 ANALOG_EN=0 DURATION=320 IDLE=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 192026: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=1 duration=320
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 192026: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=1 SPEED=0 DP=0 DM=1 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=1 ANALOG_EN=0 DURATION=320 IDLE=0
+UVM_ERROR ../env/usb_phy_internal_checker.sv(202) @ 192070: uvm_test_top.env.internal_checker [CDR_NCO] step mismatch: expected=427819 observed=415019 allowed=[411041,427819]
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 192666: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=1 duration=320
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 192666: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=1 SPEED=0 DP=0 DM=1 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=1 ANALOG_EN=0 DURATION=320 IDLE=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 193306: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=1 duration=320
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 193306: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=1 SPEED=0 DP=0 DM=1 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=1 ANALOG_EN=0 DURATION=320 IDLE=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 193946: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=1 duration=320
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 193946: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=1 SPEED=0 DP=0 DM=1 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=1 ANALOG_EN=0 DURATION=320 IDLE=0
-UVM_INFO ../env/usb_phy_scb.sv(582) @ 194349: uvm_test_top.env.scoreboard [USB_RX_COMPARE] byte id=25    MATCH speed=LS expected=0x2d actual=0x2d SOP_exp/actual=1/1 EOP_exp/actual=0/0 RxError=0
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 194349: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=25 SPEED=0 DATA=0x2d VALID=1 READY=0 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
+UVM_INFO ../env/usb_phy_scb.sv(582) @ 194205: uvm_test_top.env.scoreboard [USB_RX_COMPARE] byte id=0    MATCH speed=LS expected=0x2d actual=0x2d SOP_exp/actual=1/1 EOP_exp/actual=0/0 RxError=0
+UVM_INFO ../env/usb_phy_scb.sv(671) @ 194205: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=0 SPEED=0 DATA=0x2d VALID=1 READY=0 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 194586: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=1 duration=320
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 194586: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=1 SPEED=0 DP=1 DM=0 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=0 ANALOG_EN=0 DURATION=320 IDLE=0
+UVM_ERROR ../env/usb_phy_internal_checker.sv(202) @ 194614: uvm_test_top.env.internal_checker [CDR_TED] phase capture mismatch: expected=0xa8144e observed=0xa7e24e
+UVM_ERROR ../env/usb_phy_internal_checker.sv(202) @ 195126: uvm_test_top.env.internal_checker [CDR_SAMPLER] sample tap mismatch: model index=31 frac=1 expected=1 observed=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 195226: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=1 duration=320
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 195226: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=1 SPEED=0 DP=1 DM=0 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=0 ANALOG_EN=0 DURATION=320 IDLE=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 195866: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=1 duration=320
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 195866: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=1 SPEED=0 DP=0 DM=1 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=1 ANALOG_EN=0 DURATION=320 IDLE=0
+UVM_ERROR ../env/usb_phy_internal_checker.sv(202) @ 195894: uvm_test_top.env.internal_checker [CDR_LOOP] P term mismatch: expected=-7168 observed=-5632
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 196506: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=1 duration=320
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 196506: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=1 SPEED=0 DP=1 DM=0 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=0 ANALOG_EN=0 DURATION=320 IDLE=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 197146: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=1 duration=320
@@ -1032,14 +980,15 @@ UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 198426: uvm_test_top.env.usb_a
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 198426: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=1 SPEED=0 DP=0 DM=1 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=1 ANALOG_EN=0 DURATION=320 IDLE=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 199066: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=1 duration=320
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 199066: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=1 SPEED=0 DP=0 DM=0 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=0 ANALOG_EN=0 DURATION=320 IDLE=0
-UVM_INFO ../env/usb_phy_scb.sv(582) @ 199533: uvm_test_top.env.scoreboard [USB_RX_COMPARE] byte id=26    MATCH speed=LS expected=0xff actual=0xff SOP_exp/actual=0/0 EOP_exp/actual=0/0 RxError=0
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 199533: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=26 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
+UVM_ERROR ../env/usb_phy_internal_checker.sv(202) @ 199396: uvm_test_top.env.internal_checker [RX_LINE] RX line-state detector does not match the independent J/K/SE0/SE1 decode
+UVM_INFO ../env/usb_phy_scb.sv(582) @ 199405: uvm_test_top.env.scoreboard [USB_RX_COMPARE] byte id=1    MATCH speed=LS expected=0xff actual=0xff SOP_exp/actual=0/0 EOP_exp/actual=0/0 RxError=0
+UVM_INFO ../env/usb_phy_scb.sv(671) @ 199405: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=1 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 199706: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=1 duration=320
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 199706: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=1 SPEED=0 DP=0 DM=1 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=1 ANALOG_EN=0 DURATION=320 IDLE=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(326) @ 200346: uvm_test_top.env.usb_ag.driver [USB_PEER_WIRE] packet id=1 speed=LS complete; checked_symbols/clocks=11200 line_errors=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 200347: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=1 duration=320
-UVM_INFO ../env/usb_phy_scb.sv(582) @ 201067: uvm_test_top.env.scoreboard [USB_RX_COMPARE] byte id=27    MATCH speed=LS expected=0xa5 actual=0xa5 SOP_exp/actual=0/0 EOP_exp/actual=1/1 RxError=0
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 201067: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=27 SPEED=0 DATA=0xa5 VALID=1 READY=0 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
+UVM_INFO ../env/usb_phy_scb.sv(582) @ 201067: uvm_test_top.env.scoreboard [USB_RX_COMPARE] byte id=2    MATCH speed=LS expected=0xa5 actual=0xa5 SOP_exp/actual=0/0 EOP_exp/actual=1/1 RxError=0
+UVM_INFO ../env/usb_phy_scb.sv(671) @ 201067: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=2 SPEED=0 DATA=0xa5 VALID=1 READY=0 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../serial_agent/usb_slave_model.sv(372) @ 208749: uvm_test_top.env.usb_ag.sequencer@@slave_packet [USB_PEER_PACKET] Peer->PHY packet id=2 speed=LS bytes=3 scored=1 EOP_SE0_bits=2 HS_SOF_EOP=0 inject_SE1=0 omit_stuff=0 break_sync=0
 UVM_INFO ../serial_agent/usb_slave_model.sv(376) @ 208749: uvm_test_top.env.usb_ag.sequencer@@slave_packet [USB_PEER_DATA] Peer->PHY packet id=2 byte[0] sent=0x2d
 UVM_INFO ../serial_agent/usb_slave_model.sv(376) @ 208749: uvm_test_top.env.usb_ag.sequencer@@slave_packet [USB_PEER_DATA] Peer->PHY packet id=2 byte[1] sent=0xff
@@ -1102,8 +1051,8 @@ UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 224108: uvm_test_top.env.usb_a
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 224108: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=2 SPEED=0 DP=0 DM=1 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=1 ANALOG_EN=0 DURATION=320 IDLE=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 224748: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=2 duration=320
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 224748: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=2 SPEED=0 DP=0 DM=1 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=1 ANALOG_EN=0 DURATION=320 IDLE=0
-UVM_INFO ../env/usb_phy_scb.sv(582) @ 225069: uvm_test_top.env.scoreboard [USB_RX_COMPARE] byte id=28    MATCH speed=LS expected=0x2d actual=0x2d SOP_exp/actual=1/1 EOP_exp/actual=0/0 RxError=0
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 225069: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=28 SPEED=0 DATA=0x2d VALID=1 READY=0 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
+UVM_INFO ../env/usb_phy_scb.sv(582) @ 225069: uvm_test_top.env.scoreboard [USB_RX_COMPARE] byte id=3    MATCH speed=LS expected=0x2d actual=0x2d SOP_exp/actual=1/1 EOP_exp/actual=0/0 RxError=0
+UVM_INFO ../env/usb_phy_scb.sv(671) @ 225069: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=3 SPEED=0 DATA=0x2d VALID=1 READY=0 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 225388: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=2 duration=320
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 225388: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=2 SPEED=0 DP=1 DM=0 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=0 ANALOG_EN=0 DURATION=320 IDLE=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 226028: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=2 duration=320
@@ -1120,17 +1069,16 @@ UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 229228: uvm_test_top.env.usb_a
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 229228: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=2 SPEED=0 DP=0 DM=1 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=1 ANALOG_EN=0 DURATION=320 IDLE=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 229868: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=2 duration=320
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 229868: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=2 SPEED=0 DP=0 DM=0 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=0 ANALOG_EN=0 DURATION=320 IDLE=0
-UVM_INFO ../env/usb_phy_scb.sv(582) @ 230173: uvm_test_top.env.scoreboard [USB_RX_COMPARE] byte id=29    MATCH speed=LS expected=0xff actual=0xff SOP_exp/actual=0/0 EOP_exp/actual=0/0 RxError=0
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 230173: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=29 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
+UVM_INFO ../env/usb_phy_scb.sv(582) @ 230173: uvm_test_top.env.scoreboard [USB_RX_COMPARE] byte id=4    MATCH speed=LS expected=0xff actual=0xff SOP_exp/actual=0/0 EOP_exp/actual=0/0 RxError=0
+UVM_INFO ../env/usb_phy_scb.sv(671) @ 230173: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=4 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 230508: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=2 duration=320
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 230508: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=2 SPEED=0 DP=0 DM=0 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=0 ANALOG_EN=0 DURATION=320 IDLE=0
-UVM_ERROR ../env/usb_phy_internal_checker.sv(203) @ 230516: uvm_test_top.env.internal_checker [CDR_FSM] state mismatch: expected=2 observed=3
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 231148: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=2 duration=320
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 231148: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=2 SPEED=0 DP=0 DM=1 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=1 ANALOG_EN=0 DURATION=320 IDLE=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(326) @ 231788: uvm_test_top.env.usb_ag.driver [USB_PEER_WIRE] packet id=2 speed=LS complete; checked_symbols/clocks=22720 line_errors=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 231789: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=2 duration=320
-UVM_INFO ../env/usb_phy_scb.sv(582) @ 232267: uvm_test_top.env.scoreboard [USB_RX_COMPARE] byte id=30    MATCH speed=LS expected=0xa5 actual=0xa5 SOP_exp/actual=0/0 EOP_exp/actual=1/1 RxError=0
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 232267: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=30 SPEED=0 DATA=0xa5 VALID=1 READY=0 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
+UVM_INFO ../env/usb_phy_scb.sv(582) @ 232267: uvm_test_top.env.scoreboard [USB_RX_COMPARE] byte id=5    MATCH speed=LS expected=0xa5 actual=0xa5 SOP_exp/actual=0/0 EOP_exp/actual=1/1 RxError=0
+UVM_INFO ../env/usb_phy_scb.sv(671) @ 232267: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=5 SPEED=0 DATA=0xa5 VALID=1 READY=0 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../serial_agent/usb_slave_model.sv(372) @ 239949: uvm_test_top.env.usb_ag.sequencer@@slave_packet [USB_PEER_PACKET] Peer->PHY packet id=3 speed=LS bytes=3 scored=1 EOP_SE0_bits=3 HS_SOF_EOP=0 inject_SE1=0 omit_stuff=0 break_sync=0
 UVM_INFO ../serial_agent/usb_slave_model.sv(376) @ 239949: uvm_test_top.env.usb_ag.sequencer@@slave_packet [USB_PEER_DATA] Peer->PHY packet id=3 byte[0] sent=0x2d
 UVM_INFO ../serial_agent/usb_slave_model.sv(376) @ 239949: uvm_test_top.env.usb_ag.sequencer@@slave_packet [USB_PEER_DATA] Peer->PHY packet id=3 byte[1] sent=0xff
@@ -1193,8 +1141,8 @@ UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 255308: uvm_test_top.env.usb_a
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 255308: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=3 SPEED=0 DP=0 DM=1 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=1 ANALOG_EN=0 DURATION=320 IDLE=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 255948: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=3 duration=320
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 255948: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=3 SPEED=0 DP=0 DM=1 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=1 ANALOG_EN=0 DURATION=320 IDLE=0
-UVM_INFO ../env/usb_phy_scb.sv(582) @ 256269: uvm_test_top.env.scoreboard [USB_RX_COMPARE] byte id=31    MATCH speed=LS expected=0x2d actual=0x2d SOP_exp/actual=1/1 EOP_exp/actual=0/0 RxError=0
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 256269: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=31 SPEED=0 DATA=0x2d VALID=1 READY=0 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
+UVM_INFO ../env/usb_phy_scb.sv(582) @ 256269: uvm_test_top.env.scoreboard [USB_RX_COMPARE] byte id=6    MATCH speed=LS expected=0x2d actual=0x2d SOP_exp/actual=1/1 EOP_exp/actual=0/0 RxError=0
+UVM_INFO ../env/usb_phy_scb.sv(671) @ 256269: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=6 SPEED=0 DATA=0x2d VALID=1 READY=0 SOP=1 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 256588: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=3 duration=320
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 256588: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=3 SPEED=0 DP=1 DM=0 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=0 ANALOG_EN=0 DURATION=320 IDLE=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 257228: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=3 duration=320
@@ -1211,8 +1159,8 @@ UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 260428: uvm_test_top.env.usb_a
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 260428: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=3 SPEED=0 DP=0 DM=1 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=1 ANALOG_EN=0 DURATION=320 IDLE=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 261068: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=3 duration=320
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 261068: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=3 SPEED=0 DP=0 DM=0 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=0 ANALOG_EN=0 DURATION=320 IDLE=0
-UVM_INFO ../env/usb_phy_scb.sv(582) @ 261373: uvm_test_top.env.scoreboard [USB_RX_COMPARE] byte id=32    MATCH speed=LS expected=0xff actual=0xff SOP_exp/actual=0/0 EOP_exp/actual=0/0 RxError=0
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 261373: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=32 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
+UVM_INFO ../env/usb_phy_scb.sv(582) @ 261373: uvm_test_top.env.scoreboard [USB_RX_COMPARE] byte id=7    MATCH speed=LS expected=0xff actual=0xff SOP_exp/actual=0/0 EOP_exp/actual=0/0 RxError=0
+UVM_INFO ../env/usb_phy_scb.sv(671) @ 261373: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=7 SPEED=0 DATA=0xff VALID=1 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 261708: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=3 duration=320
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 261708: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=3 SPEED=0 DP=0 DM=0 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=0 ANALOG_EN=0 DURATION=320 IDLE=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 262348: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=3 duration=320
@@ -1221,10 +1169,9 @@ UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 262988: uvm_test_top.env.usb_a
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 262988: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=3 SPEED=0 DP=0 DM=1 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=1 ANALOG_EN=0 DURATION=320 IDLE=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(326) @ 263628: uvm_test_top.env.usb_ag.driver [USB_PEER_WIRE] packet id=3 speed=LS complete; checked_symbols/clocks=34560 line_errors=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 263629: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=3 duration=320
-UVM_INFO ../env/usb_phy_scb.sv(582) @ 264267: uvm_test_top.env.scoreboard [USB_RX_COMPARE] byte id=33    MATCH speed=LS expected=0xa5 actual=0xa5 SOP_exp/actual=0/0 EOP_exp/actual=1/1 RxError=0
-UVM_INFO ../env/usb_phy_scb.sv(671) @ 264267: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=33 SPEED=0 DATA=0xa5 VALID=1 READY=0 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
+UVM_INFO ../env/usb_phy_scb.sv(582) @ 264267: uvm_test_top.env.scoreboard [USB_RX_COMPARE] byte id=8    MATCH speed=LS expected=0xa5 actual=0xa5 SOP_exp/actual=0/0 EOP_exp/actual=1/1 RxError=0
+UVM_INFO ../env/usb_phy_scb.sv(671) @ 264267: uvm_test_top.env.scoreboard [USB_SCB_RX] PHY_TXN ID=8 SPEED=0 DATA=0xa5 VALID=1 READY=0 SOP=0 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(114) @ 271949: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Driving transaction: USB_BFM_TXN ID=0 SPEED=0 DP=0 DM=0 DRIVE=1 PHY_OE=0 EXT_OE=0 CONTENTION=0 SERIAL=0 ANALOG_EN=0 DURATION=1240 IDLE=640
-UVM_ERROR ../env/usb_phy_internal_checker.sv(203) @ 274962: uvm_test_top.env.internal_checker [RX_RESET] LS/FS bus reset detector mismatch: expected=1 observed=0
 UVM_INFO ../apb_agent/phy_monitor.sv(373) @ 274965: uvm_test_top.env.phy_ag.monitor [PHY_MON_STATUS] PHY_TXN ID=0 SPEED=0 DATA=0x00 VALID=0 READY=0 SOP=0 EOP=0 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=1
 UVM_INFO ../env/usb_phy_scb.sv(721) @ 274965: uvm_test_top.env.scoreboard [USB_RX_STATUS] status id=0 actual RxError/stuff/align/line/sync/bus_reset=0/0/0/0/0/1 configured_expected RxError/stuff/line/sync=0/0/0/0
 UVM_INFO ../env/usb_phy_scb.sv(792) @ 274965: uvm_test_top.env.scoreboard [USB_SCB_RX_STATUS] USB bus reset detected
@@ -1232,23 +1179,20 @@ UVM_INFO ../apb_agent/phy_monitor.sv(373) @ 275223: uvm_test_top.env.phy_ag.moni
 UVM_INFO ../env/usb_phy_scb.sv(721) @ 275223: uvm_test_top.env.scoreboard [USB_RX_STATUS] status id=1 actual RxError/stuff/align/line/sync/bus_reset=0/0/0/0/0/0 configured_expected RxError/stuff/line/sync=0/0/0/0
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 275709: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=0 duration=1240
 UVM_INFO /tools/cadence_march2021/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_objection.svh(1268) @ 275719: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
-UVM_INFO ../env/usb_phy_coverage.sv(112) @ 275719: uvm_test_top.env.coverage [USB_COV] TX=63.3% RX=45.8% STATUS=26.7% | sample_events TX=3 RX=6 STATUS=1
-UVM_INFO ../env/usb_phy_internal_checker.sv(1602) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] Internal checker summary: errors=636420 TX_FIFO=71357 TX_PISO=224 TX_STUFF=80960 TX_NRZI=81920 TX_LINE/MUX=164800 TX_EOP=3840 RX_ANALOG=137850 RX_LINE=419 RX_SYNC_EOP=16551 RX_NRZI=716 RX_UNSTUFF=576 RX_SIPO=544 RX_CTRL=103866 RX_RESET=6071 CDR_OS=137850 CDR_FULL=137850
-UVM_INFO ../env/usb_phy_internal_checker.sv(1606) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] Mismatch counts by block: TX_FIFO=0 TX_PISO=0 TX_STUFF=0 TX_NRZI=0 TX_LINE/MUX=0 TX_EOP=0 RX_ANALOG=0 RX_LINE=0 RX_SYNC_EOP=0 RX_NRZI=0 RX_UNSTUFF=0 RX_SIPO=0 RX_CTRL=0 RX_RESET=1 CDR=636419
-UVM_INFO ../env/usb_phy_internal_checker.sv(1608) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] CHECK_ID=CDR_DEGLITCH mismatches=126 first_failure=deglitch mismatch: expected=1 observed=0
-UVM_INFO ../env/usb_phy_internal_checker.sv(1608) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] CHECK_ID=CDR_FSM mismatches=168 first_failure=state mismatch: expected=2 observed=3
-UVM_INFO ../env/usb_phy_internal_checker.sv(1608) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] CHECK_ID=CDR_LOOP mismatches=153427 first_failure=I delta mismatch: expected=-5632 observed=-4864
-UVM_INFO ../env/usb_phy_internal_checker.sv(1608) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] CHECK_ID=CDR_NCO mismatches=299563 first_failure=step mismatch: expected=427819 observed=419174 allowed=[411041,427819]
-UVM_INFO ../env/usb_phy_internal_checker.sv(1608) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] CHECK_ID=CDR_SAMPLER mismatches=13198 first_failure=sample tap mismatch: model index=0 frac=1 expected=0 observed=1
-UVM_INFO ../env/usb_phy_internal_checker.sv(1608) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] CHECK_ID=CDR_SYNC mismatches=499 first_failure=rx_serial two-flop synchronizer output mismatch
-UVM_INFO ../env/usb_phy_internal_checker.sv(1608) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] CHECK_ID=CDR_TED mismatches=169438 first_failure=TED edge detect is not the independent rx_s XOR rx_s_d result
-UVM_INFO ../env/usb_phy_internal_checker.sv(1608) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] CHECK_ID=RX_RESET mismatches=1 first_failure=LS/FS bus reset detector mismatch: expected=1 observed=0
-UVM_ERROR ../env/usb_phy_internal_checker.sv(1611) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] Internal reference checking detected 636420 DUT mismatches
+UVM_INFO ../env/usb_phy_coverage.sv(112) @ 275719: uvm_test_top.env.coverage [USB_COV] TX=63.3% RX=41.7% STATUS=26.7% | sample_events TX=3 RX=3 STATUS=1
+UVM_INFO ../env/usb_phy_internal_checker.sv(1608) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] Internal checker summary: errors=45734 TX_FIFO=71357 TX_PISO=224 TX_STUFF=80960 TX_NRZI=81920 TX_LINE/MUX=164800 TX_EOP=3840 RX_ANALOG=137849 RX_LINE=162 RX_SYNC_EOP=14736 RX_NRZI=233 RX_UNSTUFF=147 RX_SIPO=144 RX_CTRL=27089 RX_RESET=3700 CDR_OS=137849 CDR_FULL=137849
+UVM_INFO ../env/usb_phy_internal_checker.sv(1612) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] Mismatch counts by block: TX_FIFO=0 TX_PISO=0 TX_STUFF=0 TX_NRZI=0 TX_LINE/MUX=0 TX_EOP=0 RX_ANALOG=0 RX_LINE=8 RX_SYNC_EOP=0 RX_NRZI=0 RX_UNSTUFF=0 RX_SIPO=0 RX_CTRL=0 RX_RESET=0 CDR=45726
+UVM_INFO ../env/usb_phy_internal_checker.sv(1614) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] CHECK_ID=CDR_LOOP mismatches=7684 first_failure=P term mismatch: expected=-7168 observed=-5632
+UVM_INFO ../env/usb_phy_internal_checker.sv(1614) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] CHECK_ID=CDR_NCO mismatches=23147 first_failure=step mismatch: expected=427819 observed=415019 allowed=[411041,427819]
+UVM_INFO ../env/usb_phy_internal_checker.sv(1614) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] CHECK_ID=CDR_SAMPLER mismatches=1327 first_failure=sample tap mismatch: model index=31 frac=1 expected=1 observed=0
+UVM_INFO ../env/usb_phy_internal_checker.sv(1614) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] CHECK_ID=CDR_TED mismatches=13568 first_failure=phase capture mismatch: expected=0xa8144e observed=0xa7e24e
+UVM_INFO ../env/usb_phy_internal_checker.sv(1614) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] CHECK_ID=RX_LINE mismatches=8 first_failure=RX line-state detector does not match the independent J/K/SE0/SE1 decode
+UVM_ERROR ../env/usb_phy_internal_checker.sv(1617) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] Internal reference checking detected 45734 DUT mismatches
 UVM_INFO ../apb_agent/phy_driver.sv(288) @ 275719: uvm_test_top.env.phy_ag.driver [PHY_DRV_REPORT] Total accepted SIE transactions = 25
 UVM_INFO ../apb_agent/phy_monitor.sv(407) @ 275719: uvm_test_top.env.phy_ag.monitor [PHY_MON_REPORT] ==========================================
 UVM_INFO ../apb_agent/phy_monitor.sv(416) @ 275719: uvm_test_top.env.phy_ag.monitor [PHY_MON_REPORT] TX accepted bytes       = 25
 UVM_INFO ../apb_agent/phy_monitor.sv(425) @ 275719: uvm_test_top.env.phy_ag.monitor [PHY_MON_REPORT] TX active cycles        = 83840
-UVM_INFO ../apb_agent/phy_monitor.sv(434) @ 275719: uvm_test_top.env.phy_ag.monitor [PHY_MON_REPORT] RX valid bytes          = 34
+UVM_INFO ../apb_agent/phy_monitor.sv(434) @ 275719: uvm_test_top.env.phy_ag.monitor [PHY_MON_REPORT] RX valid bytes          = 9
 UVM_INFO ../apb_agent/phy_monitor.sv(443) @ 275719: uvm_test_top.env.phy_ag.monitor [PHY_MON_REPORT] RX status events        = 2
 UVM_INFO ../apb_agent/phy_monitor.sv(449) @ 275719: uvm_test_top.env.phy_ag.monitor [PHY_MON_REPORT] ==========================================
 UVM_INFO ../apb_agent/phy_agent.sv(232) @ 275719: uvm_test_top.env.phy_ag [PHY_AGENT] PHY agent report phase completed
@@ -1261,29 +1205,29 @@ UVM_INFO ../env/usb_phy_scb.sv(1050) @ 275719: uvm_test_top.env.scoreboard [USB_
 UVM_INFO ../env/usb_phy_scb.sv(1051) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] TX SYNC: CHECKED THROUGH PISO BIT-STREAM MODEL (not a separate detector/state proof)
 UVM_INFO ../env/usb_phy_scb.sv(1052) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] TX EOP generator: PASS (EOP-state checks=3840)
 UVM_INFO ../env/usb_phy_scb.sv(1053) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] TX line conversion / mux / pad mapping: PASS (active-cycle checks=164800)
-UVM_INFO ../env/usb_phy_scb.sv(1054) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] RX analog differential-to-serial boundary model: PASS (checks=137850)
+UVM_INFO ../env/usb_phy_scb.sv(1054) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] RX analog differential-to-serial boundary model: PASS (checks=137849)
 UVM_INFO ../env/usb_phy_scb.sv(1055) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] RX synchronizer / deglitch: CYCLE-REFERENCE CHECKER CONNECTED (see CDR checker summary)
-UVM_INFO ../env/usb_phy_scb.sv(1056) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] RX line-state decode: PASS (sampled checks=419)
-UVM_INFO ../env/usb_phy_scb.sv(1057) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] RX SYNC/EOP detector: PASS (independent symbol/packet-boundary checks=16551)
-UVM_INFO ../env/usb_phy_scb.sv(1058) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] RX NRZI decoder: PASS (active checks=716)
-UVM_INFO ../env/usb_phy_scb.sv(1059) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] RX bit unstuffer: PASS (active checks=576)
-UVM_INFO ../env/usb_phy_scb.sv(1060) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] RX SIPO: PASS (active checks=544)
-UVM_INFO ../env/usb_phy_scb.sv(1061) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] RX controller marker alignment: PASS (active checks=103866)
-UVM_INFO ../env/usb_phy_scb.sv(1062) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] LS/FS RX reset detector: FAIL (system-clock checks=6071; HS reset/chirp is separate and required)
-UVM_INFO ../env/usb_phy_scb.sv(1063) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] CDR sync/deglitch, oversampler, TED, loop filter, NCO, sampler and lock FSM: FAIL (cycle-reference checks=137850)
+UVM_INFO ../env/usb_phy_scb.sv(1056) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] RX line-state decode: FAIL (sampled checks=162)
+UVM_INFO ../env/usb_phy_scb.sv(1057) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] RX SYNC/EOP detector: PASS (independent symbol/packet-boundary checks=14736)
+UVM_INFO ../env/usb_phy_scb.sv(1058) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] RX NRZI decoder: PASS (active checks=233)
+UVM_INFO ../env/usb_phy_scb.sv(1059) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] RX bit unstuffer: PASS (active checks=147)
+UVM_INFO ../env/usb_phy_scb.sv(1060) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] RX SIPO: PASS (active checks=144)
+UVM_INFO ../env/usb_phy_scb.sv(1061) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] RX controller marker alignment: PASS (active checks=27089)
+UVM_INFO ../env/usb_phy_scb.sv(1062) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] LS/FS RX reset detector: PASS (system-clock checks=3700; HS reset/chirp is separate and required)
+UVM_INFO ../env/usb_phy_scb.sv(1063) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] CDR sync/deglitch, oversampler, TED, loop filter, NCO, sampler and lock FSM: FAIL (cycle-reference checks=137849)
 UVM_INFO ../env/usb_phy_scb.sv(1064) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] HS RX top-level recovery: REQUIRED; failure is reported when HS receiver is enabled without a 480-Mbit/s sample strobe
 UVM_INFO ../env/usb_phy_scb.sv(1065) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] External timestamp-based CDR phase/jitter/drift compliance: NOT TESTED by this cycle-reference model
 UVM_INFO ../env/usb_phy_scb.sv(1066) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] Full-duration LS/FS bus reset protocol and HS reset/chirp/termination switching: NOT TESTED by the 1240-cycle threshold stimulus
 UVM_INFO ../env/usb_phy_scb.sv(1068) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] TX packet:       PASS
 UVM_INFO ../env/usb_phy_scb.sv(1070) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] RX packet:       PASS
 UVM_INFO ../env/usb_phy_scb.sv(1075) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] Scoreboard byte check events: 34 total, 34 passed, 0 failed (includes missing/unexpected events)
-UVM_INFO ../env/usb_phy_scb.sv(1076) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] Independent internal checker errors: 636420
-UVM_INFO ../env/usb_phy_scb.sv(1079) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] UVM errors / fatals so far: 9 / 0 (report-phase snapshot)
+UVM_INFO ../env/usb_phy_scb.sv(1076) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] Independent internal checker errors: 45734
+UVM_INFO ../env/usb_phy_scb.sv(1079) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] UVM errors / fatals so far: 6 / 0 (report-phase snapshot)
 UVM_INFO ../env/usb_phy_scb.sv(1080) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] Regression test totals / failed tests: NOT AVAILABLE in this run
 UVM_INFO ../env/usb_phy_scb.sv(1081) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] Assertion failure total: NOT AVAILABLE
 UVM_INFO ../env/usb_phy_scb.sv(1082) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] Seed: see simulator invocation and log
 UVM_INFO ../env/usb_phy_scb.sv(1083) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] Functional coverage: see USB coverage component report
-UVM_ERROR ../env/usb_phy_scb.sv(1085) @ 275719: uvm_test_top.env.scoreboard [USB_SIGNOFF] Independent internal reference checker reported 636420 mismatches
+UVM_ERROR ../env/usb_phy_scb.sv(1085) @ 275719: uvm_test_top.env.scoreboard [USB_SIGNOFF] Independent internal reference checker reported 45734 mismatches
 UVM_INFO ../env/usb_phy_scb.sv(1108) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] OVERALL RESULT: FAIL (one or more required internal blocks are NOT TESTED or FAIL)
 UVM_ERROR ../env/usb_phy_scb.sv(1109) @ 275719: uvm_test_top.env.scoreboard [USB_SIGNOFF] Full-path sign-off has a NOT TESTED or FAIL internal block; this speed run is not sign-off
 UVM_INFO ../env/usb_phy_scb.sv(1123) @ 275719: uvm_test_top.env.scoreboard [USB_SCB] ==============================================
@@ -1297,9 +1241,9 @@ UVM_INFO ../env/usb_phy_scb.sv(1158) @ 275719: uvm_test_top.env.scoreboard [USB_
 UVM_INFO ../env/usb_phy_scb.sv(1164) @ 275719: uvm_test_top.env.scoreboard [USB_SCB] TX EOP              : 3
 UVM_INFO ../env/usb_phy_scb.sv(1170) @ 275719: uvm_test_top.env.scoreboard [USB_SCB] TX SOF              : 0
 UVM_INFO ../env/usb_phy_scb.sv(1181) @ 275719: uvm_test_top.env.scoreboard [USB_SCB] ----------------------------------------------
-UVM_INFO ../env/usb_phy_scb.sv(1187) @ 275719: uvm_test_top.env.scoreboard [USB_SCB] RX VALID BYTES      : 34
-UVM_INFO ../env/usb_phy_scb.sv(1193) @ 275719: uvm_test_top.env.scoreboard [USB_SCB] RX SOP              : 6
-UVM_INFO ../env/usb_phy_scb.sv(1199) @ 275719: uvm_test_top.env.scoreboard [USB_SCB] RX EOP              : 6
+UVM_INFO ../env/usb_phy_scb.sv(1187) @ 275719: uvm_test_top.env.scoreboard [USB_SCB] RX VALID BYTES      : 9
+UVM_INFO ../env/usb_phy_scb.sv(1193) @ 275719: uvm_test_top.env.scoreboard [USB_SCB] RX SOP              : 3
+UVM_INFO ../env/usb_phy_scb.sv(1199) @ 275719: uvm_test_top.env.scoreboard [USB_SCB] RX EOP              : 3
 UVM_INFO ../env/usb_phy_scb.sv(1205) @ 275719: uvm_test_top.env.scoreboard [USB_SCB] RX ERROR EVENTS     : 0
 UVM_INFO ../env/usb_phy_scb.sv(1211) @ 275719: uvm_test_top.env.scoreboard [USB_SCB] RX STUFF ERRORS     : 0
 UVM_INFO ../env/usb_phy_scb.sv(1217) @ 275719: uvm_test_top.env.scoreboard [USB_SCB] RX ALIGN ERRORS     : 0
@@ -1344,18 +1288,15 @@ Number of caught UVM_WARNING reports :    0
 --- UVM Report Summary ---
 
 ** Report counts by severity
-UVM_INFO :  563
+UVM_INFO :  510
 UVM_WARNING :    0
-UVM_ERROR :   11
+UVM_ERROR :    8
 UVM_FATAL :    0
 ** Report counts by id
 [BASE_TEST]     4
-[CDR_DEGLITCH]     1
-[CDR_FSM]     1
 [CDR_LOOP]     1
 [CDR_NCO]     1
 [CDR_SAMPLER]     1
-[CDR_SYNC]     1
 [CDR_TED]     1
 [PHY_AGENT]     5
 [PHY_DRV]    26
@@ -1365,7 +1306,7 @@ UVM_FATAL :    0
 [PHY_MON_STATUS]     2
 [PHY_SEQUENCER]     1
 [RNTST]     1
-[RX_RESET]     1
+[RX_LINE]     1
 [TEST_DONE]     1
 [TX_WIRE]     1
 [USB_BFM_AGENT]     5
@@ -1374,7 +1315,7 @@ UVM_FATAL :    0
 [USB_BFM_MON]     2
 [USB_BFM_MON_REPORT]     4
 [USB_COV]     1
-[USB_INT_CHK]    11
+[USB_INT_CHK]     8
 [USB_PEER_DATA]     9
 [USB_PEER_PACKET]     3
 [USB_PEER_WIRE]     4
@@ -1383,9 +1324,8 @@ UVM_FATAL :    0
 [USB_RX_COMPARE]     9
 [USB_RX_EXPECT]    12
 [USB_RX_STATUS]     2
-[USB_RX_UNSCORED]    25
 [USB_SCB]    35
-[USB_SCB_RX]    34
+[USB_SCB_RX]     9
 [USB_SCB_RX_STATUS]     1
 [USB_SCB_TX]    25
 [USB_SIGNOFF]     2
@@ -1412,4 +1352,4 @@ coverage setup:
 coverage files:
   model(design data) :  ./cov_work/scope/icc_1045d081_4a736ff4.ucm
   data               :  ./cov_work/scope/test_sv11/icc_1045d081_4a736ff4.ucd
-TOOL:	xrun(64)	20.09-s009: Exiting on Nov 30, 2026 at 16:45:25 IST  (total: 00:00:12)
+TOOL:	xrun(64)	20.09-s009: Exiting on Nov 30, 2026 at 18:05:27 IST  (total: 00:00:11)

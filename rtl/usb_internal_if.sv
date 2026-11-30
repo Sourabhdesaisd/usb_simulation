@@ -124,6 +124,27 @@ interface usb_internal_if(input logic clk);
     input rst_n, speed;
     input sie_data, sie_valid, sie_ready, sie_sop, sie_eop, sof_packet;
     input fifo_valid, fifo_pop;
+
+    // Raw analog inputs and RX reset-detector boundary. These are sampled
+    // before the active edge so the reference model consumes the same values
+    // that the DUT sequential blocks sample on that edge.
     input rx_serial, afe_dp, afe_dm;
+    input d_plus, d_minus, sample_valid, bus_reset_internal;
+
+    // CDR outputs sampled at the same pre-edge observation point. The
+    // internal reference model advances these values after comparison to
+    // predict the state seen at the next clocking event.
+    input analog_enable;
+    input rx_sync, rx_s, d_p_sync, d_n_sync;
+    input cdr_se0, cdr_se1, cdr_idle;
+    input sample_shift, sample_window, rx_s_d;
+    input edge_w, ted_valid, ted_value, ted_phase_value, ted_error;
+    input ted_edge_q, ted_bit_center_tick, ted_phase_msb_d, ted_phase_acc;
+    input loop_delta, p_term, i_delta, i_state;
+    input cdr_acc_reset, cdr_fsm_acc_reset, cdr_loop_reset;
+    input cdr_gain_sel, cdr_lf_valid;
+    input phase, step_eff, phase_idx, phase_frac, bit_strobe, sample_tap;
+    input recovered_data, rx_bit_valid, recovered_bit_clk;
+    input locked, quality, cdr_fsm_state, cdr_ce, cdr_en_eff;
   endclocking
 endinterface

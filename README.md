@@ -16,3 +16,13 @@ Default `UVM_MEDIUM` verbosity prints `USB_PEER_PACKET` / `USB_PEER_DATA` for in
 ## Specification-directed internal checking
 
 The UVM testbench exercises LS, FS and HS without adding RTL-based test skips. Passive internal observations and independent TX/RX/CDR reference checks are connected through `usb_internal_if`; the scoreboard reports each block as PASS, FAIL or NOT TESTED. The full-path test enables strict per-speed sign-off gating. In HS mode the LS/FS CDR block is not treated as the HS receive implementation: the top-level must provide a separate valid HS receive sample path, otherwise the HS integration checker reports a DUT failure. The LS/FS SE0 reset counter is also not treated as HS reset verification; HS reset/chirp behavior remains a separate required check and prevents strict HS sign-off until verified. See `INTERNAL_CHECKER_README.md` and `SPEC_DIRECTED_UPDATE.md`. No DUT functional RTL was changed. The current tree has not been compiled or simulated here.
+
+
+### Latest internal-checker timing correction
+
+The passive observation interface now captures CDR and reset-detector values at the rising edge with `#1step`. Their independent reference models compare against the same pre-edge state and then advance once per sampled edge. The external AFE model also disables the receive path during local DUT transmit (`analog_enable_req && !tx_valid`) to prevent self-reception. No functional DUT RTL is changed. Xcelium compile and simulation are still required to validate these changes.
+
+
+### Latest reset-model correction
+
+The CDR reset reference now models the deglitch and oversampler registers independently using their own pre-edge inputs. The LS/FS bus-reset reference also aligns the registered output threshold with the pre-edge clocking-block snapshot. The AFE receive enable is suppressed during local DUT transmit to avoid scoring self-echo as peer traffic. These changes are not yet Xcelium-validated.

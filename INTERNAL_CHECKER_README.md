@@ -18,7 +18,7 @@ The intent is to make a stage failure visible at the first relevant boundary, wh
 | `test/usb_phy_full_path_test.sv` | Enables strict per-speed block coverage checks for the full-path scenario |
 | `sim/filelist.f` | Compiles the passive interface before the UVM package |
 
-The checker uses two observation points. `usb_internal_if.cb_ref` captures the accepted SIE handshake and FIFO-pop event at the rising edge with `#1step` input sampling, before the driver can deassert `sie_valid` at that same edge. The checker consumes those captured events and compares settled datapath outputs at the following falling edge. This split avoids using a post-edge raw SIE value as the handshake oracle. The actual scheduling must still be confirmed with the target Xcelium version.
+The checker uses a clocking-block snapshot and a falling-edge processing point. `usb_internal_if.cb_ref` captures accepted SIE handshakes, raw AFE inputs, the RX reset-detector boundary, and the CDR inputs/outputs at the rising edge with `#1step` sampling. The CDR model compares these pre-edge snapshots against reference state representing the same pre-edge cycle, then advances its model once using the values sampled for that edge. This avoids comparing post-NBA CDR outputs against a pre-edge reference state. TX and the non-CDR RX datapath checks still consume the appropriate observed values at the following falling edge. The actual scheduling must still be confirmed with the target Xcelium version.
 
 ## TX checks
 
@@ -40,7 +40,7 @@ The PISO source oracle is created from SIE accepted bytes. The separate TX wire 
 - **Bit unstuffer:** Checks removal of the zero after six ones and the illegal seventh-one indication.
 - **SIPO:** Reconstructs bytes LSB first and checks output byte, valid, busy, and bit count.
 - **RX controller:** Checks search enable, an independent sequential one-/two-cycle SOP/EOP delay reference, decoder/unstuffer/SIPO control alignment, and that output SOP/EOP markers are not asserted without a valid byte. It does not yet model every sticky error, drain transition, and one-byte holding-register data/tag case; those remain additional controller-level verification work.
-- **Reset detector:** Checks the LS/FS continuous-SE0 detection threshold at 480 MHz (1200 system clocks for the RTL's 2.5-us TDETRST threshold). The current 1240-clock stimulus is only a threshold smoke test; it is about 2.58 us and is not the full host-driven USB reset interval. A separate long-duration reset sequence is required to verify protocol reset timing. The existing reset detector is an LS/FS block. In HS, this internal LS/FS reset check is deliberately NOT TESTED; HS reset detection requires the separate 3.0–3.125-ms idle/FS-termination transition and chirp behavior, which must be verified independently. Strict full-path sign-off therefore cannot pass HS based only on this LS/FS counter.
+- **Reset detector:** Checks the LS/FS continuous-SE0 detection threshold at 480 MHz (1200 system clocks for the RTL's 2.5-us TDETRST threshold), using the pre-edge D+/D- and bus_reset snapshot sampled by the detector itself. The current 1240-clock stimulus is only a threshold smoke test; it is about 2.58 us and is not the full host-driven USB reset interval. A separate long-duration reset sequence is required to verify protocol reset timing. The existing reset detector is an LS/FS block. In HS, this internal LS/FS reset check is deliberately NOT TESTED; HS reset detection requires the separate 3.0–3.125-ms idle/FS-termination transition and chirp behavior, which must be verified independently. Strict full-path sign-off therefore cannot pass HS based only on this LS/FS counter.
 
 The existing peer-to-scoreboard byte and status comparisons continue to check the top-level RX result. The internal SIPO reference consumes the independently checked unstuffer boundary; a failure in an upstream stage is reported separately.
 
@@ -125,3 +125,23 @@ CDR-only problem from TX/RX checker issues.
 These are checker corrections, not DUT RTL changes. They still require a new
 Xcelium compile/run. Any remaining `CDR_*`, `RX_SIPO`, or `RX_RESET` failures
 must be treated as unresolved until their first-failure messages are reviewed.
+
+
+## CDR/reset checker sample alignment correction (30 Nov 2026)
+
+- The original checker compared live post-edge CDR outputs at the falling edge with reference state that was advanced from pre-edge inputs. That mixed observation domains and caused transition-related false mismatches across the synchronizer, deglitch, TED, loop filter, NCO, sampler, and FSM.
+- `cb_ref` now samples the CDR outputs and RX reset-detector inputs with `#1step` at the rising edge. The reference model compares the same pre-edge cycle, then advances its state once for the next sample.
+- LS `ce_cnt` reference state now represents the pre-edge divider count. CE-controlled reference models use that pre-edge decode, not the post-edge decode.
+- The reset detector reference now consumes the same pre-edge `d_plus/d_minus` that its sequential counter consumes.
+- The top-level AFE abstraction now suppresses `analog_enable` while the DUT drives `tx_valid`, preventing the DUT's own TX waveform from being decoded as peer RX traffic. This is an AFE/testbench integration behavior, not a DUT RTL waiver.
+
+These are scheduling and AFE-model corrections. They have not been compiled or simulated in this environment and must be validated with Xcelium 20.09 before treating any block as passing.
+
+
+### Follow-up sequential-reset alignment (30 Nov 2026)
+
+- On a reset edge, the deglitch register and oversampler both sample their own pre-edge inputs. The deglitch register loads the old synchronizer FF1, while the oversampler loads the old deglitch output. The independent reset model now preserves that old deglitch value for the oversampler instead of incorrectly loading the newly predicted deglitch value. Startup oversampler comparisons remain unarmed until that independently modeled value is known.
+- The LS/FS reset-detector model now raises its expected registered output after the reference counter advances from 1199 to 1200. Since the checker compares a `#1step` pre-edge snapshot, this matches the RTL's nonblocking registered-output timing.
+- The external AFE squelches the local receiver during DUT TX. Peer RX traffic remains enabled when the DUT is not transmitting.
+
+These changes preserve strict checking; they do not mask a mismatch by changing the expected USB behavior. A new Xcelium run is required to confirm the model against the actual simulation scheduler.
