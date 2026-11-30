@@ -26,3 +26,7 @@ The passive observation interface now captures CDR and reset-detector values at 
 ### Latest reset-model correction
 
 The CDR reset reference now models the deglitch and oversampler registers independently using their own pre-edge inputs. The LS/FS bus-reset reference also aligns the registered output threshold with the pre-edge clocking-block snapshot. The AFE receive enable is suppressed during local DUT transmit to avoid scoring self-echo as peer traffic. These changes are not yet Xcelium-validated.
+
+### Latest CDR block-boundary reference update
+
+The latest update separates CDR reference models at their actual block interfaces and fixes the RX line-state check to use one coherent rising-edge snapshot for both input and output values. The motivation, block input contracts, and validation limits are documented in [CDR_MODULAR_REFERENCE_UPDATE.md](CDR_MODULAR_REFERENCE_UPDATE.md). This is a source-level checker correction only; it still requires Xcelium compile and simulation before its results can be trusted.

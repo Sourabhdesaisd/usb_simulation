@@ -130,6 +130,7 @@ interface usb_internal_if(input logic clk);
     // that the DUT sequential blocks sample on that edge.
     input rx_serial, afe_dp, afe_dm;
     input d_plus, d_minus, sample_valid, bus_reset_internal;
+    input line_j, line_k, line_se0, line_se1;
 
     // CDR outputs sampled at the same pre-edge observation point. The
     // internal reference model advances these values after comparison to
