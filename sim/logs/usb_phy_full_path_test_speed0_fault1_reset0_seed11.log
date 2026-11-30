@@ -1,5 +1,5 @@
 xrun(64): 20.09-s009: (c) Copyright 1995-2021 Cadence Design Systems, Inc.
-TOOL:	xrun(64)	20.09-s009: Started on Nov 30, 2026 at 12:21:47 IST
+TOOL:	xrun(64)	20.09-s009: Started on Nov 30, 2026 at 14:35:26 IST
 xrun
 	-64bit
 	-uvm
@@ -216,45 +216,45 @@ xmelab: *W,COVFHT: FSM hold transitions (transitions to the current state) are n
 	Enabling instrumentation for coverage types: block expression FSM toggle functional
 xmelab: *W,COVDCL: By default expression coverage is scored only for Verilog logical operators (|| and &&) and VHDL logical operators (OR, AND, NOR, and NAND), and is scored only in condition expressions. To score coverage for other operators and for expressions in other statements, use the "set_expr_coverable_operators" and "set_expr_coverable_statements" coverage configuration file commands with suitable options at elaboration.
 	Generating native compiled code:
-		worklib.usb2_cdr_lock_fsm:sv <0x75df0212>
+		worklib.usb2_cdr_lock_fsm:sv <0x5babe804>
 			streams:  17, words: 10277
-		worklib.usb2_cdr_sampler:sv <0x3a40de0f>
+		worklib.usb2_cdr_sampler:sv <0x373f0b5f>
 			streams:  12, words:  4764
-		worklib.usb2_cdr_phase_acc:sv <0x12797fe1>
+		worklib.usb2_cdr_phase_acc:sv <0x40526dc0>
 			streams:  11, words:  3661
-		worklib.usb2_cdr_loop_filter:sv <0x6f4c15b5>
+		worklib.usb2_cdr_loop_filter:sv <0x708d42e8>
 			streams:  17, words:  6946
-		worklib.usb2_cdr_oversampler:sv <0x5ef2b5b4>
+		worklib.usb2_cdr_oversampler:sv <0x4b7a718b>
 			streams:   3, words:  3196
-		worklib.usb2_cdr_sync_deglitch:sv <0x57977156>
+		worklib.usb2_cdr_sync_deglitch:sv <0x78433a3d>
 			streams:  10, words:  3651
-		worklib.usb_sipo:sv <0x3b5f43d2>
+		worklib.usb_sipo:sv <0x6fd3d2c8>
 			streams:   8, words:  4389
-		worklib.usb2_bit_unstuffer:sv <0x3848767c>
+		worklib.usb2_bit_unstuffer:sv <0x6c3491e1>
 			streams:   7, words:  4855
-		worklib.usb2_nrzi_decoder:sv <0x7826f6ad>
+		worklib.usb2_nrzi_decoder:sv <0x284cb5d6>
 			streams:   5, words:  2856
-		worklib.usb2_rx_sync_eop_detector:sv <0x391bd369>
+		worklib.usb2_rx_sync_eop_detector:sv <0x19bf421e>
 			streams:  15, words: 17140
-		worklib.usb2_rx_reset_detect:sv <0x109fc487>
+		worklib.usb2_rx_reset_detect:sv <0x373baf45>
 			streams:   4, words:  2194
-		worklib.usb2_rx_line_state_detector:sv <0x273aa23d>
+		worklib.usb2_rx_line_state_detector:sv <0x5f4d1f82>
 			streams:   1, words:  4415
-		worklib.usb_tx_line_mux:sv <0x239f643c>
+		worklib.usb_tx_line_mux:sv <0x2af5b956>
 			streams:   1, words:  2725
-		worklib.usb_eop_gen:sv <0x7b126075>
+		worklib.usb_eop_gen:sv <0x03b1dbba>
 			streams:  11, words: 12635
-		worklib.tx_line_state_converter:sv <0x457a4ff3>
+		worklib.tx_line_state_converter:sv <0x580358e0>
 			streams:   3, words:  1312
-		worklib.usb_nrzi_encoder:sv <0x7cd9297d>
+		worklib.usb_nrzi_encoder:sv <0x4c8e46d3>
 			streams:   6, words:  4032
-		worklib.usb2_bit_stuffer:sv <0x3bcfcb8d>
+		worklib.usb2_bit_stuffer:sv <0x53c3fd3a>
 			streams:  11, words:  6226
-		worklib.usb_piso:sv <0x4e239665>
+		worklib.usb_piso:sv <0x2706a9db>
 			streams:  16, words: 17608
-		worklib.usb2_tx_fifo:sv <0x656e09f9>
+		worklib.usb2_tx_fifo:sv <0x1ca15f9f>
 			streams:  12, words:  7324
-		worklib.usb_speed_tick:sv <0x501ba236>
+		worklib.usb_speed_tick:sv <0x73dcbb8b>
 			streams:   5, words:  3389
 		worklib.uvm_pkg:sv <0x214f87ae>
 			streams:   8, words:  7551
@@ -320,95 +320,95 @@ xmelab: *W,COVDCL: By default expression coverage is scored only for Verilog log
 			streams:   8, words:  4031
 		worklib.cdns_uvm_pkg:sv <0x01eed89e>
 			streams:  10, words:  8705
-		worklib.uvm_pkg:sv <0x53576166>
+		worklib.uvm_pkg:sv <0x39752f92>
 			streams:  24, words: 37967
-		worklib.uvm_pkg:sv <0x07a88157>
+		worklib.uvm_pkg:sv <0x4ac5117f>
 			streams:  23, words: 38718
-		worklib.uvm_pkg:sv <0x7e13838f>
+		worklib.uvm_pkg:sv <0x0e1ea976>
 			streams:  25, words: 40060
-		worklib.uvm_pkg:sv <0x171cb66e>
+		worklib.uvm_pkg:sv <0x2dc47f29>
 			streams:  25, words: 64166
-		worklib.uvm_pkg:sv <0x34c63810>
+		worklib.uvm_pkg:sv <0x602926c1>
 			streams:  25, words: 68101
-		worklib.uvm_pkg:sv <0x5444783a>
+		worklib.uvm_pkg:sv <0x6665cc72>
 			streams:  25, words: 26153
-		worklib.uvm_pkg:sv <0x794c546a>
+		worklib.uvm_pkg:sv <0x509d9e35>
 			streams:  23, words: 57752
-		worklib.uvm_pkg:sv <0x37b7a759>
+		worklib.uvm_pkg:sv <0x31a7ec93>
 			streams:  24, words: 46347
-		worklib.uvm_pkg:sv <0x76e719e8>
+		worklib.uvm_pkg:sv <0x194770c0>
 			streams:  29, words: 73687
-		worklib.uvm_pkg:sv <0x2365a119>
+		worklib.uvm_pkg:sv <0x2cf5596e>
 			streams:  23, words: 43423
-		worklib.uvm_pkg:sv <0x1cad648a>
+		worklib.uvm_pkg:sv <0x60b5a5ec>
 			streams:  23, words: 30079
-		worklib.uvm_pkg:sv <0x1cd6e990>
+		worklib.uvm_pkg:sv <0x55d02560>
 			streams:  25, words: 26272
-		worklib.uvm_pkg:sv <0x6ce47c45>
+		worklib.uvm_pkg:sv <0x1c6567d3>
 			streams:  25, words: 28270
-		worklib.uvm_pkg:sv <0x374d15a1>
+		worklib.uvm_pkg:sv <0x004f014c>
 			streams:  33, words: 44128
-		worklib.uvm_pkg:sv <0x085b418f>
+		worklib.uvm_pkg:sv <0x5939173c>
 			streams:  23, words: 34827
-		worklib.uvm_pkg:sv <0x402fac69>
+		worklib.uvm_pkg:sv <0x1bc90dbd>
 			streams:  23, words: 33668
-		worklib.usb_phy_tb_pkg:sv <0x28dde945>
+		worklib.usb_phy_tb_pkg:sv <0x55b26050>
 			streams:  27, words: 41297
 		worklib.uvm_pkg:sv <0x6e61c5e8>
 			streams:   7, words:  3099
-		worklib.uvm_pkg:sv <0x1f6f9078>
+		worklib.uvm_pkg:sv <0x3f59587c>
 			streams:  26, words: 40310
-		worklib.uvm_pkg:sv <0x6eb8856f>
+		worklib.uvm_pkg:sv <0x71294fba>
 			streams:  26, words: 36566
-		worklib.uvm_pkg:sv <0x14ee34d3>
+		worklib.uvm_pkg:sv <0x26b0654b>
 			streams:  31, words: 71022
-		worklib.uvm_pkg:sv <0x37b57ffb>
+		worklib.uvm_pkg:sv <0x2f0b20cb>
 			streams: 116, words: 174206
-		worklib.uvm_pkg:sv <0x0ead9ae6>
+		worklib.uvm_pkg:sv <0x5963810c>
 			streams:  45, words: 307475
 		worklib.uvm_pkg:sv <0x1d46756c>
 			streams:   7, words:  3099
-		worklib.uvm_pkg:sv <0x105bd7a1>
+		worklib.uvm_pkg:sv <0x73c22432>
 			streams:  61, words: 72592
-		worklib.usb_phy_tb_pkg:sv <0x4e70e60a>
+		worklib.usb_phy_tb_pkg:sv <0x7d1447b0>
 			streams:  26, words: 37569
 		worklib.uvm_pkg:sv <0x68fe8fc5>
 			streams:   9, words:  4539
-		worklib.uvm_pkg:sv <0x43490862>
+		worklib.uvm_pkg:sv <0x01e72ac0>
 			streams:  26, words: 47854
 		worklib.uvm_pkg:sv <0x688913b7>
 			streams:   7, words:  3099
-		worklib.uvm_pkg:sv <0x576effcd>
+		worklib.uvm_pkg:sv <0x640bc0ad>
 			streams: 118, words: 186000
-		worklib.uvm_pkg:sv <0x2ec77a75>
+		worklib.uvm_pkg:sv <0x424ebd94>
 			streams:  25, words: 37805
-		worklib.uvm_pkg:sv <0x78da1941>
+		worklib.uvm_pkg:sv <0x3aff5676>
 			streams:  31, words: 37473
-		worklib.uvm_pkg:sv <0x19b0b786>
+		worklib.uvm_pkg:sv <0x1a11e68f>
 			streams: 163, words: 267833
-		worklib.uvm_pkg:sv <0x3e74c8e3>
+		worklib.uvm_pkg:sv <0x4c177957>
 			streams: 299, words: 343766
-		worklib.uvm_pkg:sv <0x78a74f73>
+		worklib.uvm_pkg:sv <0x67a322ab>
 			streams:  25, words: 83503
-		worklib.uvm_pkg:sv <0x0619ec46>
+		worklib.uvm_pkg:sv <0x0e3be4b3>
 			streams:  24, words: 21700
-		worklib.uvm_pkg:sv <0x1331f8e8>
-			streams:  37, words: 248695
-		worklib.uvm_pkg:sv <0x4eeec0ce>
+		worklib.uvm_pkg:sv <0x0e954a5b>
+			streams:  37, words: 254685
+		worklib.uvm_pkg:sv <0x4fff4a51>
 			streams:  36, words: 51371
-		worklib.uvm_pkg:sv <0x18d3f509>
+		worklib.uvm_pkg:sv <0x2b04817d>
 			streams: 298, words: 341927
-		worklib.uvm_pkg:sv <0x3f6e2d5c>
+		worklib.uvm_pkg:sv <0x655142fd>
 			streams:  25, words: 117171
-		worklib.top_tb:sv <0x7dbb36f1>
+		worklib.top_tb:sv <0x594a7d34>
 			streams: 314, words: 297608
-		worklib.uvm_pkg:sv <0x4c117397>
+		worklib.uvm_pkg:sv <0x14733a7f>
 			streams:  27, words: 42821
-		worklib.uvm_pkg:sv <0x48a1746d>
+		worklib.uvm_pkg:sv <0x2dccf106>
 			streams:  26, words: 28647
-		worklib.uvm_pkg:sv <0x34ca86b7>
+		worklib.uvm_pkg:sv <0x4bc6ade8>
 			streams:  26, words: 68388
-		worklib.usb_phy_tb_pkg:sv <0x644fe233>
+		worklib.usb_phy_tb_pkg:sv <0x13c7e91c>
 			streams:   0, words:     0
 		worklib.cdns_uvm_pkg:sv <0x58f6b11a>
 			streams: 134, words: 246065
@@ -418,23 +418,23 @@ xmelab: *W,COVDCL: By default expression coverage is scored only for Verilog log
 			streams:   3, words:  2239
 		worklib.uvm_pkg:sv <0x036e1508>
 			streams: 4439, words: 7175085
-		worklib.usb_phy_if:sv <0x5639c36a>
+		worklib.usb_phy_if:sv <0x197c6bbd>
 			streams:  66, words: 36779
-		worklib.usb_internal_if:sv <0x4bb66ec3>
+		worklib.usb_internal_if:sv <0x2fb5d695>
 			streams:  28, words: 12671
-		worklib.usb_bus_if:sv <0x1a835868>
+		worklib.usb_bus_if:sv <0x62330135>
 			streams:  33, words: 18072
-		worklib.phy_tx_top:sv <0x06d417e8>
+		worklib.phy_tx_top:sv <0x45298229>
 			streams:  56, words: 23059
-		worklib.phy_top:sv <0x5529cd28>
+		worklib.phy_top:sv <0x3963e376>
 			streams:  24, words: 12986
-		worklib.phy_rx_top:sv <0x16678142>
+		worklib.phy_rx_top:sv <0x22316e23>
 			streams:  61, words: 22772
-		worklib.usb2_rx_ctrl:sv <0x47150cee>
+		worklib.usb2_rx_ctrl:sv <0x10ee32a2>
 			streams:  49, words: 41552
-		worklib.usb2_cdr_top:sv <0x000ab15b>
+		worklib.usb2_cdr_top:sv <0x73e1eaf4>
 			streams:  11, words:  4354
-		worklib.usb2_cdr_error_detection:sv <0x59d57e5f>
+		worklib.usb2_cdr_error_detection:sv <0x1d57ab8f>
 			streams:  10, words:  5714
 xmelab: *W,COVNOEN: By default, toggle coverage is not supported for systemverilog enumerated nets and variables. To enable toggle coverage of these objects, specify the 'set_toggle_scoring -sv_enum' command in the coverage configuration file.
     logic [DATA_WIDTH+1:0] mem [0:FIFO_DEPTH-1];
@@ -452,7 +452,7 @@ xmelab: *N,COVCGN: Coverage configuration file command "set_covergroup -new_inst
 		Modules:                      27      27
 		Interfaces:                    3       3
 		Verilog packages:              6       6
-		Registers:                 17458   11763
+		Registers:                 17458   11764
 		Scalar wires:                472       -
 		Vectored wires:              105       -
 		Named events:                  4      12
@@ -795,47 +795,47 @@ UVM_INFO ../apb_agent/phy_driver.sv(79) @ 21: uvm_test_top.env.phy_ag.driver [PH
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(92) @ 23: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] USB BFM driver started
 UVM_INFO ../env/usb_phy_scb.sv(344) @ 25: uvm_test_top.env.scoreboard [USB_TX_SIE] SIE->PHY accepted byte id=0 speed=LS data=0x00 SOP=1 EOP=1 SOF=0
 UVM_INFO ../env/usb_phy_scb.sv(433) @ 25: uvm_test_top.env.scoreboard [USB_SCB_TX] PHY_TXN ID=0 SPEED=0 DATA=0x00 VALID=1 READY=1 SOP=1 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 32: uvm_test_top.env.internal_checker [CDR_CE] LS CDR CE mismatch: model_count=7 expected=1 observed=0
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 34: uvm_test_top.env.internal_checker [CDR_CE] LS CDR CE mismatch: model_count=0 expected=0 observed=1
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 34: uvm_test_top.env.internal_checker [CDR_FSM] state mismatch: expected=1 observed=0
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 34: uvm_test_top.env.internal_checker [CDR_FSM] acc_reset output does not match IDLE/LOSS state
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 34: uvm_test_top.env.internal_checker [CDR_FSM] loop_reset output does not match IDLE state
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 34: uvm_test_top.env.internal_checker [CDR_FSM] NCO reset must combine FSM accumulator reset with disabled-speed gating
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 36: uvm_test_top.env.internal_checker [CDR_FSM] state mismatch: expected=1 observed=0
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 36: uvm_test_top.env.internal_checker [CDR_FSM] acc_reset output does not match IDLE/LOSS state
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 36: uvm_test_top.env.internal_checker [CDR_FSM] loop_reset output does not match IDLE state
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 36: uvm_test_top.env.internal_checker [CDR_FSM] NCO reset must combine FSM accumulator reset with disabled-speed gating
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 38: uvm_test_top.env.internal_checker [CDR_FSM] state mismatch: expected=1 observed=0
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 38: uvm_test_top.env.internal_checker [CDR_FSM] acc_reset output does not match IDLE/LOSS state
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 38: uvm_test_top.env.internal_checker [CDR_FSM] loop_reset output does not match IDLE state
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 38: uvm_test_top.env.internal_checker [CDR_FSM] NCO reset must combine FSM accumulator reset with disabled-speed gating
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 40: uvm_test_top.env.internal_checker [CDR_FSM] state mismatch: expected=1 observed=0
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 40: uvm_test_top.env.internal_checker [CDR_FSM] acc_reset output does not match IDLE/LOSS state
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 40: uvm_test_top.env.internal_checker [CDR_FSM] loop_reset output does not match IDLE state
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 40: uvm_test_top.env.internal_checker [CDR_FSM] NCO reset must combine FSM accumulator reset with disabled-speed gating
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 42: uvm_test_top.env.internal_checker [CDR_FSM] state mismatch: expected=1 observed=0
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 42: uvm_test_top.env.internal_checker [CDR_FSM] acc_reset output does not match IDLE/LOSS state
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 42: uvm_test_top.env.internal_checker [CDR_FSM] loop_reset output does not match IDLE state
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 42: uvm_test_top.env.internal_checker [CDR_FSM] NCO reset must combine FSM accumulator reset with disabled-speed gating
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 44: uvm_test_top.env.internal_checker [CDR_FSM] state mismatch: expected=1 observed=0
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 44: uvm_test_top.env.internal_checker [CDR_FSM] acc_reset output does not match IDLE/LOSS state
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 44: uvm_test_top.env.internal_checker [CDR_FSM] loop_reset output does not match IDLE state
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 44: uvm_test_top.env.internal_checker [CDR_FSM] NCO reset must combine FSM accumulator reset with disabled-speed gating
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 46: uvm_test_top.env.internal_checker [CDR_FSM] state mismatch: expected=1 observed=0
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 46: uvm_test_top.env.internal_checker [CDR_FSM] acc_reset output does not match IDLE/LOSS state
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 46: uvm_test_top.env.internal_checker [CDR_FSM] loop_reset output does not match IDLE state
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 46: uvm_test_top.env.internal_checker [CDR_FSM] NCO reset must combine FSM accumulator reset with disabled-speed gating
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 48: uvm_test_top.env.internal_checker [CDR_CE] LS CDR CE mismatch: model_count=7 expected=1 observed=0
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 48: uvm_test_top.env.internal_checker [CDR_FSM] state mismatch: expected=1 observed=0
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 48: uvm_test_top.env.internal_checker [CDR_FSM] acc_reset output does not match IDLE/LOSS state
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 48: uvm_test_top.env.internal_checker [CDR_FSM] loop_reset output does not match IDLE state
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 48: uvm_test_top.env.internal_checker [CDR_FSM] NCO reset must combine FSM accumulator reset with disabled-speed gating
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 48: uvm_test_top.env.internal_checker [CDR_LOOP] loop-filter valid does not match independent TED-valid and FSM reset model
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 50: uvm_test_top.env.internal_checker [CDR_CE] LS CDR CE mismatch: model_count=0 expected=0 observed=1
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 50: uvm_test_top.env.internal_checker [CDR_FSM] state mismatch: expected=1 observed=0
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 50: uvm_test_top.env.internal_checker [CDR_FSM] acc_reset output does not match IDLE/LOSS state
-UVM_ERROR ../env/usb_phy_internal_checker.sv(184) @ 50: uvm_test_top.env.internal_checker [CDR_FSM] loop_reset output does not match IDLE state
-UVM_ERROR ../env/usb_phy_internal_checker.sv(186) @ 50: uvm_test_top.env.internal_checker [USB_INT_CHK] Further internal checker errors are suppressed; counters continue accumulating
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 164: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 40
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 166: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 40
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 168: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 40
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 170: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 40
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 172: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 40
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 174: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 40
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 176: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 40
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 178: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 40
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 180: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 42
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 182: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 42
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 184: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 42
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 186: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 42
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 188: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 42
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 190: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 42
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 192: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 42
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 194: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 42
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 196: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 44
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 198: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 44
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 200: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 44
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 202: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 44
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 204: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 44
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 206: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 44
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 208: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 44
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 210: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 44
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 212: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 45
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 214: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 45
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 216: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 45
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 218: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 45
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 220: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 45
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 222: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 45
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 224: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 45
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 226: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 45
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 228: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 47
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 230: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 47
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 232: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 47
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 234: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 47
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 236: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 47
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 238: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 47
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 240: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 47
+UVM_ERROR ../env/usb_phy_internal_checker.sv(185) @ 242: uvm_test_top.env.internal_checker [CDR_NCO] phase tap index is outside 0..39: 47
+UVM_ERROR ../env/usb_phy_internal_checker.sv(187) @ 244: uvm_test_top.env.internal_checker [USB_INT_CHK] Further internal checker errors are suppressed; counters continue accumulating
 UVM_INFO ../apb_agent/phy_driver.sv(266) @ 13461: uvm_test_top.env.phy_ag.driver [PHY_DRV] Accepted SIE transaction 1: PHY_TXN ID=0 SPEED=0 DATA=0x00 VALID=1 READY=0 SOP=1 EOP=1 SOF=0 RXERR=0 STUFF=0 ALIGN=0 LINE=0 SYNC=0 RESET=0
 UVM_INFO ../serial_agent/usb_slave_model.sv(143) @ 13463: uvm_test_top.env.usb_ag.tx_wire_checker [USB_TX_WIRE] packet 1    MATCH speed=LS bytes=1 symbols_expected=19 symbols_actual=19 cycles_expected=6080 cycles_actual=6080
 UVM_INFO ../env/usb_phy_scb.sv(464) @ 13463: uvm_test_top.env.scoreboard [USB_TX_COMPARE] byte[0]    MATCH expected=0x00 actual_wire=0x00 speed_exp=LS speed_actual=LS SOP_exp/actual=1/1 EOP_exp/actual=1/1
@@ -1266,8 +1266,9 @@ UVM_INFO ../env/usb_phy_scb.sv(721) @ 275223: uvm_test_top.env.scoreboard [USB_R
 UVM_INFO ../serial_agent/usb_bfm_driver.sv(360) @ 275709: uvm_test_top.env.usb_ag.driver [USB_BFM_DRV] Transaction completed: ID=0 duration=1240
 UVM_INFO /tools/cadence_march2021/XCELIUM2009/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_objection.svh(1268) @ 275719: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
 UVM_INFO ../env/usb_phy_coverage.sv(112) @ 275719: uvm_test_top.env.coverage [USB_COV] TX=63.3% RX=45.8% STATUS=26.7% | sample_events TX=3 RX=6 STATUS=1
-UVM_INFO ../env/usb_phy_internal_checker.sv(1555) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] Internal checker summary: errors=1068953 TX_FIFO=71357 TX_PISO=224 TX_STUFF=80960 TX_NRZI=81920 TX_LINE/MUX=164800 TX_EOP=3840 RX_ANALOG=137850 RX_LINE=419 RX_SYNC_EOP=16551 RX_NRZI=716 RX_UNSTUFF=576 RX_SIPO=544 RX_CTRL=103866 RX_RESET=6071 CDR_OS=137850 CDR_FULL=137850
-UVM_ERROR ../env/usb_phy_internal_checker.sv(1557) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] Internal reference checking detected 1068953 DUT mismatches
+UVM_INFO ../env/usb_phy_internal_checker.sv(1575) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] Internal checker summary: errors=731983 TX_FIFO=71357 TX_PISO=224 TX_STUFF=80960 TX_NRZI=81920 TX_LINE/MUX=164800 TX_EOP=3840 RX_ANALOG=137850 RX_LINE=419 RX_SYNC_EOP=16551 RX_NRZI=716 RX_UNSTUFF=576 RX_SIPO=544 RX_CTRL=103866 RX_RESET=6071 CDR_OS=137850 CDR_FULL=137850
+UVM_INFO ../env/usb_phy_internal_checker.sv(1579) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] Mismatch counts by block: TX_FIFO=0 TX_PISO=0 TX_STUFF=0 TX_NRZI=0 TX_LINE/MUX=0 TX_EOP=0 RX_ANALOG=0 RX_LINE=0 RX_SYNC_EOP=0 RX_NRZI=0 RX_UNSTUFF=0 RX_SIPO=45415 RX_CTRL=0 RX_RESET=1 CDR=686567
+UVM_ERROR ../env/usb_phy_internal_checker.sv(1581) @ 275719: uvm_test_top.env.internal_checker [USB_INT_CHK] Internal reference checking detected 731983 DUT mismatches
 UVM_INFO ../apb_agent/phy_driver.sv(288) @ 275719: uvm_test_top.env.phy_ag.driver [PHY_DRV_REPORT] Total accepted SIE transactions = 25
 UVM_INFO ../apb_agent/phy_monitor.sv(407) @ 275719: uvm_test_top.env.phy_ag.monitor [PHY_MON_REPORT] ==========================================
 UVM_INFO ../apb_agent/phy_monitor.sv(416) @ 275719: uvm_test_top.env.phy_ag.monitor [PHY_MON_REPORT] TX accepted bytes       = 25
@@ -1301,13 +1302,13 @@ UVM_INFO ../env/usb_phy_scb.sv(1066) @ 275719: uvm_test_top.env.scoreboard [USB_
 UVM_INFO ../env/usb_phy_scb.sv(1068) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] TX packet:       PASS
 UVM_INFO ../env/usb_phy_scb.sv(1070) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] RX packet:       PASS
 UVM_INFO ../env/usb_phy_scb.sv(1075) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] Scoreboard byte check events: 34 total, 34 passed, 0 failed (includes missing/unexpected events)
-UVM_INFO ../env/usb_phy_scb.sv(1076) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] Independent internal checker errors: 1068953
+UVM_INFO ../env/usb_phy_scb.sv(1076) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] Independent internal checker errors: 731983
 UVM_INFO ../env/usb_phy_scb.sv(1079) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] UVM errors / fatals so far: 42 / 0 (report-phase snapshot)
 UVM_INFO ../env/usb_phy_scb.sv(1080) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] Regression test totals / failed tests: NOT AVAILABLE in this run
 UVM_INFO ../env/usb_phy_scb.sv(1081) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] Assertion failure total: NOT AVAILABLE
 UVM_INFO ../env/usb_phy_scb.sv(1082) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] Seed: see simulator invocation and log
 UVM_INFO ../env/usb_phy_scb.sv(1083) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] Functional coverage: see USB coverage component report
-UVM_ERROR ../env/usb_phy_scb.sv(1085) @ 275719: uvm_test_top.env.scoreboard [USB_SIGNOFF] Independent internal reference checker reported 1068953 mismatches
+UVM_ERROR ../env/usb_phy_scb.sv(1085) @ 275719: uvm_test_top.env.scoreboard [USB_SIGNOFF] Independent internal reference checker reported 731983 mismatches
 UVM_INFO ../env/usb_phy_scb.sv(1108) @ 275719: uvm_test_top.env.scoreboard [USB_VERIFY] OVERALL RESULT: FAIL (one or more required internal blocks are NOT TESTED or FAIL)
 UVM_ERROR ../env/usb_phy_scb.sv(1109) @ 275719: uvm_test_top.env.scoreboard [USB_SIGNOFF] Full-path sign-off has a NOT TESTED or FAIL internal block; this speed run is not sign-off
 UVM_INFO ../env/usb_phy_scb.sv(1123) @ 275719: uvm_test_top.env.scoreboard [USB_SCB] ==============================================
@@ -1368,15 +1369,13 @@ Number of caught UVM_WARNING reports :    0
 --- UVM Report Summary ---
 
 ** Report counts by severity
-UVM_INFO :  554
+UVM_INFO :  555
 UVM_WARNING :    0
 UVM_ERROR :   44
 UVM_FATAL :    0
 ** Report counts by id
 [BASE_TEST]     4
-[CDR_CE]     4
-[CDR_FSM]    35
-[CDR_LOOP]     1
+[CDR_NCO]    40
 [PHY_AGENT]     5
 [PHY_DRV]    26
 [PHY_DRV_REPORT]     1
@@ -1393,7 +1392,7 @@ UVM_FATAL :    0
 [USB_BFM_MON]     2
 [USB_BFM_MON_REPORT]     4
 [USB_COV]     1
-[USB_INT_CHK]     3
+[USB_INT_CHK]     4
 [USB_PEER_DATA]     9
 [USB_PEER_PACKET]     3
 [USB_PEER_WIRE]     4
@@ -1431,4 +1430,4 @@ coverage setup:
 coverage files:
   model(design data) :  ./cov_work/scope/icc_1045d081_4a736ff4.ucm
   data               :  ./cov_work/scope/test_sv11/icc_1045d081_4a736ff4.ucd
-TOOL:	xrun(64)	20.09-s009: Exiting on Nov 30, 2026 at 12:21:59 IST  (total: 00:00:12)
+TOOL:	xrun(64)	20.09-s009: Exiting on Nov 30, 2026 at 14:35:38 IST  (total: 00:00:12)

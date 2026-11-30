@@ -95,3 +95,15 @@ make regression SEEDS="11 22 33"
 ```
 
 A failure is expected until actual DUT defects or checker timing/model issues are debugged. In HS, reset/chirp behavior is a required separate check and is not covered by the LS/FS reset counter. Do not suppress a required USB 2.0 check just to make an existing RTL implementation pass.
+
+## Xcelium LS divider sampling correction
+
+The LS CDR clock enable is a combinational decode of `ce_cnt`, while the UVM
+checker samples at the falling edge and the testbench releases reset on a
+falling edge. At the first falling-edge sample after reset release, the most
+recent rising edge may still have sampled reset low. The checker therefore
+uses `cb_ref.rst_n` to determine whether that most recent rising edge reset the
+LS divider and aligns the first reference count accordingly. This prevents a
+one-system-clock phase error in the independent `ce` model. The checker report
+also prints per-block mismatch totals so the next simulation distinguishes a
+CDR-only problem from TX/RX checker issues.

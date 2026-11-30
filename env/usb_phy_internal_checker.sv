@@ -99,6 +99,7 @@ class usb_phy_internal_checker extends uvm_component;
   logic cdr_rx_s_d_ref;
   bit cdr_oversample_ref_initialized;
   int unsigned cdr_ls_ce_count;
+  bit cdr_ls_ce_first_active_pending;
   bit cdr_hs_failure_reported;
 
   // Exact CDR arithmetic reference state.
@@ -1485,6 +1486,7 @@ class usb_phy_internal_checker extends uvm_component;
     vif.cdr_errors = 0;
 
     reset_reference_models();
+    cdr_ls_ce_first_active_pending = 1;
     fork
       capture_tx_events();
       begin : checker_sampling_loop
@@ -1497,6 +1499,14 @@ class usb_phy_internal_checker extends uvm_component;
             // Seed reset-dependent references from that pre-edge value,
             // then advance the unreset synchronizer reference for next cycle.
             reset_reference_models();
+            // The LS divider is reset by the last posedge that sampled rst_n=0.
+            // Keep this flag set until the first checker sample after reset is
+            // deasserted.  The testbench releases reset on a negedge, so the
+            // first active negedge can occur before any posedge has clocked the
+            // divider out of reset.  The rest of the CDR model is predictive
+            // from this negedge, but the divider counter itself must not be
+            // advanced for that already-completed reset posedge.
+            cdr_ls_ce_first_active_pending = 1;
             cdr_rx_ff1_ref = cdr_rx_ff0_ref;
             cdr_rx_ff0_ref = vif.cb_ref.rx_serial;
             cdr_dp_ff1_ref = cdr_dp_ff0_ref;
@@ -1508,6 +1518,16 @@ class usb_phy_internal_checker extends uvm_component;
           else begin
             check_tx_path();
             check_rx_path();
+            if (cdr_ls_ce_first_active_pending) begin
+              // cb_ref.rst_n is the value sampled by the immediately preceding
+              // posedge.  If it was still low, that edge reset ce_cnt even
+              // though rst_n is now high at this negedge.  Start the LS
+              // reference at 7 so check_cdr_path's normal increment wraps to
+              // zero, matching the DUT's post-reset ce_cnt=0 state.
+              if ((vif.speed == 2'b00) && (vif.cb_ref.rst_n === 1'b0))
+                cdr_ls_ce_count = 7;
+              cdr_ls_ce_first_active_pending = 0;
+            end
             check_cdr_path();
             vif.tx_piso_checks = tx_piso_checks;
             vif.tx_stuff_checks = tx_stuff_checks;
@@ -1553,6 +1573,10 @@ class usb_phy_internal_checker extends uvm_component;
       error_count, tx_fifo_checks, tx_piso_checks, tx_stuff_checks, tx_nrzi_checks, tx_line_checks, tx_eop_checks,
       rx_analog_checks, rx_line_checks, rx_sync_eop_checks, rx_nrzi_checks, rx_unstuff_checks, rx_sipo_checks, rx_ctrl_checks,
       rx_reset_checks, cdr_oversample_checks, cdr_phase_checks), UVM_NONE)
+    `uvm_info("USB_INT_CHK", $sformatf("Mismatch counts by block: TX_FIFO=%0d TX_PISO=%0d TX_STUFF=%0d TX_NRZI=%0d TX_LINE/MUX=%0d TX_EOP=%0d RX_ANALOG=%0d RX_LINE=%0d RX_SYNC_EOP=%0d RX_NRZI=%0d RX_UNSTUFF=%0d RX_SIPO=%0d RX_CTRL=%0d RX_RESET=%0d CDR=%0d",
+      tx_fifo_errors, tx_piso_errors, tx_stuff_errors, tx_nrzi_errors, tx_line_errors, tx_eop_errors,
+      rx_analog_errors, rx_line_errors, rx_sync_eop_errors, rx_nrzi_errors, rx_unstuff_errors, rx_sipo_errors,
+      rx_ctrl_errors, rx_reset_errors, cdr_errors), UVM_NONE)
     if (error_count != 0)
       `uvm_error("USB_INT_CHK", $sformatf("Internal reference checking detected %0d DUT mismatches", error_count))
     else
